@@ -158,6 +158,7 @@ export default async function AnalyticsPage() {
                     target="_blank"
                     rel="noreferrer"
                     className="inline-link leader-item__name"
+                    translate="no"
                   >
                     {project.name}
                     <span aria-hidden="true"> ↗</span>

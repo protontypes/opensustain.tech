@@ -12,7 +12,7 @@ import { loadSiteTotals } from "@/lib/data/site";
 export const metadata: Metadata = {
   title: "Topics",
   description:
-    "Which topics and keywords recur across the READMEs of open-source climate and sustainability projects, and how they map onto the ecosystem's subcategories.",
+    "Which topics and keywords recur across the READMEs of open-source climate and sustainability projects, and how they map onto the ecosystem’s subcategories.",
 };
 
 export default async function TopicsPage() {

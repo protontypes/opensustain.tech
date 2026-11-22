@@ -113,7 +113,9 @@ export default async function HomePage() {
                 id="home-search"
                 type="search"
                 name="q"
-                placeholder={`Search ${formatNumber(totals.projects)} projects, e.g. PyPSA, solar, wildfire`}
+                autoComplete="off"
+                spellCheck={false}
+                placeholder={`Search ${formatNumber(totals.projects)} projects, e.g. PyPSA, solar, wildfire…`}
               />
               <button type="submit" className="pill pill--primary">
                 Search

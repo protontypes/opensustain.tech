@@ -47,6 +47,9 @@ export function SunburstSearch({
       <span className="viz-field__label">{label}</span>
       <input
         type="search"
+        name="highlight"
+        autoComplete="off"
+        spellCheck={false}
         value={draft}
         placeholder={placeholder}
         onChange={(event) => setDraft(event.target.value)}

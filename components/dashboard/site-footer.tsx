@@ -9,7 +9,7 @@ export function SiteFooter({ snapshot }: { snapshot: Snapshot }) {
       <div className="container">
         <div className="footer-inner">
           <div className="footer-brand">
-            <span className="footer-logo">
+            <span className="footer-logo" translate="no">
               Open Sustainable
               <br />
               Technology

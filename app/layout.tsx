@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 import { CommunityBanner } from "@/components/dashboard/community-banner";
 import { SiteHeader } from "@/components/dashboard/site-header";
@@ -13,6 +13,11 @@ import "./globals.css";
 // site's own description and social-preview image.
 const SITE_DESCRIPTION =
   "Open technology projects sustaining stable climate, energy supply, biodiversity and vital natural resources.";
+
+// The browser chrome matches the navy frame the page opens with.
+export const viewport: Viewport = {
+  themeColor: "#10112d",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

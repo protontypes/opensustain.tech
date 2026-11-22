@@ -13,6 +13,7 @@ import { useChartTokens } from "@/lib/hooks/use-chart-tokens";
 import type { KeywordCountRecord } from "@/lib/types";
 
 import { useChartExport } from "@/lib/charts/use-chart-export";
+import { useUrlNumber } from "@/lib/hooks/use-url-state";
 
 import { EChart } from "./echart";
 import { ExportMenu } from "./export-menu";
@@ -25,7 +26,7 @@ export function KeywordCountsChart({
   records: KeywordCountRecord[];
   defaultTopN?: number;
 }) {
-  const [topN, setTopN] = useState(defaultTopN);
+  const [topN, setTopN] = useUrlNumber("keywords-top", defaultTopN);
   const tokens = useChartTokens();
 
   // A fixed grid gutter is wider than the whole chart box on a phone.

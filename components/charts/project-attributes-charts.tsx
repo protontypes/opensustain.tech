@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
 
 import { useAnalyticsPayload } from "@/lib/data/use-analytics-payload";
 import { formatLicense, formatNumber, formatPercent } from "@/lib/format";
+import { useUrlNumber } from "@/lib/hooks/use-url-state";
 import type {
   CountRecord,
   ProjectAttributeField,
@@ -124,15 +125,9 @@ function useAttributeCounts(): { counts: AttributeCounts | null; error: string |
  * capped at 15: thirty licences, thirteen of them with seven projects or
  * fewer, buried the few that matter. "Show" still offers the full list.
  */
-function usePayloadTopN(topNDefault: number | undefined, fallback = 15) {
-  const [topN, setTopN] = useState(fallback);
-  const seeded = useRef(false);
-  useEffect(() => {
-    if (seeded.current || !topNDefault) return;
-    seeded.current = true;
-    setTopN(Math.min(topNDefault, 15));
-  }, [topNDefault]);
-  return [topN, setTopN] as const;
+function usePayloadTopN(key: string, topNDefault: number | undefined) {
+  // Kept in the address bar under `key`, so a shared link keeps the view.
+  return useUrlNumber(key, Math.min(topNDefault ?? 15, 15));
 }
 
 function Frame({
@@ -150,7 +145,7 @@ function Frame({
   if (error) {
     return (
       <div className="viz-state viz-state--error" role="alert">
-        <p>Project attributes could not be loaded ({error}).</p>
+        <p>Project attributes could not be loaded ({error}). Reload the page to try again.</p>
       </div>
     );
   }
@@ -200,7 +195,9 @@ export function CommitActivityChart() {
         key: record.label,
         // The payload's labels carry their own definition — "Active (Commits
         // in Last 365 Days)" — which the panel description already gives.
-        label: record.label.replace(/\s*\(.*\)$/, ""),
+        // "Inactive" in the payload is the state the rest of the site calls
+        // "Dormant"; the data keeps its word, the chart uses the site's.
+        label: record.label.replace(/\s*\(.*\)$/, "").replace(/^Inactive$/, "Dormant"),
         value: record.count,
       })),
     [records],
@@ -218,7 +215,7 @@ export function CommitActivityChart() {
         rowHeight={52}
         scale="linear"
         exportName="commit-activity"
-          label={"Bar chart: projects active versus inactive in the last 365 days"}
+          label={"Bar chart: projects active versus dormant in the last 365 days"}
         labelColumn="activity"
         exportParts={[exportPart]}
       />
@@ -285,7 +282,7 @@ export function LicensesChart() {
   const { counts, error } = useAttributeCounts();
   const { exportPart } = useProjectFilters();
   const records = counts?.fields.license ?? [];
-  const [topN, setTopN] = usePayloadTopN(counts?.topNDefault);
+  const [topN, setTopN] = usePayloadTopN("licenses-top", counts?.topNDefault);
   const rows = useMemo(
     () => toRows(records.slice(0, topN), formatLicense),
     [records, topN],
@@ -324,7 +321,7 @@ export function LanguagesChart() {
   const { counts, error } = useAttributeCounts();
   const { exportPart } = useProjectFilters();
   const records = counts?.fields.language ?? [];
-  const [topN, setTopN] = usePayloadTopN(counts?.topNDefault);
+  const [topN, setTopN] = usePayloadTopN("languages-top", counts?.topNDefault);
   const rows = useMemo(() => toRows(records.slice(0, topN)), [records, topN]);
 
   return (
@@ -360,7 +357,7 @@ export function PlatformsChart() {
   const { counts, error } = useAttributeCounts();
   const { exportPart } = useProjectFilters();
   const records = counts?.fields.platform ?? [];
-  const [topN, setTopN] = useState(10);
+  const [topN, setTopN] = useUrlNumber("platforms-top", 10);
   const rows = useMemo(() => toRows(records.slice(0, topN)), [records, topN]);
 
   return (
@@ -399,7 +396,7 @@ export function PlatformsChart() {
 export function EcosystemsChart() {
   const { counts, error } = useAttributeCounts();
   const { exportPart } = useProjectFilters();
-  const [topN, setTopN] = usePayloadTopN(counts?.topNDefault);
+  const [topN, setTopN] = usePayloadTopN("ecosystems-top", counts?.topNDefault);
 
   const records = useMemo(
     // Every non-empty `ecosystems` value in projects.csv ends with a trailing

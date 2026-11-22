@@ -224,7 +224,7 @@ export function ProjectRankingsChart() {
   if (error) {
     return (
       <div className="viz-state viz-state--error" role="alert">
-        <p>Project rankings could not be loaded ({error}).</p>
+        <p>Project rankings could not be loaded ({error}). Reload the page to try again.</p>
       </div>
     );
   }

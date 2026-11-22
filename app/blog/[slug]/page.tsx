@@ -82,7 +82,14 @@ export default async function BlogPostPage({ params }: PageProps) {
           // white-background screenshot doesn't bleed straight into the page.
           <div className={styles.coverImageWrap}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className={styles.coverImage} src={withBasePath(post.image)} alt="" />
+            <img
+              className={styles.coverImage}
+              src={withBasePath(post.image)}
+              alt=""
+              width={post.imageWidth}
+              height={post.imageHeight}
+              fetchPriority="high"
+            />
           </div>
         ) : null}
 

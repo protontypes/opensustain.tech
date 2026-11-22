@@ -35,7 +35,7 @@ export function SunburstNodeTooltip({
 
   return createPortal(
     <div className="viz-tooltip" style={{ left, top, width }} role="tooltip">
-      <p className="viz-tooltip__title">{node.name}</p>
+      <p className="viz-tooltip__title" translate="no">{node.name}</p>
       {detail?.subtitle ? (
         <p className="viz-tooltip__path">{detail.subtitle}</p>
       ) : null}

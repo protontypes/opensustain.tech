@@ -57,12 +57,26 @@ export default async function BlogIndexPage() {
                       {/* Static export + third-party/local blog images: plain
                           <img>, same reasoning as components/ui/avatar.tsx. */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img className={styles.cardImage} src={withBasePath(post.image)} alt="" loading="lazy" />
+                      <img
+                        className={styles.cardImage}
+                        src={withBasePath(post.image)}
+                        alt=""
+                        width={post.imageWidth}
+                        height={post.imageHeight}
+                        loading="lazy"
+                      />
                     </div>
                   ) : (
                     <div className={styles.cover} aria-hidden="true">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img className={styles.coverMark} src={withBasePath("/images/logo.png")} alt="" />
+                      <img
+                        className={styles.coverMark}
+                        src={withBasePath("/images/logo.png")}
+                        alt=""
+                        width={200}
+                        height={200}
+                        loading="lazy"
+                      />
                       <span className={styles.coverTitle}>{post.title}</span>
                       <span className={styles.coverYear}>{year}</span>
                     </div>

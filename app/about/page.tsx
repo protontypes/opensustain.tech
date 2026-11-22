@@ -12,7 +12,7 @@ import { TeamCard } from "./team-card";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Open technology projects sustaining stable climate, energy supply, biodiversity and vital natural resources; who's behind Open Sustainable Technology.",
+    "Open technology projects sustaining stable climate, energy supply, biodiversity and vital natural resources; who’s behind Open Sustainable Technology.",
 };
 
 const ostRepoSlug = ostGithubUrl.replace("https://github.com/", "");

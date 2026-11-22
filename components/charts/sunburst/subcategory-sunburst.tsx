@@ -246,7 +246,7 @@ export function SubcategorySunburst({
   if (error) {
     return (
       <div className="viz-state viz-state--error" role="alert">
-        <p>Subcategory data could not be loaded ({error}).</p>
+        <p>Subcategory data could not be loaded ({error}). Reload the page to try again.</p>
       </div>
     );
   }
@@ -335,7 +335,7 @@ export function SubcategorySunburst({
           <SunburstSearch
             query={query}
             onQuery={setQuery}
-            placeholder="Subcategory or organization name"
+            placeholder="Subcategory or organization name…"
           />
           {/* Country and type live in the page filter bar, which drives every
               chart here; only the zoom is local to this one. */}

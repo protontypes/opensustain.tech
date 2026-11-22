@@ -57,7 +57,7 @@ export const team: TeamMember[] = [
     givenName: "Andrew Nesbit",
     fullName: "Andrew Nesbitt",
     role: "Creator of ecosyste.ms & Libraries.io",
-    bio: "Open source metadata specialist behind ecosyste.ms, the open dataset and API that powers Open Sustainable Technology's project and organization data. Previously built Libraries.io and worked at GitHub and Tidelift.",
+    bio: "Open source metadata specialist behind ecosyste.ms, the open dataset and API that powers Open Sustainable Technology’s project and organization data. Previously built Libraries.io and worked at GitHub and Tidelift.",
     avatarUrl: "https://avatars.githubusercontent.com/u/1060?v=4",
     links: [
       { label: "GitHub", url: "https://github.com/andrewnez" },

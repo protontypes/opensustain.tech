@@ -15,6 +15,7 @@ import { useTheme } from "@/lib/hooks/use-theme";
 import type { TopicsHeatmapPayload } from "@/lib/types";
 
 import { useChartExport } from "@/lib/charts/use-chart-export";
+import { useUrlNumber } from "@/lib/hooks/use-url-state";
 
 import { EChart } from "./echart";
 import { ExportMenu } from "./export-menu";
@@ -39,7 +40,7 @@ export function TopicsHeatmapChart({
 }) {
   const [payload, setPayload] = useState<TopicsHeatmapPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [topN, setTopN] = useState(defaultTopN);
+  const [topN, setTopN] = useUrlNumber("heatmap-top", defaultTopN);
   const tokens = useChartTokens();
   const theme = useTheme();
   const ramp = useMemo(() => rampFor(), [theme]);
@@ -179,7 +180,7 @@ export function TopicsHeatmapChart({
   if (error) {
     return (
       <div className="viz-state viz-state--error" role="alert">
-        <p>The topics heatmap could not be loaded ({error}).</p>
+        <p>The topics heatmap could not be loaded ({error}). Reload the page to try again.</p>
       </div>
     );
   }

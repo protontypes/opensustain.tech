@@ -54,7 +54,7 @@ export function SunburstColorBar({
             that report this metric, shaded{" "}
             {hueLabel
               ? `within ${hueLabel}'s color`
-              : "within each category's own color"}
+              : "within each category’s own color"}
             .
           </p>
         </>

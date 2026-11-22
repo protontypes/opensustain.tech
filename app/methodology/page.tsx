@@ -113,7 +113,7 @@ export default async function MethodologyPage() {
         <Panel
           title="Ecosystem health views"
           description="Three charts on Project Analytics describe the ecosystem as a whole rather than rank the projects in it. All three are computed in the browser from the same project records as the rest of that page, and follow its filters."
-          notes="A per-year commit trend is not shown: the project data records each repository's first commit, latest commit and lifetime commit total, but not when the commits in between were made."
+          notes="A per-year commit trend is not shown: the project data records each repository’s first commit, latest commit and lifetime commit total, but not when the commits in between were made."
         >
           <dl className="definition-list">
             <div className="definition-list__item">

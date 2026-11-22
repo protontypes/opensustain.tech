@@ -507,7 +507,7 @@ export function EcosystemSunburst({ variant = "full", selectionSlot }: Props) {
   if (error) {
     return (
       <div className="viz-state viz-state--error" role="alert">
-        <p>The ecosystem data could not be loaded ({error}).</p>
+        <p>The ecosystem data could not be loaded ({error}). Reload the page to try again.</p>
         <button
           type="button"
           className="viz-button"

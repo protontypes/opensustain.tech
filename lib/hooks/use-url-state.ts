@@ -79,3 +79,35 @@ export function listParam(
   if (!raw) return [];
   return raw.split(",").map((part) => part.trim()).filter(Boolean);
 }
+
+/**
+ * One chart control kept in the address bar, so a shared link reopens the same
+ * view. The default stays out of the URL; a value the control does not offer
+ * (an edited link) falls back to the default.
+ */
+export function useUrlParam<T extends string>(
+  key: string,
+  fallback: T,
+  allowed?: readonly T[],
+): [T, (next: T) => void] {
+  const { params, write } = useUrlState();
+  const raw = params?.get(key);
+  const value =
+    raw !== null && raw !== undefined && (!allowed || allowed.includes(raw as T))
+      ? (raw as T)
+      : fallback;
+  const set = useCallback(
+    (next: T) => write({ [key]: next === fallback ? null : next }),
+    [key, fallback, write],
+  );
+  return [value, set];
+}
+
+/** A numeric control (a "Top N" select) kept in the address bar. */
+export function useUrlNumber(key: string, fallback: number): [number, (next: number) => void] {
+  const [raw, setRaw] = useUrlParam(key, String(fallback));
+  const parsed = Number(raw);
+  const value = Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+  const set = useCallback((next: number) => setRaw(String(next)), [setRaw]);
+  return [value, set];
+}

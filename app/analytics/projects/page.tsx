@@ -83,8 +83,8 @@ export default async function ProjectsPage() {
         <Panel
           id="ecosystem-growth"
           title="Ecosystem growth"
-          description="How many tools existed, year by year — derived from each project's first commit."
-          notes="The start year is estimated from each project's age, so a repository migrated from elsewhere reads as younger than the work in it. Projects that started before 2005 are counted in 2005. “Active” keeps only projects still committing today."
+          description="How many tools existed, year by year — derived from each project’s first commit."
+          notes="The start year is estimated from each project’s age, so a repository migrated from elsewhere reads as younger than the work in it. Projects that started before 2005 are counted in 2005. “Active” keeps only projects still committing today."
         >
           <EcosystemGrowthChart />
         </Panel>

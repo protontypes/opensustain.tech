@@ -40,6 +40,9 @@ export default function TalksPage() {
                     <img
                       src={presentation.thumbnailUrl}
                       alt=""
+                      // YouTube's hqdefault frame; the card's 16:9 box crops it.
+                      width={480}
+                      height={360}
                       loading="lazy"
                     />
                     <span className="presentation-card__play" aria-hidden="true">

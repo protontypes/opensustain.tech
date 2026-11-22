@@ -34,6 +34,7 @@ import {
 } from "@/lib/sunburst/export";
 import { ancestors, flatten, matchesQuery } from "@/lib/sunburst/tree";
 import type { SunburstNode } from "@/lib/sunburst/types";
+import { useUrlNumber } from "@/lib/hooks/use-url-state";
 
 import { OrgFilteredReset, useOrganizationFilters } from "../organization-filters";
 import { ExportMenu } from "../export-menu";
@@ -60,7 +61,7 @@ export function OrganizationSunburst({
     null,
   );
   const [error, setError] = useState<string | null>(null);
-  const [topN, setTopN] = useState(40);
+  const [topN, setTopN] = useUrlNumber("ring-orgs", 40);
   const [zoomId, setZoomId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [focusedIndex, setFocusedIndex] = useState(-1);
@@ -281,7 +282,7 @@ export function OrganizationSunburst({
   if (error) {
     return (
       <div className="viz-state viz-state--error" role="alert">
-        <p>Organization data could not be loaded ({error}).</p>
+        <p>Organization data could not be loaded ({error}). Reload the page to try again.</p>
       </div>
     );
   }
@@ -353,7 +354,7 @@ export function OrganizationSunburst({
           <SunburstSearch
             query={query}
             onQuery={setQuery}
-            placeholder="Organization or project name"
+            placeholder="Organization or project name…"
           />
           <label className="viz-field viz-field--select">
             <span className="viz-field__label">Show</span>

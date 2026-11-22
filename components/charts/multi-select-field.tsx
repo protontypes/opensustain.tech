@@ -149,6 +149,9 @@ export function MultiSelectField({
         <input
           ref={searchRef}
           type="search"
+          name={`${noun}-search`}
+          autoComplete="off"
+          spellCheck={false}
           className={styles.search}
           placeholder={`Search ${noun}…`}
           aria-label={`Search ${noun}`}

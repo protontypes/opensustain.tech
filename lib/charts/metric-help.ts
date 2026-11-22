@@ -38,7 +38,7 @@ export const METRIC_HELP: Partial<Record<RankingMetricId, MetricHelp>> = {
   dds: {
     text:
       "Development Distribution Score: how evenly commits are spread across a " +
-      "project's contributors, from 0 to 1. Higher is a broader base; lower " +
+      "project’s contributors, from 0 to 1. Higher is a broader base; lower " +
       "means a single maintainer carries the project.",
     href: "https://report.opensustain.tech/chapters/development-distribution-score.html",
     hrefLabel: "DDS in the OpenSustain report",
@@ -52,13 +52,13 @@ export const METRIC_HELP: Partial<Record<RankingMetricId, MetricHelp>> = {
   downloads_last_month: {
     text:
       "Package-registry downloads in the last month. Only projects published " +
-      "to a registry have one, so a zero is usually 'not published' rather " +
-      "than 'unused'.",
+      "to a registry have one, so a zero is usually ‘not published’ rather " +
+      "than ‘unused’.",
   },
   total_number_of_dependencies: {
     text: "How many packages this project itself depends on.",
   },
   contributors: { text: "Distinct people who have committed to the repository." },
   stars: { text: "Stars on the hosting platform — attention, not use." },
-  total_commits: { text: "Commits over the project's whole history." },
+  total_commits: { text: "Commits over the project’s whole history." },
 };

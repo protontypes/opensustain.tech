@@ -23,6 +23,7 @@ import type {
 import { useChartExport } from "@/lib/charts/use-chart-export";
 
 import { withBasePath } from "@/lib/base-path";
+import { useUrlParam } from "@/lib/hooks/use-url-state";
 
 import { EChart, registerMap } from "./echart";
 import { ExportMenu } from "./export-menu";
@@ -72,7 +73,10 @@ export function OrganizationsMap() {
   const [mapReady, setMapReady] = useState(false);
   const [width, setWidth] = useState(0);
   const [mapError, setMapError] = useState<string | null>(null);
-  const [metric, setMetric] = useState<Metric>("total_projects");
+  const [metric, setMetric] = useUrlParam<Metric>("map-metric", "total_projects", [
+    "total_projects",
+    "organization_count",
+  ]);
   const tokens = useChartTokens();
   const theme = useTheme();
   const filters = useOrganizationFilters();
@@ -260,7 +264,7 @@ export function OrganizationsMap() {
     return (
       <div className="viz-state viz-state--error" role="alert">
         <p>
-          The map could not be loaded ({error ?? mapError}).
+          The map could not be loaded ({error ?? mapError}). Reload the page to try again.
         </p>
       </div>
     );

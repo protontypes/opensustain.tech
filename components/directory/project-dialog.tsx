@@ -154,7 +154,7 @@ export function ProjectDialog({
           <header className="project-dialog__header">
             <Avatar src={project.avatar_url} name={project.name} size={56} square />
             <div className="project-dialog__heading">
-              <h2 id="project-dialog-title" className="project-dialog__title">
+              <h2 id="project-dialog-title" className="project-dialog__title" translate="no">
                 {project.name}
               </h2>
               <p className="project-dialog__taxonomy">
@@ -259,7 +259,7 @@ export function ProjectDialog({
                     <i className={`project-dialog__link-icon ${link.icon}`} aria-hidden="true" />
                     <span className="project-dialog__link-text">
                       <span className="project-dialog__link-label">{link.label}</span>
-                      <span className="project-dialog__link-url">{displayUrl(link.href)}</span>
+                      <span className="project-dialog__link-url" translate="no">{displayUrl(link.href)}</span>
                     </span>
                     <i
                       className="project-dialog__link-arrow fa-solid fa-arrow-up-right-from-square"

@@ -151,11 +151,14 @@ export function SunburstToolbar({
           </span>
           <input
             type="search"
+            name="highlight"
+            autoComplete="off"
+            spellCheck={false}
             value={draft}
             placeholder={
               compact
-                ? "Highlight projects in the chart"
-                : "Name, description, subcategory"
+                ? "Highlight projects in the chart…"
+                : "Name, description, subcategory…"
             }
             onChange={(event) => setDraft(event.target.value)}
           />

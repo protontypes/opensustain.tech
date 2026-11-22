@@ -12,6 +12,7 @@ import { useChartExport } from "@/lib/charts/use-chart-export";
 import { useAnalyticsPayload } from "@/lib/data/use-analytics-payload";
 import { formatDecimal, formatNumber, formatPercent } from "@/lib/format";
 import { useChartTokens } from "@/lib/hooks/use-chart-tokens";
+import { useUrlParam } from "@/lib/hooks/use-url-state";
 import type {
   ProjectRankingRecord,
   ProjectRankingsPayload,
@@ -44,7 +45,7 @@ function LoadError({ height, what, error }: { height: number; what: string; erro
   return (
     <div className="viz-state viz-state--error" style={{ minHeight: height }} role="alert">
       <p>
-        {what} could not be loaded ({error}).
+        {what} could not be loaded ({error}). Reload the page to try again.
       </p>
     </div>
   );
@@ -122,7 +123,10 @@ export function EcosystemGrowthChart() {
   const summary = useAnalyticsPayload<SummaryPayload>("summary");
   const filters = useProjectFilters();
   const tokens = useChartTokens();
-  const [activeOnly, setActiveOnly] = useState(false);
+  // "all" or "active" in the address bar, read back as the toggle's boolean.
+  const [growthView, setGrowthView] = useUrlParam<"all" | "active">("growth", "all", ["all", "active"]);
+  const activeOnly = growthView === "active";
+  const setActiveOnly = (next: boolean) => setGrowthView(next ? "active" : "all");
   const [width, setWidth] = useState(0);
 
   const growth = useMemo(() => {
@@ -510,7 +514,10 @@ export function StrengthInNumbersChart() {
   const summary = useAnalyticsPayload<SummaryPayload>("summary");
   const filters = useProjectFilters();
   const tokens = useChartTokens();
-  const [view, setView] = useState<StrengthView>("contributors");
+  const [view, setView] = useUrlParam<StrengthView>("strength", "contributors", [
+    "contributors",
+    "dds",
+  ]);
 
   const strength = useMemo(() => {
     const data = rankings.data;
@@ -688,7 +695,7 @@ export function StrengthInNumbersChart() {
       <p className="viz-chart__note">
         {view === "contributors"
           ? "A one-person tool is one resignation away from abandonment."
-          : "DDS is the share of commits not made by a project's most active contributor: 0 means one person made every commit."}
+          : "DDS is the share of commits not made by a project’s most active contributor: 0 means one person made every commit."}
       </p>
     </div>
   );

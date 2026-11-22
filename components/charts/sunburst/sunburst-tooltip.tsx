@@ -51,7 +51,7 @@ export function SunburstTooltip({ node, x, y, metric, metricLabels }: Props) {
 
   return createPortal(
     <div className="viz-tooltip" style={{ left, top }} role="tooltip">
-      <p className="viz-tooltip__title">{node.name}</p>
+      <p className="viz-tooltip__title" translate="no">{node.name}</p>
 
       {project ? (
         <>

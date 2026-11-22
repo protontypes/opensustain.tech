@@ -23,6 +23,7 @@ import type {
 } from "@/lib/types";
 
 import { useChartExport } from "@/lib/charts/use-chart-export";
+import { useUrlParam } from "@/lib/hooks/use-url-state";
 
 import { EChart } from "./echart";
 import { ExportMenu } from "./export-menu";
@@ -52,8 +53,14 @@ export function ProjectsOverTimeChart({
   // Shared with the Ecosystem Growth chart over the same records: one fetch.
   const { data: payload, error } =
     useAnalyticsPayload<ProjectsOverTimePayload>("projectsOverTime");
-  const [sizeMetric, setSizeMetric] =
-    useState<BubbleSizeMetricId>("contributors");
+  const [sizeMetric, setSizeMetric] = useUrlParam<BubbleSizeMetricId>("bubble", "contributors", [
+    "contributors",
+    "stars",
+    "downloads_last_month",
+    "total_commits",
+    "total_number_of_dependencies",
+    "citations",
+  ]);
   // Categories and subcategories come from the page's filter bar.
   const filters = useProjectFilters();
   const tokens = useChartTokens();
@@ -211,7 +218,7 @@ export function ProjectsOverTimeChart({
   if (error) {
     return (
       <div className="viz-state viz-state--error" role="alert">
-        <p>Project lifecycle data could not be loaded ({error}).</p>
+        <p>Project lifecycle data could not be loaded ({error}). Reload the page to try again.</p>
       </div>
     );
   }

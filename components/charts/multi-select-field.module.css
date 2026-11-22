@@ -27,6 +27,10 @@
   cursor: pointer;
 }
 
+.trigger:hover {
+  border-color: var(--color-black);
+}
+
 .trigger i {
   flex: none;
   font-size: 11px;
@@ -117,6 +121,7 @@
   max-height: 320px;
   overflow-y: auto;
   padding: 6px 0;
+  overscroll-behavior: contain;
 }
 
 .group {

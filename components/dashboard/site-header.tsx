@@ -239,7 +239,7 @@ export function SiteHeader() {
             width={200}
             height={200}
           />
-          <span className="site-mark__word">
+          <span className="site-mark__word" translate="no">
             Open Sustainable
             <br />
             Technology

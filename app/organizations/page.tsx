@@ -103,7 +103,7 @@ export default async function OrganizationsPage() {
           id="where-the-organizations-are"
           title="Where the organizations are"
           description="Every organization behind these projects, by the country it records. Shade the map by projects or by organizations; countries are joined on their ISO 3166-1 alpha-3 code."
-          notes={`Projects have no country of their own; this is where the organization behind them is based, and ${formatNumber(withoutLocation)} of those give no location at all. Singapore is drawn from its own bounding box, which the map's source omits at this scale.`}
+          notes={`Projects have no country of their own; this is where the organization behind them is based, and ${formatNumber(withoutLocation)} of those give no location at all. Singapore is drawn from its own bounding box, which the map’s source omits at this scale.`}
         >
           <OrganizationsMap />
         </Panel>

@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import { useAnalyticsPayload } from "@/lib/data/use-analytics-payload";
 import { formatNumber } from "@/lib/format";
+import { useUrlNumber } from "@/lib/hooks/use-url-state";
 import {
   normalizeType,
   titleCase,
@@ -85,7 +86,7 @@ function Frame({
   if (error) {
     return (
       <div className="viz-state viz-state--error" role="alert">
-        <p>Organization data could not be loaded ({error}).</p>
+        <p>Organization data could not be loaded ({error}). Reload the page to try again.</p>
       </div>
     );
   }
@@ -104,7 +105,7 @@ function Frame({
 export function TopOrganizationsChart() {
   const { records, data, error } = useFilteredOrganizations();
   const filters = useOrganizationFilters();
-  const [topN, setTopN] = useState(25);
+  const [topN, setTopN] = useUrlNumber("orgs-top", 25);
 
   const rows: BarDatum[] = useMemo(
     () =>
@@ -167,7 +168,7 @@ export function TopOrganizationsChart() {
 export function TopCountriesChart() {
   const { records, data, error } = useFilteredOrganizations();
   const filters = useOrganizationFilters();
-  const [topN, setTopN] = useState(25);
+  const [topN, setTopN] = useUrlNumber("countries-top", 25);
 
   const counted = useMemo(() => {
     const index = filters.index;

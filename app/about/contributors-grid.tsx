@@ -18,6 +18,7 @@ export function ContributorsGrid({ contributors }: { contributors: Contributor[]
             target="_blank"
             rel="noreferrer"
             title={contributor.login}
+            translate="no"
           >
             {contributor.login}
           </a>

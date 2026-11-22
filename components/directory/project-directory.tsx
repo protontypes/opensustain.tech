@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { withBasePath } from "@/lib/base-path";
 import { param, useUrlState } from "@/lib/hooks/use-url-state";
+import { routes } from "@/lib/navigation";
 import { useDirectory } from "@/lib/data/use-directory";
 import { formatCompactNumber, formatNumber, pluralize } from "@/lib/format";
 import { categoryColor } from "@/lib/sunburst/color";
@@ -92,9 +94,10 @@ function flattenProjects(data: DirectoryProject[] | DirectoryPayload): Directory
 }
 
 /**
- * Opens the project overlay. A real button, stretched over its card or row by
- * `::after`, so the whole card is the click target while keyboard and
- * screen-reader users meet one named control per project.
+ * Opens the project overlay. A real link to the project's own address
+ * (?project=…), stretched over its card or row by `::after`, so the whole card
+ * is the click target, keyboard and screen-reader users meet one named control
+ * per project, and Cmd/Ctrl-click or a middle click opens it in a new tab.
  */
 function OpenButton({
   project,
@@ -104,14 +107,21 @@ function OpenButton({
   onOpen: (project: DirectoryProject) => void;
 }) {
   return (
-    <button
-      type="button"
+    <a
       className="directory-open"
+      href={`${withBasePath(routes.projects)}?${new URLSearchParams({ project: project.url })}`}
       aria-haspopup="dialog"
-      onClick={() => onOpen(project)}
+      translate="no"
+      onClick={(event) => {
+        // A modified or middle click is the browser's: a new tab or window.
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)
+          return;
+        event.preventDefault();
+        onOpen(project);
+      }}
     >
       {project.name}
-    </button>
+    </a>
   );
 }
 
@@ -496,7 +506,10 @@ export function ProjectDirectory() {
           <span className="viz-field__label">Search</span>
           <input
             type="search"
-            placeholder="Name, description or topic"
+            name="q"
+            autoComplete="off"
+            spellCheck={false}
+            placeholder="Name, description or topic…"
             value={query}
             onChange={(event) => applyFilters({ q: event.target.value })}
           />

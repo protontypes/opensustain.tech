@@ -250,6 +250,9 @@ a {
 
 img {
   max-width: 100%;
+  /* width/height attributes reserve the box; auto keeps the ratio when CSS
+     sets only the width. A class that sets a height still wins. */
+  height: auto;
   display: block;
 }
 
@@ -1584,7 +1587,9 @@ a.panel:hover .panel-title {
     padding: 20px 0 0;
   }
 
-  a.panel {
+  /* As specific as the rule above, so a card you open keeps its side padding
+     (it lost it, and its text ran into its own border). */
+  a.panel:not(.panel--prose) {
     padding: 20px 16px;
   }
 }
@@ -2821,9 +2826,8 @@ a.panel:hover .panel-title {
   padding-bottom: 32px;
   margin-bottom: 32px;
   border-bottom: 1px solid var(--color-border);
-  position: sticky;
-  top: 0;
-  z-index: var(--z-sticky);
+  /* Not sticky: stuck at top 0 it slid under the sticky header, hid itself
+     and left a strip that covered keyboard focus on the rows. */
   background: var(--color-bg);
 }
 
@@ -5105,4 +5109,75 @@ input[type="search"]::-webkit-search-cancel-button {
     .viz-colorbar__ticks, .selection-card dd, .project-dialog__metric dd,
     .viz-chart__caption, .directory-group__count) {
   font-variant-numeric: var(--figures-data);
+}
+
+/* ============================================================
+   Hover states (web interface guidelines)
+   Every link and button answers the pointer, in the same terms
+   as its neighbours: Forest for text actions, ink for outlines,
+   paper on the frame.
+   ============================================================ */
+.nav-toggle:hover {
+  border-color: var(--color-on-frame);
+  color: var(--color-on-frame);
+}
+
+.mobile-nav__link:hover {
+  color: var(--color-link);
+}
+
+.viz-breadcrumb__link:not(:disabled):hover {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.viz-hole__button:not(.viz-hole__button--static):hover .viz-hole__back {
+  color: var(--color-forest-hover);
+}
+
+.category-key__all:hover,
+.directory-filters__clear:hover {
+  color: var(--color-forest-hover);
+  text-decoration-color: currentColor;
+}
+
+.site-mark:hover .site-mark__word {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* ============================================================
+   Touch and scroll (web interface guidelines)
+   ============================================================ */
+/* No double-tap zoom delay on anything you tap, and a tap flash in the
+   action colour rather than the browser's grey. */
+a,
+button,
+input,
+select,
+label,
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--color-forest) 15%, transparent);
+}
+
+/* Scrolling inside an overlay never scrolls the page behind it. */
+.project-dialog,
+.project-dialog__body,
+.hero-selection,
+.mobile-nav {
+  overscroll-behavior: contain;
+}
+
+
+/* A post heading raised from h3 to h2 for the outline keeps the h3 look. */
+.prose h2.prose-subhead {
+  font-size: 18px;
+  margin: 28px 0 8px;
+}
+
+.prose h2.prose-subhead:first-child {
+  margin-top: 0;
 }

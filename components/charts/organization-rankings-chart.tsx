@@ -21,6 +21,7 @@ import type {
 } from "@/lib/types";
 
 import { useChartExport } from "@/lib/charts/use-chart-export";
+import { useUrlNumber, useUrlParam } from "@/lib/hooks/use-url-state";
 
 import { EChart } from "./echart";
 import { ExportMenu } from "./export-menu";
@@ -61,10 +62,10 @@ export function OrganizationRankingsChart({
     null,
   );
   const [error, setError] = useState<string | null>(null);
-  const [category, setCategory] = useState(ALL);
+  const [category, setCategory] = useUrlParam<string>("rank-category", ALL);
   // 25, not the payload's default_top_n: that is 60, matched no option in the
   // select, and drew ~60 bars under a control reading "Top 10".
-  const [topN, setTopN] = useState(25);
+  const [topN, setTopN] = useUrlNumber("rank-top", 25);
   const tokens = useChartTokens();
   const theme = useTheme();
   const filters = useOrganizationFilters();
@@ -229,7 +230,7 @@ export function OrganizationRankingsChart({
   if (error) {
     return (
       <div className="viz-state viz-state--error" role="alert">
-        <p>Organization rankings could not be loaded ({error}).</p>
+        <p>Organization rankings could not be loaded ({error}). Reload the page to try again.</p>
       </div>
     );
   }

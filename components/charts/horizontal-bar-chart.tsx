@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 
 import type { EChartsOption } from "echarts";
 
@@ -88,6 +88,7 @@ export function HorizontalBarChart({
   rowHeight = 26,
   scale = "log",
   emptyMessage = "Nothing to show.",
+  emptyAction,
   clickNote,
   onSelect,
   exportName,
@@ -102,6 +103,8 @@ export function HorizontalBarChart({
   rowHeight?: number;
   scale?: BarScale;
   emptyMessage?: string;
+  /** The one next step an empty chart offers, such as resetting filters. */
+  emptyAction?: ReactNode;
   /** Footer line in the tooltip; only shown for rows that carry an href. */
   clickNote?: string;
   onSelect?: (datum: BarDatum) => void;
@@ -133,6 +136,7 @@ export function HorizontalBarChart({
     return (
       <div className="viz-state">
         <p className="viz-state__label">{emptyMessage}</p>
+        {emptyAction}
       </div>
     );
   }

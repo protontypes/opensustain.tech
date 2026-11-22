@@ -24,7 +24,7 @@ import { useChartExport } from "@/lib/charts/use-chart-export";
 
 import { EChart } from "./echart";
 import { ExportMenu } from "./export-menu";
-import { useOrganizationFilters } from "./organization-filters";
+import { OrgFilteredReset, useOrganizationFilters } from "./organization-filters";
 import { TopNField } from "./top-n-field";
 
 const ALL = "All categories";
@@ -274,6 +274,7 @@ export function OrganizationRankingsChart({
               ? "No organizations match the current filters."
               : `No organizations work in ${category}.`}
           </p>
+          {filters.active ? <OrgFilteredReset /> : null}
         </div>
       ) : (
         <EChart

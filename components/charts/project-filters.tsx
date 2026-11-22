@@ -25,6 +25,8 @@ export type ProjectFilters = {
   matches: (category: string, subCategory: string) => boolean;
   /** Names the filtered view in export filenames; null when unfiltered. */
   exportPart: string | null;
+  /** Clears both filters, as the bar's Reset does; an empty chart offers it. */
+  reset: () => void;
 };
 
 const EMPTY: ProjectFilters = {
@@ -33,6 +35,7 @@ const EMPTY: ProjectFilters = {
   active: false,
   matches: () => true,
   exportPart: null,
+  reset: () => {},
 };
 
 const Context = createContext<ProjectFilters>(EMPTY);
@@ -155,8 +158,9 @@ export function ProjectFiltersProvider({
         : picked.length === 1
           ? picked[0]
           : `${picked.length}-filters`,
+      reset: () => choose({ categories: [], subCategories: [] }),
     };
-  }, [selectedCategories, selectedSubCategories]);
+  }, [selectedCategories, selectedSubCategories, choose]);
 
   return (
     <Context.Provider value={value}>
@@ -195,5 +199,18 @@ export function ProjectFiltersProvider({
 
       {children}
     </Context.Provider>
+  );
+}
+
+/** A chart the filters have emptied, with the one way back: the bar's Reset. */
+export function FilteredEmpty() {
+  const { reset } = useProjectFilters();
+  return (
+    <div className="viz-state">
+      <p className="viz-state__label">No projects match these filters.</p>
+      <button type="button" className="viz-button" onClick={reset}>
+        Reset filters
+      </button>
+    </div>
   );
 }

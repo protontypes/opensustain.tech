@@ -13,7 +13,7 @@ import type {
 } from "@/lib/types";
 
 import { HorizontalBarChart, type BarDatum } from "./horizontal-bar-chart";
-import { useProjectFilters } from "./project-filters";
+import { FilteredEmpty, useProjectFilters } from "./project-filters";
 import { TopNField } from "./top-n-field";
 
 /** The pipeline's stand-in for a missing value, in every field it counts. */
@@ -161,13 +161,7 @@ function Frame({
       </div>
     );
   }
-  if (counts.matched === 0) {
-    return (
-      <div className="viz-state">
-        <p className="viz-state__label">No projects match these filters.</p>
-      </div>
-    );
-  }
+  if (counts.matched === 0) return <FilteredEmpty />;
   return (
     <>
       {children}

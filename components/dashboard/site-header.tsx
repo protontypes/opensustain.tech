@@ -89,9 +89,12 @@ function NavDropdown({
   const menuId = useId();
   const active = items.some((item) => isActive(pathname, item.href));
 
-  useEffect(() => {
+  // Close on navigation, adjusted during render rather than in an effect.
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -195,10 +198,13 @@ export function SiteHeader() {
   }, []);
 
   // Close the mobile menu on navigation, so a tap on a link does not leave the
-  // panel covering the page it just opened.
-  useEffect(() => {
+  // panel covering the page it just opened. Adjusted during render, not in an
+  // effect.
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
     setMenuOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     if (!menuOpen) return;

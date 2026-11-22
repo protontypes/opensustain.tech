@@ -31,7 +31,7 @@ import {
 import { ancestors, flatten, matchesQuery } from "@/lib/sunburst/tree";
 import type { SunburstNode } from "@/lib/sunburst/types";
 
-import { useOrganizationFilters } from "../organization-filters";
+import { OrgFilteredReset, useOrganizationFilters } from "../organization-filters";
 import { ExportMenu } from "../export-menu";
 import { SunburstNodeTooltip } from "./sunburst-node-tooltip";
 import { SunburstSearch } from "./sunburst-search";
@@ -361,6 +361,7 @@ export function SubcategorySunburst({
               <p className="viz-state__label">
                 No organizations match the current filters.
               </p>
+              <OrgFilteredReset />
             </div>
           ) : (
             <div className="viz-chart__stage" style={{ height: size }}>

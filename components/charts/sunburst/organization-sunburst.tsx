@@ -35,7 +35,7 @@ import {
 import { ancestors, flatten, matchesQuery } from "@/lib/sunburst/tree";
 import type { SunburstNode } from "@/lib/sunburst/types";
 
-import { useOrganizationFilters } from "../organization-filters";
+import { OrgFilteredReset, useOrganizationFilters } from "../organization-filters";
 import { ExportMenu } from "../export-menu";
 import { SunburstNodeTooltip } from "./sunburst-node-tooltip";
 import { SunburstSearch } from "./sunburst-search";
@@ -476,9 +476,10 @@ export function OrganizationSunburst({
           ) : null}
 
           {limits.matched === 0 ? (
-            <p className="viz-chart__note" role="status">
-              No organizations match the current filters.
-            </p>
+            <div className="viz-state" role="status">
+              <p className="viz-state__label">No organizations match the current filters.</p>
+              <OrgFilteredReset />
+            </div>
           ) : limits.hidden > 0 ? (
             <p className="viz-chart__note" role="status">
               {pluralize(limits.hidden, "smaller organization")} (

@@ -100,7 +100,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: var(--z-local);
 }
 
 /*
@@ -190,7 +190,7 @@
      author's own link stays independently clickable/focusable instead of
      being covered by the whole-card link. */
   position: relative;
-  z-index: 2;
+  z-index: var(--z-local-above);
   display: inline-flex;
   color: var(--color-text-secondary);
 }

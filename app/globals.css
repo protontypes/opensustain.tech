@@ -28,9 +28,8 @@
   --color-bg-alt: #f1ebdf;
   --color-card-bg: #fcfaf5;
   --color-border: #dfd6c5;
-  /* Loading skeleton bars: a grey a step under the border, and the lighter band that moves across it. */
+  /* Loading skeleton bars: a grey a step under the border; they pulse in opacity. */
   --color-skeleton: #e8e0d0;
-  --color-skeleton-shine: #f3eee4;
   --color-header-bg: #10112d;
   /* A shade off the page so the community strip reads as a band, not a panel. */
   --color-banner-bg: #10112d;
@@ -110,8 +109,21 @@
   /* Motion: short and plain. Colour and outline changes only, never layout. */
   --duration-fast: 120ms;
   --duration-base: 180ms;
-  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: ease-out;
   --opacity-disabled: 0.45;
+  /* One stacking scale; nothing uses a raw z-index. */
+  --z-local: 1;
+  --z-local-above: 2;
+  --z-sticky: 100;
+  --z-dropdown: 200;
+  --z-header: 1000;
+  --z-overlay: 1100;
+  --z-tooltip: 2000;
+  --z-skip: 3000;
+  /* Two elevations, on Tailwind's default shadow geometry: lg for menus,
+     popovers, tooltips and the floating card; 2xl for the modal dialog. */
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
   /* Headings lose a step of weight on the dark ground, where type blooms. */
   --weight-heading: 600;
   /*
@@ -166,7 +178,6 @@
   --color-card-bg: #20233f;
   --color-border: #33375c;
   --color-skeleton: #262a4a;
-  --color-skeleton-shine: #30345a;
   --color-text: #e6dfd0;
   --color-text-secondary: #b5ad9c;
   --color-silver: #2a2e4d;
@@ -188,6 +199,8 @@
   --wash-sage: #212b36;
   --color-focus: #9cc7a4;
   --color-green: #9cc7a4;
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.6);
   --color-accent: #e8735a;
   --color-on-accent: #10112d;
   /* The frame sits a step darker than the dark page, so it still reads. */
@@ -199,10 +212,8 @@
   --color-frame-raised: #171a3a;
 }
 
-/* --- Global Theme Transition --- */
-* {
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
+/* No global transition: the theme switches at once, and each control animates
+   only its own colour, briefly (DESIGN.md, "Motion"). */
 
 /* --- Reset & Base --- */
 *,
@@ -255,7 +266,6 @@ h1 {
   font-size: var(--text-3xl);
   font-weight: var(--weight-heading);
   font-stretch: var(--stretch-display);
-  letter-spacing: -0.01em;
 }
 
 h2 {
@@ -350,7 +360,7 @@ html {
   top: 0;
   background: var(--color-header-bg);
   backdrop-filter: blur(8px);
-  z-index: 1000;
+  z-index: var(--z-header);
 }
 
 .header-inner {
@@ -369,7 +379,6 @@ html {
   font-family: var(--font-heading);
   font-size: 22px;
   font-weight: 700;
-  letter-spacing: -0.02em;
   color: var(--color-wordmark);
 }
 
@@ -546,7 +555,7 @@ html {
   position: absolute;
   top: calc(100% + 14px);
   left: -16px;
-  z-index: 1010;
+  z-index: var(--z-dropdown);
   display: flex;
   flex-direction: column;
   min-width: 260px;
@@ -637,7 +646,7 @@ html {
   position: absolute;
   top: 8px;
   left: 8px;
-  z-index: 2000;
+  z-index: var(--z-skip);
   padding: 10px 16px;
   background: var(--color-card-bg);
   color: var(--color-link);
@@ -705,17 +714,18 @@ html {
  */
 .hero-selection:not(:empty) {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 1100;
+  /* Clear of a phone's home indicator and rounded corners. */
+  right: calc(24px + env(safe-area-inset-right));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: var(--z-overlay);
   width: min(420px, calc(100vw - 48px));
-  max-height: 70vh;
+  max-height: 70dvh;
   overflow-y: auto;
   padding: 16px 18px;
   background: var(--color-card-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-surface);
-  box-shadow: 0 12px 32px rgba(19, 38, 43, 0.18);
+  box-shadow: var(--shadow-lg);
 }
 
 .selection-card__head {
@@ -965,8 +975,8 @@ html {
   }
 
   .hero-selection:not(:empty) {
-    inset-inline: 12px;
-    bottom: 12px;
+    inset-inline: calc(12px + env(safe-area-inset-left)) calc(12px + env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
     width: auto;
   }
 
@@ -1154,7 +1164,7 @@ a.panel:hover .panel-title {
 .page-filters {
   position: sticky;
   top: 76px;
-  z-index: 900;
+  z-index: var(--z-sticky);
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -1414,7 +1424,7 @@ a.panel:hover .panel-title {
 }
 
 .site-content {
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 /* ============================================================
@@ -1464,7 +1474,6 @@ a.panel:hover .panel-title {
   font-family: var(--font-heading);
   font-size: 20px;
   font-weight: 700;
-  letter-spacing: -0.02em;
   color: var(--color-wordmark);
 }
 
@@ -1639,7 +1648,7 @@ a.panel:hover .panel-title {
   --viz-grid-line: rgba(36, 33, 28, 0.1);
   --viz-tooltip-bg: rgba(251, 248, 241, 0.97);
   --viz-tooltip-border: rgba(36, 33, 28, 0.18);
-  --viz-tooltip-shadow: 0 14px 40px rgba(36, 33, 28, 0.14);
+  --viz-tooltip-shadow: var(--shadow-lg);
 
   --viz-focus-color: var(--color-focus);
   --viz-zoom-duration: 750ms;
@@ -1665,7 +1674,6 @@ a.panel:hover .panel-title {
   --viz-grid-line: rgba(236, 228, 210, 0.12);
   --viz-tooltip-bg: rgba(29, 32, 56, 0.97);
   --viz-tooltip-border: rgba(236, 228, 210, 0.16);
-  --viz-tooltip-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
   --viz-centre-root: #1d2038;
 }
 
@@ -1923,20 +1931,19 @@ a.panel:hover .panel-title {
   position: absolute;
   right: 0;
   top: calc(100% + 4px);
-  z-index: 30;
+  z-index: var(--z-dropdown);
   display: flex;
   flex-direction: column;
   min-width: 120px;
   background: var(--color-card-bg);
   border: 1px solid var(--color-border);
-  box-shadow: 0 14px 40px rgba(19, 38, 43, 0.12);
+  box-shadow: var(--shadow-lg);
 }
 
 .viz-menu__list button {
   font-family: var(--font-ui);
   font-size: var(--text-sm);
   font-weight: 700;
-  letter-spacing: 0.08em;
   text-align: left;
   padding: 12px 16px;
   border: none;
@@ -2137,7 +2144,6 @@ a.panel:hover .panel-title {
   font-size: clamp(11px, calc(var(--viz-hole-d, 250px) * 0.085), 21px);
   font-weight: 700;
   line-height: 1.12;
-  letter-spacing: -0.01em;
   color: var(--color-black);
   text-wrap: balance;
 }
@@ -2187,9 +2193,6 @@ a.panel:hover .panel-title {
   display: none;
 }
 
-.viz-hole--compact .viz-hole__eyebrow {
-  letter-spacing: 0.1em;
-}
 
 .viz-hole--tiny .viz-hole__eyebrow {
   display: none;
@@ -2415,7 +2418,6 @@ a.panel:hover .panel-title {
   font-family: var(--font-heading);
   font-size: 22px;
   font-weight: var(--weight-heading);
-  letter-spacing: -0.01em;
   margin: 12px 0 4px;
   color: var(--color-black);
 }
@@ -2480,7 +2482,7 @@ a.panel:hover .panel-title {
    ============================================================ */
 .viz-tooltip {
   position: fixed;
-  z-index: 2000;
+  z-index: var(--z-tooltip);
   width: 330px;
   max-width: calc(100vw - 24px);
   padding: 16px 18px;
@@ -2496,7 +2498,6 @@ a.panel:hover .panel-title {
   font-family: var(--font-heading);
   font-size: 16px;
   font-weight: 700;
-  letter-spacing: -0.02em;
   line-height: 1.2;
   color: var(--color-black);
 }
@@ -2822,7 +2823,7 @@ a.panel:hover .panel-title {
   border-bottom: 1px solid var(--color-border);
   position: sticky;
   top: 0;
-  z-index: 5;
+  z-index: var(--z-sticky);
   background: var(--color-bg);
 }
 
@@ -3122,11 +3123,11 @@ a.panel:hover .panel-title {
   border-radius: var(--radius-surface);
   background: var(--color-card-bg);
   color: var(--color-text);
-  box-shadow: 0 24px 64px rgba(19, 38, 43, 0.35);
+  box-shadow: var(--shadow-2xl);
 }
 
 .project-dialog::backdrop {
-  background: rgba(19, 38, 43, 0.6);
+  background: color-mix(in srgb, var(--color-frame) 60%, transparent);
   backdrop-filter: blur(2px);
 }
 
@@ -3201,7 +3202,6 @@ a.panel:hover .panel-title {
   font-family: var(--font-heading);
   font-size: 30px;
   line-height: 1.15;
-  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 
@@ -3470,7 +3470,7 @@ a.panel:hover .panel-title {
    layout, grey bars stand in for the text, and the whole thing fades in after
    a moment so a fast load goes straight to the rows without a flash. */
 .directory--loading {
-  animation: sk-in 0.3s ease 0.2s both;
+  animation: sk-in 0.2s ease-out 0.2s both;
 }
 
 
@@ -3478,9 +3478,8 @@ a.panel:hover .panel-title {
   display: block;
   --lh: 1.6em;
   border-radius: var(--radius-control);
-  background: linear-gradient(100deg, var(--color-skeleton) 40%, var(--color-skeleton-shine) 50%, var(--color-skeleton) 60%) var(--color-skeleton);
-  background-size: 300% 100%;
-  animation: sk-shine 1.6s ease-in-out infinite;
+  background: var(--color-skeleton);
+  animation: sk-pulse 1.6s ease-in-out infinite;
 }
 
 /* A bar one line of text tall, centred in that line. --lh is the line height
@@ -3524,7 +3523,7 @@ a.panel:hover .panel-title {
 }
 
 @keyframes sk-in { from { opacity: 0; } }
-@keyframes sk-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes sk-pulse { 50% { opacity: 0.55; } }
 
 @media (prefers-reduced-motion: reduce) {
   .sk,
@@ -4210,7 +4209,6 @@ input:focus-visible,
 @media (max-width: 600px) {
   .home-hero__chart .viz-hole__title {
     font-size: 9px;
-    letter-spacing: -0.02em;
   }
 }
 
@@ -4248,7 +4246,6 @@ input:focus-visible,
   font-size: clamp(30px, 3.4vw, 40px);
   font-weight: 500;
   line-height: 1.05;
-  letter-spacing: -0.01em;
   font-variant-numeric: var(--figures-data);
   color: var(--color-black);
 }
@@ -5093,4 +5090,19 @@ input[type="search"]::-webkit-search-cancel-button {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 3l8 8M11 3l-8 8' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 3l8 8M11 3l-8 8' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
   opacity: 0.7;
+}
+
+/* The empty directory: what matched nothing, then the one way back. */
+.directory-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+/* Counts and figures in chips, badges and captions are data too. */
+:is(.viz-chip__count, .category-key__sub-count, .page-index span, .viz-hole__meta,
+    .viz-colorbar__ticks, .selection-card dd, .project-dialog__metric dd,
+    .viz-chart__caption, .directory-group__count) {
+  font-variant-numeric: var(--figures-data);
 }

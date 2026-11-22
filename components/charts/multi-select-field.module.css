@@ -59,7 +59,7 @@
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
-  z-index: 20;
+  z-index: var(--z-dropdown);
   width: max(100%, 320px);
   max-width: calc(100vw - 32px);
   background: var(--color-card-bg);

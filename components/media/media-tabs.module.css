@@ -40,5 +40,6 @@
   border-radius: var(--radius-control);
   background: var(--color-bg-alt);
   font-size: var(--text-sm);
+  font-variant-numeric: var(--figures-data);
   color: var(--color-text-secondary);
 }

@@ -15,7 +15,7 @@ import type {
 } from "@/lib/types";
 
 import { HorizontalBarChart, type BarDatum } from "./horizontal-bar-chart";
-import { useOrganizationFilters } from "./organization-filters";
+import { OrgFilteredReset, useOrganizationFilters } from "./organization-filters";
 import { TopNField } from "./top-n-field";
 
 function useOverview() {
@@ -144,6 +144,7 @@ export function TopOrganizationsChart() {
           labelWidth={220}
           clickNote="Click to open the organization"
           emptyMessage="No organizations match the current filters."
+          emptyAction={<OrgFilteredReset />}
           exportName="top-organizations"
           label={`Bar chart: top ${rows.length} organizations by listed projects`}
           labelColumn="organization"
@@ -217,6 +218,7 @@ export function TopCountriesChart() {
           valueLabel="Organizations"
           labelWidth={180}
           emptyMessage="No organizations match the current filters."
+          emptyAction={<OrgFilteredReset />}
           exportName="organizations-by-country"
           label={`Bar chart: top ${rows.length} countries by organization count`}
           labelColumn="country"
@@ -261,6 +263,7 @@ export function ContinentsChart() {
         // Six values from 4 to 410: on the log ramp the top three shared a stop.
         scale="linear"
         emptyMessage="No organizations match the current filters."
+          emptyAction={<OrgFilteredReset />}
         exportName="organizations-by-continent"
           label={`Bar chart: organizations by continent`}
         labelColumn="continent"
@@ -296,6 +299,7 @@ export function OrganizationTypesChart() {
         rowHeight={44}
         scale="linear"
         emptyMessage="No organizations match the current filters."
+          emptyAction={<OrgFilteredReset />}
         exportName="organizations-by-type"
           label={`Bar chart: organizations by type`}
         labelColumn="type"

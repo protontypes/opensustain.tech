@@ -26,7 +26,7 @@ import { useChartExport } from "@/lib/charts/use-chart-export";
 
 import { EChart } from "./echart";
 import { ExportMenu } from "./export-menu";
-import { useProjectFilters } from "./project-filters";
+import { FilteredEmpty, useProjectFilters } from "./project-filters";
 
 /**
  * Bubble radius, normalised against the points actually on screen.
@@ -248,9 +248,7 @@ export function ProjectsOverTimeChart({
           <p className="viz-state__label">Loading project lifecycles…</p>
         </div>
       ) : records.length === 0 ? (
-        <div className="viz-state">
-          <p className="viz-state__label">No projects match these filters.</p>
-        </div>
+        <FilteredEmpty />
       ) : (
         <EChart
           onWidth={setWidth}

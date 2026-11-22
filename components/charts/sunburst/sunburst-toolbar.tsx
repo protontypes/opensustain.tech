@@ -59,9 +59,13 @@ export function SunburstToolbar({
     return () => clearTimeout(timer);
   }, [draft]);
 
-  useEffect(() => {
-    setDraft((current) => (query === "" && current !== "" ? "" : current));
-  }, [query]);
+  // Follow an external reset (the query cleared elsewhere) during render, not
+  // in an effect, so the field never paints one frame of stale text.
+  const [prevQuery, setPrevQuery] = useState(query);
+  if (query !== prevQuery) {
+    setPrevQuery(query);
+    if (query === "" && draft !== "") setDraft("");
+  }
 
   return (
     <div className="viz-toolbar">

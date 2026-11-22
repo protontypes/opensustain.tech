@@ -563,10 +563,19 @@ export function ProjectDirectory() {
       ) : null}
 
       {filtered.length === 0 ? (
-        <p className="panel-description">
-          No projects match {activeFilters.map((filter) => filter.label).join(", ")}. Remove a
-          filter above to widen the search.
-        </p>
+        // One clear next action, the same reset as "Clear all" above.
+        <div className="directory-empty">
+          <p className="panel-description">
+            No projects match {activeFilters.map((filter) => filter.label).join(", ")}.
+          </p>
+          <button
+            type="button"
+            className="pill"
+            onClick={() => applyFilters({ q: "", topic: "", cat: ALL })}
+          >
+            Clear search and filters
+          </button>
+        </div>
       ) : (
         <>
           {/* One header for every group's columns, on the rows' own grid. */}

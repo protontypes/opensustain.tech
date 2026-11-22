@@ -26,7 +26,7 @@ import { withBasePath } from "@/lib/base-path";
 
 import { EChart, registerMap } from "./echart";
 import { ExportMenu } from "./export-menu";
-import { useOrganizationFilters } from "./organization-filters";
+import { OrgFilteredReset, useOrganizationFilters } from "./organization-filters";
 
 // Registered here rather than in echart.tsx: that module is imported by every
 // route with a chart, so registering the map there shipped it to all of them.
@@ -272,6 +272,7 @@ export function OrganizationsMap() {
         <p className="viz-state__label">
           No organizations match the current filters.
         </p>
+        <OrgFilteredReset />
       </div>
     );
   }

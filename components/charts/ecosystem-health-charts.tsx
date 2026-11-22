@@ -51,9 +51,13 @@ function LoadError({ height, what, error }: { height: number; what: string; erro
 }
 
 function Empty({ height }: { height: number }) {
+  const { reset } = useProjectFilters();
   return (
     <div className="viz-state" style={{ minHeight: height }}>
       <p className="viz-state__label">No projects match these filters.</p>
+      <button type="button" className="viz-button" onClick={reset}>
+        Reset filters
+      </button>
     </div>
   );
 }

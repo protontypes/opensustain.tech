@@ -325,8 +325,13 @@ export function ProjectRankingsChart() {
               ? `None of these ${formatNumber(eligible.length)} projects report ${
                   payload.metric_labels[metric] ?? metric
                 }.`
-              : "No projects match these filters. Try “All”, or widen the filters above."}
+              : "No projects match these filters."}
           </p>
+          {eligible.length === 0 && filters.active ? (
+            <button type="button" className="viz-button" onClick={filters.reset}>
+              Reset filters
+            </button>
+          ) : null}
         </div>
       ) : (
         <EChart

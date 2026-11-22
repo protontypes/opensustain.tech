@@ -34,6 +34,8 @@ export type OrganizationFilters = {
     rawCountry: string | null | undefined,
     rawType: string | null | undefined,
   ) => boolean;
+  /** Clears both filters, as the bar's Reset does; an empty chart offers it. */
+  reset: () => void;
 };
 
 /** Matches the label the types chart draws for organisations with no type. */
@@ -45,6 +47,7 @@ const EMPTY: OrganizationFilters = {
   active: false,
   index: null,
   matches: () => true,
+  reset: () => {},
 };
 
 const Context = createContext<OrganizationFilters>(EMPTY);
@@ -137,8 +140,9 @@ export function OrganizationFiltersProvider({
         if (type && (normalizeType(rawType) || UNKNOWN_TYPE) !== type) return false;
         return true;
       },
+      reset: () => choose({ country: "", type: "" }),
     };
-  }, [country, type, index]);
+  }, [country, type, index, choose]);
 
   return (
     <Context.Provider value={value}>
@@ -195,5 +199,15 @@ export function OrganizationFiltersProvider({
 
       {children}
     </Context.Provider>
+  );
+}
+
+/** The one way back from a chart the filters have emptied. */
+export function OrgFilteredReset() {
+  const { reset } = useOrganizationFilters();
+  return (
+    <button type="button" className="viz-button" onClick={reset}>
+      Reset filters
+    </button>
   );
 }

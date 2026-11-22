@@ -153,11 +153,11 @@ export default async function HomePage() {
         </div>
         <div className="container home-stats__source">
           <PageProvenance totals={totals} className="page-provenance--home">
-            {" "}
-            · Metrics from{" "}
+            Metrics from{" "}
             <a href="https://ecosyste.ms/" target="_blank" rel="noreferrer">
               Ecosyste.ms
             </a>
+            .{" "}
           </PageProvenance>
         </div>
       </section>

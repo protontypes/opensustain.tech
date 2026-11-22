@@ -25,3 +25,5 @@ tsconfig.tsbuildinfo
 
 #AI
 .impeccable/
+.claude.local/
+/DESIGN.md

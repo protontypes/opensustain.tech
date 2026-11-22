@@ -69,7 +69,7 @@ export function SunburstTooltip({ node, x, y, metric, metricLabels }: Props) {
                   : "viz-tooltip__status"
               }
             >
-              {project.is_active_last_365d ? "Active" : "Dormant"} · last commit{" "}
+              {project.is_active_last_365d ? "Active" : "Dormant"}, last commit{" "}
               {formatDate(project.latest_commit_activity)}
             </p>
           )}
@@ -94,7 +94,7 @@ export function SunburstTooltip({ node, x, y, metric, metricLabels }: Props) {
           </dl>
           )}
           <p className="viz-tooltip__hint">
-            Click to select · {"⌘"}/Ctrl-click to open the repository
+            Click to select, or {"⌘"}/Ctrl-click to open the repository
           </p>
         </>
       ) : (

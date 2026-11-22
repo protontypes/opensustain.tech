@@ -127,6 +127,9 @@ export function ProjectsOverTimeChart({
         top: 0,
         textStyle: { color: tokens.ink },
         pageTextStyle: { color: tokens.muted },
+        // ECharts' own page arrows are a stock blue; these follow the ink.
+        pageIconColor: tokens.inkStrong,
+        pageIconInactiveColor: tokens.border,
         inactiveColor: tokens.muted,
       },
       grid: { left: gutter + 16, right: 28, top: 92, bottom: 16 },

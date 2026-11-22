@@ -60,7 +60,7 @@ export function SiteFooter({ snapshot }: { snapshot: Snapshot }) {
         <div className="footer-bottom">
           {/* The year comes from the data, not the visitor's clock. */}
           <p className="footer-copyright">
-            © {snapshot.year} Open Sustainable Technology · Content under{" "}
+            © {snapshot.year} Open Sustainable Technology. Content under{" "}
             <a
               href="https://creativecommons.org/licenses/by/4.0/"
               target="_blank"
@@ -68,6 +68,7 @@ export function SiteFooter({ snapshot }: { snapshot: Snapshot }) {
             >
               CC BY 4.0
             </a>
+            .
           </p>
           <p className="footer-copyright">
             Data snapshot of <time dateTime={snapshot.iso}>{snapshot.label}</time>. Project

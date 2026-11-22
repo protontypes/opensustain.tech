@@ -46,7 +46,7 @@ export type SunburstNode = {
     url?: string;
     /**
      * The line under the tooltip title — what this node is, in this chart's
-     * terms ("Organization · mostly Energy Systems").
+     * terms ("Organization, mostly in Energy Systems").
      */
     subtitle?: string;
     stats?: { label: string; value: string }[];

@@ -114,7 +114,7 @@ export function TopOrganizationsChart() {
         value: record.total_listed_projects_in_organization,
         subtitle: [record.location_country, titleCase(record.form_of_organization)]
           .filter(Boolean)
-          .join(" · "),
+          .join(", "),
         body: record.organization_description || undefined,
         href: record.organization_url || undefined,
       })),

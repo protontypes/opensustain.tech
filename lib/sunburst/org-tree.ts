@@ -99,7 +99,7 @@ export function buildOrganizationTree(
     }
     orgNode.category = dominant;
     orgNode.detail!.subtitle = dominant
-      ? `Organization · mostly ${dominant}`
+      ? `Organization, mostly in ${dominant}`
       : "Organization";
 
     orgNode.totalLeaves = orgNode.children.length;

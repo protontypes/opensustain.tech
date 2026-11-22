@@ -28,15 +28,15 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  /* .panel sets padding: 32px (20px 16px on phones); the thumbnail below
-     bleeds through it with a matching negative margin so the image reaches
-     the card's edges. */
+  /* a.panel sets padding: 24px at every width; the thumbnail below bleeds
+     through it with a matching negative margin so the image reaches the
+     card's edges. */
 }
 
 .presentation-card__thumb {
   position: relative;
   aspect-ratio: 16 / 9;
-  margin: -32px -32px 16px;
+  margin: -24px -24px 16px;
   overflow: hidden;
   border-radius: var(--radius-surface) var(--radius-surface) 0 0;
   background: var(--color-bg-alt);
@@ -120,6 +120,8 @@ a.presentation-card:hover .presentation-card__thumb img {
   }
 }
 
+
+/* a.panel narrows to 20px 16px on phones; the bleed follows it. */
 @media (max-width: 768px) {
   .presentation-card__thumb {
     margin: -20px -16px 16px;

@@ -22,7 +22,21 @@ function withSiteFont(option: EChartsOption): EChartsOption {
   if (typeof document === "undefined") return option;
   const fontFamily = getComputedStyle(document.body).fontFamily;
   const own = (option.textStyle ?? {}) as Record<string, unknown>;
-  return { ...option, textStyle: { fontFamily, ...own } };
+  // 13px, the site's smallest text step, instead of ECharts' 12px default.
+  // Axes carry their own 12px default, so they take it separately; an axis
+  // that sets its own size keeps it.
+  const sized = (axis: unknown) => {
+    if (!axis || typeof axis !== "object") return axis;
+    const value = axis as Axis;
+    return { ...value, axisLabel: { fontSize: 13, ...value.axisLabel } };
+  };
+  const each = (axes: unknown) => (Array.isArray(axes) ? axes.map(sized) : sized(axes));
+  return {
+    ...option,
+    textStyle: { fontFamily, fontSize: 13, ...own },
+    ...(option.xAxis ? { xAxis: each(option.xAxis) } : {}),
+    ...(option.yAxis ? { yAxis: each(option.yAxis) } : {}),
+  } as EChartsOption;
 }
 
 echarts.use([

@@ -71,7 +71,7 @@ export function buildSubcategoryTree(
       totalLeaves: 0,
       activeLeaves: 0,
       detail: {
-        subtitle: category ? `Sub-category · ${category}` : "Sub-category",
+        subtitle: category ? `Sub-category of ${category}` : "Sub-category",
         liveCountLabel: "Organizations",
         leafNoun: "organization",
         hint: "Click to see its organizations",
@@ -97,7 +97,7 @@ export function buildSubcategoryTree(
         activeLeaves: 1,
         detail: {
           url: org.organization_url || undefined,
-          subtitle: `Organization · ${record.sub_category}`,
+          subtitle: `Organization in ${record.sub_category}`,
           leafNoun: "organization",
           country,
           orgType: type,

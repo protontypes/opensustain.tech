@@ -23,7 +23,7 @@ import { TopNField } from "./top-n-field";
 
 /** The sequential ramp, read from the design tokens rather than hardcoded. */
 function rampFor(): string[] {
-  const fallback = ["#7ecfcd", "#00a4bf", "#2563eb", "#223da2"];
+  const fallback = ["#e3cf9c", "#9fb08a", "#3f8285", "#14434a"];
   if (typeof window === "undefined") return fallback;
   const styles = getComputedStyle(document.documentElement);
   const stops = [0, 2, 4, 6]
@@ -130,7 +130,7 @@ export function TopicsHeatmapChart({
       xAxis: {
         type: "category",
         data: topics,
-        axisLabel: { rotate: 60, color: tokens.muted, fontSize: 10 },
+        axisLabel: { rotate: 60, color: tokens.muted, fontSize: 12 },
         axisLine: { lineStyle: { color: tokens.border } },
         splitArea: { show: false },
       },

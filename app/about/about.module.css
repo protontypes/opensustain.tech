@@ -206,7 +206,7 @@
 
 .role {
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   line-height: 1.5;
   color: var(--color-text-secondary);
   margin-top: 4px;
@@ -295,7 +295,7 @@
 .contributorsIndex li > span {
   order: 2;
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
   color: var(--color-text-secondary);
 }

@@ -548,7 +548,7 @@ export function EcosystemSunburst({ variant = "full", selectionSlot }: Props) {
   const rootMeta = `${pluralize(
     focusNode.visibleLeaves,
     view.activity === "active" ? "active project" : "project",
-  )} · ${pluralize(
+  )} in ${pluralize(
     // The raw child array ignores the legend's isolation, so this kept saying
     // "13 categories" with one category showing.
     focusNode.children.filter((child) => child.visibleLeaves > 0).length,
@@ -571,7 +571,7 @@ export function EcosystemSunburst({ variant = "full", selectionSlot }: Props) {
         : ROOT_HINT,
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join(". ");
 
   return (
     <div className={hero ? "viz-root viz-root--hero" : "viz-root"}>

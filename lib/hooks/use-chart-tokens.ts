@@ -47,16 +47,16 @@ const TOKEN_MAP: Record<keyof ChartTokens, string> = {
 const FALLBACK: ChartTokens = {
   ink: "#24211c",
   inkStrong: "#24211c",
-  muted: "#6a5f4c",
+  muted: "#675d4f",
   grid: "rgba(36, 33, 28, 0.1)",
-  border: "#ddd2bc",
+  border: "#dfd6c5",
   primary: "#1d6164",
   surface: "#fbf8f1",
   tooltipBg: "rgba(251, 248, 241, 0.97)",
   tooltipBorder: "rgba(36, 33, 28, 0.18)",
   tooltipShadow: "0 14px 40px rgba(36, 33, 28, 0.14)",
   nullFill: "#d8cfbd",
-  highlight: "#5f6b2c",
+  highlight: "#2f5a3a",
 };
 
 function read(): ChartTokens {

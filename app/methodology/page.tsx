@@ -69,11 +69,11 @@ export default async function MethodologyPage() {
               >
                 CC BY 4.0
               </a>
-              . You can take the whole thing:{" "}
+              . You can take the whole thing, as a{" "}
               <a href={PROJECTS_CSV} target="_blank" rel="noreferrer">
                 projects CSV
               </a>{" "}
-              ·{" "}
+              and an{" "}
               <a href={ORGANIZATIONS_CSV} target="_blank" rel="noreferrer">
                 organizations CSV
               </a>

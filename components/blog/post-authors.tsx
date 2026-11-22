@@ -10,7 +10,7 @@ const ICON_CLASS: Record<BlogAuthorIcon, string> = {
 };
 
 /**
- * A post's byline: "Name [icon] · Name [icon] · Name". Ported from the
+ * A post's byline: "Name [icon], Name [icon] and Name". Ported from the
  * mkdocs posts' `__Name__ [:fontawesome-brands-x:](url)` byline syntax —
  * some authors there carry no link/icon at all (e.g. a co-author credited by
  * name only), which `author.url` being optional preserves.
@@ -40,10 +40,10 @@ export function PostAuthors({
               <i className={ICON_CLASS[author.icon]} aria-hidden="true" />
             </a>
           ) : null}
-          {index < authors.length - 1 ? (
-            <span className="blog-authors__sep" aria-hidden="true">
-              ·
-            </span>
+          {index < authors.length - 2 ? (
+            <span className="blog-authors__sep blog-authors__sep--comma">,</span>
+          ) : index === authors.length - 2 ? (
+            <span className="blog-authors__sep">and</span>
           ) : null}
         </span>
       ))}

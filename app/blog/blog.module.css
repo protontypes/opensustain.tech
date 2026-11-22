@@ -152,7 +152,7 @@
   margin-top: auto;
   padding-top: 8px;
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: var(--color-text-secondary);
 }
 
@@ -200,8 +200,12 @@
 }
 
 .cardMeta :global(.blog-authors__sep) {
-  margin-left: 6px;
   color: var(--color-text-secondary);
+}
+
+/* A comma sits against the word before it, not a gap away. */
+.cardMeta :global(.blog-authors__sep--comma) {
+  margin-left: -6px;
 }
 
 /* Under the byline: old posts quote old counts. */

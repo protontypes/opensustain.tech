@@ -24,11 +24,10 @@ export default async function ProjectsPage() {
         description={`${formatNumber(totals.projects)} open-source projects across ${totals.categories} categories and ${totals.subcategories} subcategories; climate change, sustainable energy, biodiversity and natural resources.`}
       />
       <PageProvenance totals={totals}>
-        {" "}
-        ·{" "}
         <a href={withBasePath("/data/directory.json")} download>
           Download the list (JSON)
         </a>
+        .{" "}
       </PageProvenance>
       <ProjectDirectory />
     </main>

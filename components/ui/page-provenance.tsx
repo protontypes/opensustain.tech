@@ -21,7 +21,8 @@ export function PageProvenance({
   totals: SiteTotals;
   show?: "list" | "metrics" | "both";
   className?: string;
-  /** Anything else that belongs on the line, such as a download link. */
+  /** Anything else that belongs on the line, such as a download link: whole
+   * sentences, each ending in ". ", set before the methodology link. */
   children?: ReactNode;
 }) {
   const list = snapshotOf(totals.generated_at);
@@ -41,15 +42,16 @@ export function PageProvenance({
           Project list read <time dateTime={list.iso}>{list.label}</time>
         </>
       ) : null}
-      {!sameDay && show === "both" ? " · " : null}
+      {!sameDay && show === "both" ? ", " : null}
       {!sameDay && show !== "list" ? (
         <>
           {show === "both" ? "metrics" : "Metrics"} as of{" "}
           <time dateTime={metrics.iso}>{metrics.label}</time>
         </>
       ) : null}
-      . <Link href={routes.methodology}>How this is measured</Link>
+      .{" "}
       {children}
+      <Link href={routes.methodology}>How this is measured</Link>
     </p>
   );
 }

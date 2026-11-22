@@ -72,7 +72,7 @@ export default function TalksPage() {
               </div>
 
               <p className="presentation-card__meta">
-                {presentation.event} · {presentation.year}
+                {presentation.event}, {presentation.year}
               </p>
               <h3 className="presentation-card__title">{presentation.title}</h3>
 

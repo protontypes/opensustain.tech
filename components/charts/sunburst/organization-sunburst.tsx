@@ -306,9 +306,9 @@ export function OrganizationSunburst({
     height: fit.diameter,
     "--viz-hole-d": `${fit.diameter}px`,
   } as CSSProperties;
-  const rootMeta = `${pluralize(limits.shown, "organization")} · ${pluralize(
-    focusNode.visibleLeaves,
-    "project",
+  const rootMeta = `${pluralize(focusNode.visibleLeaves, "project")} from ${pluralize(
+    limits.shown,
+    "organization",
   )}`;
   // Whatever the circle was too small to hold goes on the line beneath it.
   const caption = [
@@ -320,7 +320,7 @@ export function OrganizationSunburst({
     !fit.showHint && !zoomed ? ROOT_HINT : null,
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join(". ");
 
   return (
     <div className="viz-root">

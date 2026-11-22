@@ -72,8 +72,12 @@
 }
 
 .meta :global(.blog-authors__sep) {
-  margin-left: 6px;
   color: var(--color-text-secondary);
+}
+
+/* A comma sits against the word before it, not a gap away. */
+.meta :global(.blog-authors__sep--comma) {
+  margin-left: -6px;
 }
 
 /* The post's own OG image, shown again inline at the top of the article

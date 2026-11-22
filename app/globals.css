@@ -4,12 +4,21 @@
 
 /* --- Design Tokens (Light Theme — Default) --- */
 :root {
-  /* The globe in its frame. Paper and ink from EarthPV; the navy frame, the
-     Atlantic and the Sahara from earth.png. Frame holds the header, footer and
-     the home panel; Atlantic is the action colour; Shu (EarthPV's vermilion)
-     marks the invitation to contribute; Sahara is the frame's line. */
+  /* Every colour is sampled from earth.png or EarthPV (DESIGN.md):
+     the navy frame, warm paper and charcoal ink carry the page; Forest (the
+     globe's woodland) marks what you can act on; Sage tints what is picked or
+     under the pointer; Atlantic (the ocean) is data; Sahara is the frame's
+     line; Shu (EarthPV's vermilion) is the invitation to contribute.
+     --color-primary is the data colour: every single-series chart reads it. */
   --color-primary: #1d6164;
-  --color-green: #5f6b2c;
+  --color-forest: #2f5a3a;
+  --color-forest-hover: #234530;
+  --color-sage: #8a9a7b;
+  --color-sage-ink: #5d6b55;
+  --wash-sage: #e7ebdf;
+  --color-focus: #2f5a3a;
+  /* The one point or bar a chart calls out. */
+  --color-green: #2f5a3a;
   --color-black: #26231f;
   --color-silver: #e9e2d3;
   --color-azure: #7fa4aa;
@@ -26,11 +35,9 @@
   /* A shade off the page so the community strip reads as a band, not a panel. */
   --color-banner-bg: #10112d;
   /*
-   * Primary as *ink*. --color-primary is tuned as a fill and stays put across
-   * themes, so on the dark ground it drops to 3.3:1 — under AA for body text.
-   * This one lightens instead: 8.6:1 on white, 6.8:1 on the dark page.
+   * Links are Forest: 7.2:1 on paper, 9.2:1 (lightened) on the dark page.
    */
-  --color-link: #1d6164;
+  --color-link: #2f5a3a;
   /*
    * The wordmark's own blue, matching the OpenSustain.tech lockup; the
    * primary fill uses the same value. 4.54:1 on the light header.
@@ -52,15 +59,18 @@
   --color-warning: #b45309;
   --color-warning-bg: rgba(180, 83, 9, 0.08);
   /*
-   * Two voices, both open-source: Vollkorn, a sturdy low-contrast book serif,
-   * for titles; Fira Sans, humanist with true tabular figures, for reading,
-   * interface and data. Labels are Fira Sans semibold in sentence case; the
-   * mono is for code only. Small interface text takes --font-ui.
+   * Vollkorn, a sturdy low-contrast book serif, for titles; Fira Sans,
+   * humanist with true tabular figures, for reading and interface; the same
+   * Fira Sans with lining tabular figures for every number (--font-data); and
+   * Fira Mono only for literal technical values: repository paths, licence
+   * identifiers, code. Labels are Fira Sans semibold in sentence case.
    */
   --font-heading: 'Vollkorn', Georgia, 'Times New Roman', serif;
   --font-body: 'Fira Sans', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'Fira Mono', ui-monospace, monospace;
   --font-ui: var(--font-body);
+  --font-data: var(--font-body);
+  --figures-data: lining-nums tabular-nums;
   --stretch-label: 100%;
   --stretch-display: 100%;
   /*
@@ -82,18 +92,35 @@
   --text-xl: 24px;
   --text-2xl: 30px;
   --text-3xl: 44px;
-  /* Spacing steps: between panels, between sections. */
+  /* Spacing: a 4px base. Components use 1–6, layout 7–10. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 96px;
   --space-panel-gap: 40px;
   --space-section: 64px;
+  /* Controls: one height for buttons and fields, at or above the 44px target. */
+  --control-height: 46px;
+  /* Motion: short and plain. Colour and outline changes only, never layout. */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --opacity-disabled: 0.45;
   /* Headings lose a step of weight on the dark ground, where type blooms. */
   --weight-heading: 600;
   /*
-   * The one filled button style (Contribute, Browse the directory, primary
-   * chart actions). Brand blue on paper; inverted ink on the dark ground.
+   * The filled primary button (search, Join the Discord). Forest with paper
+   * text, 7.6:1; a lighter forest with navy text on the dark ground.
    */
-  --color-action-bg: #1d6164;
+  --color-action-bg: #2f5a3a;
   --color-action-ink: #fcfaf5;
-  --color-action-hover-bg: #15494b;
+  --color-action-hover-bg: #234530;
   --container-max-width: 1100px;
   /*
    * The outlined look: 2px ink rules around controls and cards, pill-shaped
@@ -144,14 +171,20 @@
   --color-banner-bg: #0b0c22;
   --color-warning: #f0b860;
   --color-warning-bg: rgba(240, 184, 96, 0.1);
-  --color-link: #8cc6c2;
+  --color-link: #9cc7a4;
   --color-wordmark: #efe8da;
   --weight-heading: 600;
-  /* Ocean in both themes, so the one primary action reads as the same thing;
-     navy ink on the lighter ocean clears 7:1. */
-  --color-action-bg: #6fb3b0;
+  /* Forest lifted for the dark ground; navy text on it clears 8.8:1. */
+  --color-action-bg: #8fbf98;
   --color-action-ink: #10112d;
-  --color-action-hover-bg: #8cc6c2;
+  --color-action-hover-bg: #a9d1b0;
+  --color-forest: #8fbf98;
+  --color-forest-hover: #a9d1b0;
+  --color-sage: #6f8068;
+  --color-sage-ink: #b3c4a8;
+  --wash-sage: #212b36;
+  --color-focus: #9cc7a4;
+  --color-green: #9cc7a4;
   --color-accent: #e8735a;
   --color-on-accent: #10112d;
   /* The frame sits a step darker than the dark page, so it still reads. */
@@ -301,7 +334,7 @@ p {
 
 html {
   caret-color: var(--color-link);
-  accent-color: var(--color-primary);
+  accent-color: var(--color-forest);
 }
 
 /* ============================================================
@@ -873,7 +906,7 @@ html {
   margin-left: 8px;
   padding: 1px 6px;
   font-family: var(--font-ui);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 700;
   font-stretch: var(--stretch-label);
   color: var(--color-text-secondary);
@@ -1336,7 +1369,7 @@ a.panel:hover .panel-title {
 
 .panel-footer__source {
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 
 .panel-footer a {
@@ -1613,7 +1646,7 @@ a.panel:hover .panel-title {
   --viz-tooltip-border: rgba(36, 33, 28, 0.18);
   --viz-tooltip-shadow: 0 14px 40px rgba(36, 33, 28, 0.14);
 
-  --viz-focus-color: #9a3b1e;
+  --viz-focus-color: var(--color-focus);
   --viz-zoom-duration: 750ms;
   /* The centre plate at the root, where there is no category to borrow from. */
   --viz-centre-root: #fbf8f1;
@@ -1638,7 +1671,6 @@ a.panel:hover .panel-title {
   --viz-tooltip-bg: rgba(29, 32, 56, 0.97);
   --viz-tooltip-border: rgba(236, 228, 210, 0.16);
   --viz-tooltip-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
-  --viz-focus-color: #e0855e;
   --viz-centre-root: #1d2038;
 }
 
@@ -1739,7 +1771,7 @@ a.panel:hover .panel-title {
 
 .viz-field__label {
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
   font-stretch: var(--stretch-label);
   color: var(--color-text-secondary);
@@ -1907,7 +1939,7 @@ a.panel:hover .panel-title {
 
 .viz-menu__list button {
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-align: left;
@@ -2236,7 +2268,7 @@ a.panel:hover .panel-title {
   border: 1px solid var(--color-border);
   background: var(--color-bg);
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-text);
   cursor: pointer;
@@ -2244,7 +2276,7 @@ a.panel:hover .panel-title {
 }
 
 .viz-chip:hover {
-  border-color: var(--color-primary);
+  border-color: var(--color-forest);
   color: var(--color-link);
 }
 
@@ -2268,7 +2300,7 @@ a.panel:hover .panel-title {
 }
 
 .viz-chip__count {
-  font-size: 11px;
+  font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
   color: var(--color-text-secondary);
 }
@@ -2315,7 +2347,7 @@ a.panel:hover .panel-title {
 
 .viz-rail__heading {
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
   font-stretch: var(--stretch-label);
   color: var(--color-text);
@@ -2356,7 +2388,7 @@ a.panel:hover .panel-title {
   justify-content: space-between;
   margin-top: 6px;
   font-family: var(--font-ui);
-  font-size: 10px;
+  font-size: var(--text-xs);
   font-weight: 500;
   color: var(--color-text-secondary);
 }
@@ -2365,7 +2397,7 @@ a.panel:hover .panel-title {
 .viz-colorbar__null {
   margin-top: 10px;
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 500;
   line-height: 1.45;
   color: var(--color-text-secondary);
@@ -2395,7 +2427,7 @@ a.panel:hover .panel-title {
 
 .viz-details__path {
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-text-secondary);
   margin-bottom: 12px;
@@ -2423,7 +2455,7 @@ a.panel:hover .panel-title {
 .viz-details__metrics dt,
 .viz-tooltip__row dt {
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-text-secondary);
 }
@@ -2476,7 +2508,7 @@ a.panel:hover .panel-title {
 
 .viz-tooltip__path {
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-text-secondary);
   margin-top: 3px;
@@ -2519,7 +2551,7 @@ a.panel:hover .panel-title {
 
 .viz-tooltip__hint {
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-text-secondary);
   margin-top: 12px;
@@ -2735,10 +2767,10 @@ a.panel:hover .panel-title {
 }
 
 .leader-item__score {
-  font-family: var(--font-heading);
+  font-family: var(--font-data);
   font-size: 18px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-variant-numeric: var(--figures-data);
   color: var(--color-black);
 }
 
@@ -2767,7 +2799,7 @@ a.panel:hover .panel-title {
   gap: 14px;
   margin-top: 6px;
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-text-secondary);
 }
@@ -2912,7 +2944,7 @@ a.panel:hover .panel-title {
 }
 
 .directory-row:has(.directory-open:focus-visible) {
-  outline: 2px solid var(--viz-focus-color, var(--color-primary));
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -3006,7 +3038,7 @@ a.panel:hover .panel-title {
 }
 
 .directory-row:hover {
-  background: var(--color-bg-alt);
+  background: var(--wash-sage);
 }
 
 /* Logo beside the name and description. */
@@ -3217,7 +3249,7 @@ a.panel:hover .panel-title {
 .project-dialog__section-title {
   margin: 0 0 12px;
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
   font-stretch: var(--stretch-label);
   color: var(--color-text-secondary);
@@ -3247,7 +3279,7 @@ a.panel:hover .panel-title {
 .project-dialog__metric dt,
 .project-dialog__fact dt {
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
   font-stretch: var(--stretch-label);
   color: var(--color-text-secondary);
@@ -3255,10 +3287,10 @@ a.panel:hover .panel-title {
 
 .project-dialog__metric dd {
   margin: 4px 0 0;
-  font-family: var(--font-heading);
+  font-family: var(--font-data);
   font-size: var(--text-xl);
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: var(--figures-data);
   color: var(--color-text);
 }
 
@@ -3322,18 +3354,18 @@ a.panel:hover .panel-title {
   gap: 6px;
   padding: 5px 10px;
   font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--text-sm);
+  font-weight: 600;
   color: var(--color-link);
-  background: var(--color-bg-alt);
-  border: 1px solid var(--color-border);
+  background: var(--wash-sage);
+  border: 1px solid var(--wash-sage);
   border-radius: var(--radius-control);
   cursor: pointer;
-  transition: border-color 0.15s ease;
+  transition: border-color var(--duration-fast) var(--ease-out);
 }
 
 .project-dialog__topic:hover {
-  border-color: var(--color-link);
+  border-color: var(--color-sage);
 }
 
 .project-dialog__topic i {
@@ -3386,7 +3418,7 @@ a.panel:hover .panel-title {
 
 .project-dialog__link-url {
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: var(--color-text-secondary);
   white-space: nowrap;
   overflow: hidden;
@@ -3395,7 +3427,7 @@ a.panel:hover .panel-title {
 
 .project-dialog__link-arrow {
   flex: none;
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: var(--color-text-secondary);
 }
 
@@ -3403,7 +3435,7 @@ a.panel:hover .panel-title {
 .project-dialog__source {
   margin: 10px 0 0;
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: var(--color-text-secondary);
 }
 
@@ -3639,7 +3671,7 @@ a.panel:hover .panel-title {
 
 .mobile-nav__heading {
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
   font-stretch: var(--stretch-label);
   color: var(--color-text-secondary);
@@ -3682,7 +3714,7 @@ button:focus-visible,
 select:focus-visible,
 input:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--viz-focus-color, var(--color-primary));
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
   border-radius: 1px;
 }
@@ -4218,11 +4250,12 @@ input:focus-visible,
 
 .home-stat__value {
   margin: 0;
-  font-family: var(--font-heading);
-  font-size: clamp(30px, 3.4vw, 42px);
-  font-weight: 600;
+  font-family: var(--font-data);
+  font-size: clamp(30px, 3.4vw, 40px);
+  font-weight: 500;
   line-height: 1.05;
-  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.01em;
+  font-variant-numeric: var(--figures-data);
   color: var(--color-black);
 }
 
@@ -4573,7 +4606,7 @@ input:focus-visible,
 
 .directory-controls .viz-field__label {
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
@@ -4593,7 +4626,7 @@ input:focus-visible,
 
 .directory-count {
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   line-height: 46px;
 }
 
@@ -4612,7 +4645,7 @@ input:focus-visible,
 .directory-columns__label,
 .directory-range {
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
@@ -4629,10 +4662,132 @@ input:focus-visible,
 }
 
 .directory-open {
-  font-family: var(--font-heading);
+  font-family: var(--font-ui);
   color: var(--color-black);
 }
 
 .directory-row:hover .directory-open {
-  color: var(--color-accent);
+  color: var(--color-link);
+}
+
+/* ============================================================
+   States
+   One model for everything you press, type into or pick
+   (DESIGN.md, "Buttons and interactions"). Hover changes colour,
+   pressing darkens, focus draws a 2px ring outside the control,
+   disabled fades to --opacity-disabled. Nothing moves or resizes.
+   ============================================================ */
+.pill,
+.viz-button,
+.viz-chip,
+.viz-segmented button,
+.inline-link {
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    text-decoration-color var(--duration-fast) var(--ease-out);
+}
+
+.pill,
+.viz-button,
+.viz-segmented button {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.pill {
+  min-height: var(--control-height);
+}
+
+/* Primary: Forest, darkening on hover rather than turning ink, so it keeps
+   its meaning under the pointer. */
+.pill--primary:hover,
+.viz-button--primary:hover:not(:disabled) {
+  background: var(--color-action-hover-bg);
+  border-color: var(--color-action-hover-bg);
+  color: var(--color-action-ink);
+}
+
+.pill--accent:hover {
+  background: color-mix(in srgb, var(--color-accent) 82%, var(--color-black));
+  border-color: color-mix(in srgb, var(--color-accent) 82%, var(--color-black));
+  color: var(--color-on-accent);
+}
+
+/* Pressed: an inset shade, so the press reads without shifting the layout. */
+.pill:active,
+.viz-button:active:not(:disabled),
+.viz-chip:active,
+.viz-segmented button:active {
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--color-black) 22%, transparent);
+}
+
+.pill:disabled,
+.pill[aria-disabled="true"],
+.viz-button:disabled,
+.viz-chip:disabled,
+:is(.viz-field, .directory-controls) :is(input, select):disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Fields: the outline darkens to ink under the pointer; the focus ring is
+   the same Forest ring as every other control. */
+:is(.viz-field, .directory-controls) :is(input, select):hover:not(:disabled) {
+  border-color: var(--color-black);
+}
+
+:is(.viz-field, .directory-controls, .home-search) input::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+
+/* Picked, not pressed: an unselected chip under the pointer takes the sage
+   wash; a selected one stays ink. */
+.viz-chip:hover:not([aria-pressed="true"]) {
+  background: var(--wash-sage);
+  border-color: var(--color-sage);
+  color: var(--color-text);
+}
+
+.viz-segmented button:hover:not([aria-pressed="true"]) {
+  background: var(--wash-sage);
+  color: var(--color-text);
+}
+
+/* Every figure is tabular so columns of numbers line up and do not jitter
+   when they change. */
+:is(.directory-row__cell--stat, .directory-row__cell--activity, .directory-count,
+    .directory-range, .category-key__count, .leader-item__stats, .viz-tooltip__row dd,
+    .project-dialog__fact dd, .page-provenance time) {
+  font-variant-numeric: var(--figures-data);
+}
+
+/* Literal technical values: a repository or homepage address is read
+   character by character, so it gets the mono. Never labels, never capitals. */
+.project-dialog__link-url,
+code,
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  letter-spacing: 0;
+}
+
+/* Fields meet the same 44px target as buttons. On phones their text is 16px,
+   under which iOS zooms the page into a focused field. */
+.viz-field :is(input, select) {
+  min-height: 44px;
+}
+
+@media (max-width: 600px) {
+  :is(.viz-field, .directory-controls, .home-search) :is(input, select) {
+    font-size: 16px;
+  }
+}
+
+/* A <small> steps down from its context but never under the 13px floor. */
+small {
+  font-size: max(0.85em, var(--text-sm));
 }

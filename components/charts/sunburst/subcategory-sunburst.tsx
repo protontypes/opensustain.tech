@@ -273,11 +273,11 @@ export function SubcategorySunburst({
     height: fit.diameter,
     "--viz-hole-d": `${fit.diameter}px`,
   } as CSSProperties;
-  const rootMeta = `${pluralize(
+  const rootMeta = `${pluralize(counts.organizations, "organization")} in ${pluralize(
     counts.subcategories,
     "sub-category",
     "sub-categories",
-  )} · ${pluralize(counts.organizations, "organization")}`;
+  )}`;
 
   // An organization listed under three sub-categories is three wedges, so the
   // wedge count and the organization count differ and the chart has to say why.
@@ -302,7 +302,7 @@ export function SubcategorySunburst({
     !fit.showHint && !zoomed ? ROOT_HINT : null,
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join(". ");
 
   return (
     <div className="viz-root">

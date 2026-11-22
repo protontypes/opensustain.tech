@@ -502,7 +502,7 @@ function ariaLabelFor(node: SunburstNode): string {
       ? "category"
       : node.kind === "organization"
         ? "organization"
-        : "sub-category";
+        : "subcategory";
   const noun = node.detail?.leafNoun ?? "project";
   return `${node.name}, ${kind}, ${node.visibleLeaves} ${noun}${
     node.visibleLeaves === 1 ? "" : "s"

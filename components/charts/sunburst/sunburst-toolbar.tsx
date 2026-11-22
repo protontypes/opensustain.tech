@@ -151,7 +151,7 @@ export function SunburstToolbar({
             placeholder={
               compact
                 ? "Highlight projects in the chart"
-                : "Name, description, sub-category"
+                : "Name, description, subcategory"
             }
             onChange={(event) => setDraft(event.target.value)}
           />

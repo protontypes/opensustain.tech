@@ -7,7 +7,7 @@ const TAU = Math.PI * 2;
 /**
  * Ring radii as a fraction of the outer radius, keyed by how many levels are
  * zoomed in. Rings collapse as you descend so the remaining ones get the space:
- * at level 2 a single sub-category's projects own the whole disc, which is what
+ * at level 2 a single subcategory's projects own the whole disc, which is what
  * makes the 101-character project names fit radially.
  *
  * The 0.96 ceiling reserves a halo for the selected-arc stroke and focus ring.
@@ -18,7 +18,7 @@ export type RingBand = { y0: number; y1: number };
 
 /**
  * The hole grows as you descend, matching the Plotly reference: at the root it
- * is a modest centre, and by the time a single sub-category owns the disc the
+ * is a modest centre, and by the time a single subcategory owns the disc the
  * middle is a large filled plate carrying that node's name. Fewer rings need the
  * radius, and the deeper you are the more the centre has to say.
  */
@@ -90,7 +90,7 @@ export function bandsFor(zoomDepth: number, ringCount: number): RingBand[] {
 
 /**
  * @param maxRings how many rings this chart chooses to reveal at once. The
- * ecosystem shows two (categories + sub-categories); the organization chart
+ * ecosystem shows two (categories + subcategories); the organization chart
  * shows one, so its project ring only appears once an organization is opened.
  */
 export function bandsForFocus(
@@ -461,7 +461,7 @@ export function labelFor(
   const rotation = flipped ? degrees + 180 : degrees;
 
   // Keyed on what the node IS, not which ring it happens to occupy: at
-  // sub-category focus the project ring is ring 1, and "pvlib-python" must not
+  // subcategory focus the project ring is ring 1, and "pvlib-python" must not
   // render as "PVLIB-PYTHON".
   const isCategory = node.kind === "category";
   const base = {
@@ -471,7 +471,7 @@ export function labelFor(
     upper: isCategory,
   };
 
-  // Keyed on what the node IS, not which ring it lands in. A sub-category is
+  // Keyed on what the node IS, not which ring it lands in. A subcategory is
   // ring 2 at the root and ring 1 once its category is opened; keying on the
   // ring gave it two different treatments for the same content.
   if (isCategory) {
@@ -509,7 +509,7 @@ export function labelFor(
     return null;
   }
 
-  // Organizations occupy ring 1 of their own chart and read like sub-categories:
+  // Organizations occupy ring 1 of their own chart and read like subcategories:
   // proper nouns, often long, so sentence case with the same wrap cascade.
   if (node.kind === "sub_category" || node.kind === "organization") {
     if (width < 14) return null;

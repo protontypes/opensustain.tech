@@ -443,14 +443,15 @@ export function OrganizationSunburst({
                 </button>
               ) : (
                 <div className="viz-hole__button">
-                  <span className="viz-hole__eyebrow">Who builds it</span>
                   <span className="viz-hole__title">
-                    {fit.tiny ? "Organizations" : "Projects by Organization"}
+                    {fit.tiny ? "Organizations" : "Projects by organization"}
                   </span>
                   <span className="viz-hole__meta">{rootMeta}</span>
                   {/* The project ring is not drawn until an organization is
                       opened, so the chart has to say so. */}
-                  <span className="viz-hole__hint">{ROOT_HINT}</span>
+                  {fit.showHint ? (
+                    <span className="viz-hole__hint">{ROOT_HINT}</span>
+                  ) : null}
                 </div>
               )}
             </div>

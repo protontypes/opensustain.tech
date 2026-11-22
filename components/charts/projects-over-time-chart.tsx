@@ -54,7 +54,7 @@ export function ProjectsOverTimeChart({
     useAnalyticsPayload<ProjectsOverTimePayload>("projectsOverTime");
   const [sizeMetric, setSizeMetric] =
     useState<BubbleSizeMetricId>("contributors");
-  // Categories and sub-categories come from the page's filter bar.
+  // Categories and subcategories come from the page's filter bar.
   const filters = useProjectFilters();
   const tokens = useChartTokens();
   const theme = useTheme();
@@ -164,7 +164,7 @@ export function ProjectsOverTimeChart({
       },
       xAxis: {
         type: "value",
-        // The chart is ~1,700px tall with all 81 sub-categories, so an axis at
+        // The chart is ~1,700px tall with all 81 subcategories, so an axis at
         // the bottom is off-screen for most of the scroll and a bubble's
         // horizontal position becomes unreadable. Streamlit moved it up for the
         // same reason (tabs/projects_over_time_tab.py:137).
@@ -255,7 +255,7 @@ export function ProjectsOverTimeChart({
         <EChart
           onWidth={setWidth}
           instanceRef={chartRef}
-          label={`Scatter chart: ${records.length} projects by age and sub-category`}
+          label={`Scatter chart: ${records.length} projects by age and subcategory`}
           option={option}
           height={Math.max(520, 18 * subCategoryCount + 260)}
           onClick={(params) => {

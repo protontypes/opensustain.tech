@@ -116,7 +116,7 @@ export default async function AnalyticsPage() {
     <main className="page-shell">
       <SectionHeading
         as="h1"
-        title="Open Source Sustainability Analytics"
+        title="Open source sustainability analytics"
         description="The health, activity and community of the open-source climate and sustainability ecosystem, measured."
       />
       {/* Scope and provenance in one line, so a reader arriving from a link
@@ -160,6 +160,8 @@ export default async function AnalyticsPage() {
                     className="inline-link leader-item__name"
                   >
                     {project.name}
+                    <span aria-hidden="true"> ↗</span>
+                    <span className="visually-hidden"> (opens in a new tab)</span>
                   </a>
                   <p className="leader-item__meta">
                     {project.category} › {project.sub_category}
@@ -173,7 +175,7 @@ export default async function AnalyticsPage() {
                   </p>
                 </div>
                 <strong className="leader-item__score">
-                  {formatDecimal(project.total_score_combined, 2)}
+                  {formatDecimal(project.total_score_combined, 2, true)}
                 </strong>
               </li>
             ))}

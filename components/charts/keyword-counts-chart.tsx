@@ -81,7 +81,7 @@ export function KeywordCountsChart({
         {
           type: "bar",
           barWidth: 14,
-          itemStyle: { color: tokens.primary, borderRadius: [0, 8, 8, 0] },
+          itemStyle: { color: tokens.primary, borderRadius: [0, 2, 2, 0] },
           data: top.map((record) => record.count),
           label: {
             show: true,

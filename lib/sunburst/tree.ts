@@ -158,7 +158,7 @@ export function applyFilters(root: SunburstNode, filters: Filters): number {
   return recurse(root);
 }
 
-/** Case-insensitive match over name, description and sub-category. */
+/** Case-insensitive match over name, description and subcategory. */
 export function matchesQuery(node: SunburstNode, needle: string): boolean {
   if (!needle) return false;
   if (node.name.toLowerCase().includes(needle)) return true;

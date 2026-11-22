@@ -9,8 +9,17 @@ export function formatCompactNumber(value: number): string {
   }).format(value);
 }
 
-export function formatDecimal(value: number, maximumFractionDigits = 2): string {
+/**
+ * `fixed` keeps every place ("2.20", not "2.2") so values ranked in a column
+ * line up and equal precision reads as equal.
+ */
+export function formatDecimal(
+  value: number,
+  maximumFractionDigits = 2,
+  fixed = false,
+): string {
   return new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: fixed ? maximumFractionDigits : 0,
     maximumFractionDigits,
   }).format(value);
 }
@@ -26,7 +35,7 @@ export function formatPercent(value: number): string {
  * "1 organization" / "47 organizations".
  *
  * A count of one is common in these charts — a country filter can leave a
- * single organization in a single sub-category — so the plural has to bend.
+ * single organization in a single subcategory — so the plural has to bend.
  */
 export function pluralize(
   count: number,

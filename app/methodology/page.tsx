@@ -43,7 +43,7 @@ export default async function MethodologyPage() {
               <a href="https://ecosyste.ms/" target="_blank" rel="noreferrer">
                 Ecosyste.ms
               </a>
-              . Categories and sub-categories are assigned by the Open Sustainable Technology
+              . Categories and subcategories are assigned by the Open Sustainable Technology
               taxonomy, not inferred.
             </p>
             <p>
@@ -57,7 +57,7 @@ export default async function MethodologyPage() {
               Ecosyste.ms, so with metrics),{" "}
               {formatNumber(facts.organizations)} organizations,{" "}
               {facts.categories} categories and {facts.subcategories}{" "}
-              sub-categories. The courses, books and tutorials Open Sustainable Technology
+              subcategories. The courses, books and tutorials Open Sustainable Technology
               also lists are counted on their own, not as projects.
             </p>
             <p>
@@ -133,7 +133,7 @@ export default async function MethodologyPage() {
             <div className="definition-list__item">
               <dt>Activity Pulse</dt>
               <dd>
-                The share of projects in each category; or each sub-category,
+                The share of projects in each category; or each subcategory,
                 once a single category is selected; with at least one commit in
                 the 365 days before the data snapshot, against the same share
                 for every tracked project. One commit is enough to count as

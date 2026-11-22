@@ -153,9 +153,9 @@ export function fillFor(
 ): string {
   const base = categoryColor(node.category, categoryColors);
 
-  // Branches — category and sub-category — share the full category hue, as the
+  // Branches — category and subcategory — share the full category hue, as the
   // Plotly reference does; the stroke gap is what separates the rings. Tinting
-  // the sub-category ring toward the panel ground lightened it in the light
+  // the subcategory ring toward the panel ground lightened it in the light
   // theme but DARKENED it in the dark one, dropping its fixed-ink labels to
   // 2.90:1 at worst. At full hue the same labels clear 4.65:1.
   if (node.kind !== "project") return base;

@@ -25,7 +25,6 @@ export default function RouteError({
   return (
     <main className="page-shell">
       <div className="section-heading">
-        <p className="section-eyebrow">Something broke</p>
         <h1>This page could not be drawn</h1>
         <p className="section-description">
           The charts on this page read a data snapshot that is regenerated
@@ -35,10 +34,10 @@ export default function RouteError({
       </div>
 
       <div className="error-actions">
-        <button type="button" className="viz-button viz-button--primary" onClick={reset}>
+        <button type="button" className="pill pill--primary" onClick={reset}>
           Try again
         </button>
-        <Link className="viz-button" href="/">
+        <Link className="pill" href="/">
           Go to the homepage
         </Link>
       </div>

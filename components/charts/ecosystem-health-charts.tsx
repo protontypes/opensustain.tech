@@ -300,7 +300,7 @@ type PulseRow = { name: string; projects: number; active: number; share: number 
 
 /**
  * Share of projects with a commit in the last 365 days, per category — or per
- * sub-category once the filters narrow the page to a single category.
+ * subcategory once the filters narrow the page to a single category.
  */
 export function ActivityPulseChart() {
   const rankings = useAnalyticsPayload<ProjectRankingsPayload>("projectRankings");
@@ -366,7 +366,7 @@ export function ActivityPulseChart() {
           if (!row) return "";
           return buildTooltip(tokens, {
             title: row.name,
-            subtitle: pulse.bySubCategory ? "Sub-category" : "Category",
+            subtitle: pulse.bySubCategory ? "Subcategory" : "Category",
             rows: [
               { label: "Active in the last 365 days", value: formatPercent(row.share), strong: true },
               { label: "Active projects", value: formatNumber(row.active) },
@@ -397,7 +397,7 @@ export function ActivityPulseChart() {
           data: pulse.rows.map((row) => ({
             value: Number((row.share * 100).toFixed(1)),
             row,
-            itemStyle: { color: tokens.primary, borderRadius: [0, 8, 8, 0] },
+            itemStyle: { color: tokens.primary, borderRadius: [0, 2, 2, 0] },
           })),
           label: {
             show: true,
@@ -446,7 +446,7 @@ export function ActivityPulseChart() {
             instanceRef={chartRef}
             onWidth={setWidth}
             label={`Bar chart: share of projects active in the last 365 days, by ${
-              pulse.bySubCategory ? "sub-category" : "category"
+              pulse.bySubCategory ? "subcategory" : "category"
             }`}
             option={option}
             height={height}
@@ -601,7 +601,7 @@ export function StrengthInNumbersChart() {
           barMaxWidth: 56,
           data: strength.buckets.map((bucket) => ({
             value: bucket.projects,
-            itemStyle: { color: tokens.primary, borderRadius: [8, 8, 0, 0] },
+            itemStyle: { color: tokens.primary, borderRadius: [2, 2, 0, 0] },
           })),
           label: {
             show: true,

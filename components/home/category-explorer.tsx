@@ -35,61 +35,62 @@ export function CategoryExplorer({ categories }: { categories: ExplorerCategory[
   const largest = Math.max(...categories.map((c) => c.projects));
   const hue = (name: string) => `var(${categoryToken(name)})`;
 
+  const renderItem = (category: ExplorerCategory) => {
+    const open = category.name === picked;
+    const panelId = `category-key-${slug(category.name)}`;
+    const subcategories = [...category.subcategories].sort((a, b) => b.projects - a.projects);
+    return (
+      <li key={category.name} className="category-key__item">
+        <button
+          type="button"
+          className="category-key__toggle"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setPickedCategory(open ? null : category.name)}
+        >
+          <span className="category-key__swatch" style={{ background: hue(category.name) }} />
+          <span>
+            <span className="category-key__name">{category.name}</span>
+            <span className="category-key__share" aria-hidden="true">
+              <span
+                style={{
+                  width: `${(category.projects / largest) * 100}%`,
+                  background: hue(category.name),
+                }}
+              />
+            </span>
+          </span>
+          <span className="category-key__count">
+            {formatNumber(category.projects)}
+            <span className="visually-hidden"> projects</span>
+          </span>
+        </button>
+        <div id={panelId} hidden={!open}>
+          <ul className="category-key__subs">
+            {subcategories.map((sub) => (
+              <li key={sub.name}>
+                <Link className="category-key__sub" href={directoryHref(category.name, sub.name)}>
+                  <span>{sub.name}</span>
+                  <span className="category-key__sub-count">{formatNumber(sub.projects)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link className="category-key__all" href={directoryHref(category.name)}>
+            See all {formatNumber(category.projects)} projects in {category.name}
+          </Link>
+        </div>
+      </li>
+    );
+  };
+
+  // Two independent columns, read top to bottom, so opening a category
+  // pushes down only its own column instead of opening a gap in the other.
+  const half = Math.ceil(categories.length / 2);
   return (
-    <ul className="category-key">
-      {categories.map((category) => {
-        const open = category.name === picked;
-        const panelId = `category-key-${slug(category.name)}`;
-        const subcategories = [...category.subcategories].sort((a, b) => b.projects - a.projects);
-        return (
-          <li key={category.name} className="category-key__item">
-            <button
-              type="button"
-              className="category-key__toggle"
-              aria-expanded={open}
-              aria-controls={panelId}
-              onClick={() => setPickedCategory(open ? null : category.name)}
-            >
-              <span className="category-key__swatch" style={{ background: hue(category.name) }} />
-              <span>
-                <span className="category-key__name">{category.name}</span>
-                <span className="category-key__share" aria-hidden="true">
-                  <span
-                    style={{
-                      width: `${(category.projects / largest) * 100}%`,
-                      background: hue(category.name),
-                    }}
-                  />
-                </span>
-              </span>
-              <span className="category-key__count">
-                {formatNumber(category.projects)}
-                <span className="visually-hidden"> projects</span>
-              </span>
-            </button>
-            <div id={panelId} hidden={!open}>
-              <ul className="category-key__subs">
-                {subcategories.map((sub) => (
-                  <li key={sub.name}>
-                    <Link
-                      className="category-key__sub"
-                      href={directoryHref(category.name, sub.name)}
-                    >
-                      <span>{sub.name}</span>
-                      <span className="category-key__sub-count">
-                        {formatNumber(sub.projects)}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <Link className="category-key__all" href={directoryHref(category.name)}>
-                See all {formatNumber(category.projects)} projects in {category.name}
-              </Link>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+    <div className="category-key">
+      <ul className="category-key__column">{categories.slice(0, half).map(renderItem)}</ul>
+      <ul className="category-key__column">{categories.slice(half).map(renderItem)}</ul>
+    </div>
   );
 }

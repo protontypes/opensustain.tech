@@ -38,7 +38,6 @@ export function RedirectStub({
     <main className="page-shell">
       <meta httpEquiv="refresh" content={`0; url=${href}`} />
       <div className="section-heading">
-        <p className="section-eyebrow">Moved</p>
         <h1>This page has moved</h1>
         <p className="section-description">
           {reason} Redirecting you to {destinationLabel}…
@@ -46,7 +45,7 @@ export function RedirectStub({
       </div>
       <div className="error-actions">
         <a
-          className="viz-button viz-button--primary"
+          className="pill pill--primary"
           href={href}
           {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
         >

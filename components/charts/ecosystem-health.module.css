@@ -2,24 +2,24 @@
 .stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 12px;
+  gap: var(--space-6);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Opened by a rule, not boxed: DESIGN.md, "Rule, not box". */
 .stat {
   min-width: 0;
-  padding: 12px 14px;
-  border: 1px solid var(--color-border);
-  background: var(--color-bg-alt);
+  padding: var(--space-3) 0 0;
+  border-top: var(--line-strong);
 }
 
 .statLabel {
   margin: 0;
   font-family: var(--font-ui);
   font-size: var(--text-sm);
-  font-weight: 700;
+  font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
   color: var(--color-text-secondary);
@@ -43,8 +43,9 @@
   overflow-wrap: anywhere;
 }
 
-/* The least active slice, named in the caption rather than drawn in red. */
+/* The least active slice, named in the caption rather than drawn in red;
+   the words carry it, in charcoal semibold, since amber has no job here. */
 .caution {
-  font-weight: 700;
-  color: var(--color-warning);
+  font-weight: 600;
+  color: var(--color-text);
 }

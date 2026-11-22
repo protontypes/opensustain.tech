@@ -27,7 +27,7 @@ import { ExportMenu } from "./export-menu";
 import { useOrganizationFilters } from "./organization-filters";
 import { TopNField } from "./top-n-field";
 
-const ALL = "All Categories";
+const ALL = "All categories";
 
 /** The category an organization scores highest in — used for its bar colour. */
 function dominantCategory(record: OrganizationRankingRecord): string {
@@ -153,7 +153,7 @@ export function OrganizationRankingsChart({
           const rows = [
             {
               label: category === ALL ? "Total score" : `${category} score`,
-              value: formatDecimal(scoreIn(record, category), 2),
+              value: formatDecimal(scoreIn(record, category), 2, true),
               strong: true,
             },
             {
@@ -211,7 +211,7 @@ export function OrganizationRankingsChart({
                 palette[
                   category === ALL ? dominantCategory(record) : category
                 ] ?? tokens.primary,
-              borderRadius: [0, 8, 8, 0],
+              borderRadius: [0, 2, 2, 0],
             },
           })),
           label: {
@@ -219,7 +219,7 @@ export function OrganizationRankingsChart({
             position: "right",
             color: tokens.ink,
             formatter: (params: { value?: unknown }) =>
-              formatDecimal(Number(params.value ?? 0), 2),
+              formatDecimal(Number(params.value ?? 0), 2, true),
           },
         },
       ],

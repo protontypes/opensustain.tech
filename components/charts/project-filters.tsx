@@ -18,10 +18,10 @@ import { MultiSelectField, type MultiSelectOption } from "./multi-select-field";
 export type ProjectFilters = {
   /** Selected categories; empty means every category. */
   categories: string[];
-  /** Selected sub-categories; empty means every one in scope. */
+  /** Selected subcategories; empty means every one in scope. */
   subCategories: string[];
   active: boolean;
-  /** True when a project's category and sub-category pass the filters. */
+  /** True when a project's category and subcategory pass the filters. */
   matches: (category: string, subCategory: string) => boolean;
   /** Names the filtered view in export filenames; null when unfiltered. */
   exportPart: string | null;
@@ -42,7 +42,7 @@ export function useProjectFilters(): ProjectFilters {
 }
 
 /**
- * Category and sub-category filters for the whole project analytics page, the
+ * Category and subcategory filters for the whole project analytics page, the
  * counterpart of OrganizationFiltersProvider: one bar drives every chart
  * rather than a category select repeated on each.
  *
@@ -65,7 +65,7 @@ export function ProjectFiltersProvider({
   const [selectedSubCategories, setSelectedSubCategories] = useState<string[]>([]);
   const { params, write } = useUrlState();
 
-  // Sub-category → category. 1:1 across all 81 sub-categories.
+  // Subcategory → category. 1:1 across all 81 subcategories.
   const parentOf = useMemo(() => {
     const map = new Map<string, string>();
     for (const [category, subCategories] of Object.entries(subCategoriesByCategory)) {
@@ -74,7 +74,7 @@ export function ProjectFiltersProvider({
     return map;
   }, [subCategoriesByCategory]);
 
-  // A sub-category outside the chosen categories would filter every chart to
+  // A subcategory outside the chosen categories would filter every chart to
   // nothing, with no option left in the list to clear it.
   const inScope = useCallback(
     (subCategories: string[], scope: string[]) =>
@@ -170,8 +170,8 @@ export function ProjectFiltersProvider({
             onChange={(next) => choose({ categories: next })}
           />
           <MultiSelectField
-            label="Sub-categories"
-            noun="sub-categories"
+            label="Subcategories"
+            noun="subcategories"
             options={subCategoryOptions}
             value={selectedSubCategories}
             onChange={(next) => choose({ subCategories: next })}

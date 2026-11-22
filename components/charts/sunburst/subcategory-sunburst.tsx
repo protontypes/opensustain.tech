@@ -39,14 +39,14 @@ import { SunburstSvg, type SunburstSvgHandle } from "./sunburst-svg";
 
 const MAX_CHART = 1040;
 /**
- * One ring at a time: the 81 sub-categories, then the organizations working in
+ * One ring at a time: the 81 subcategories, then the organizations working in
  * whichever one is opened. Drawing both at once gives each of the 1,640
  * organization wedges 0.22° — the same failure the ecosystem chart's project
  * ring had. It also matches the reference's `maxdepth=2`
  * (tabs/organisations_by_subcategory_tab.py:60).
  */
 const SUBCATEGORY_MAX_RINGS = 1;
-const ROOT_HINT = "Click a sub-category to see its organizations";
+const ROOT_HINT = "Click a subcategory to see its organizations";
 
 export function SubcategorySunburst({
   categoryColors,
@@ -117,7 +117,7 @@ export function SubcategorySunburst({
     if (!tree) return null;
     if (!zoomId) return tree;
     const found = tree.children.find((child) => child.id === zoomId);
-    // A filter can empty the sub-category you were looking at; fall back to the
+    // A filter can empty the subcategory you were looking at; fall back to the
     // root rather than rendering a focus with nothing under it.
     return found && found.visibleLeaves > 0 ? found : tree;
   }, [tree, zoomId, counts]);
@@ -171,7 +171,7 @@ export function SubcategorySunburst({
         filters.type,
       ]);
       if (format === "csv") {
-        // One row per listing on screen — the sub-category is what makes the
+        // One row per listing on screen — the subcategory is what makes the
         // row, so an organization in three of them is three rows.
         const rows = (tree?.children ?? []).flatMap((sub) =>
           sub.children.filter((org) => org.visibleLeaves > 0),
@@ -246,7 +246,7 @@ export function SubcategorySunburst({
   if (error) {
     return (
       <div className="viz-state viz-state--error" role="alert">
-        <p>Sub-category data could not be loaded ({error}).</p>
+        <p>Subcategory data could not be loaded ({error}).</p>
       </div>
     );
   }
@@ -258,7 +258,7 @@ export function SubcategorySunburst({
           <span className="viz-skeleton__ring viz-skeleton__ring--2" />
           <span className="viz-skeleton__ring viz-skeleton__ring--3" />
         </div>
-        <p className="viz-state__label">Loading sub-categories…</p>
+        <p className="viz-state__label">Loading subcategories…</p>
       </div>
     );
   }
@@ -275,15 +275,15 @@ export function SubcategorySunburst({
   } as CSSProperties;
   const rootMeta = `${pluralize(counts.organizations, "organization")} in ${pluralize(
     counts.subcategories,
-    "sub-category",
-    "sub-categories",
+    "subcategory",
+    "subcategories",
   )}`;
 
-  // An organization listed under three sub-categories is three wedges, so the
+  // An organization listed under three subcategories is three wedges, so the
   // wedge count and the organization count differ and the chart has to say why.
   const note = [
     counts.listings !== counts.organizations
-      ? `${pluralize(counts.listings, "listing")} — an organization working across several sub-categories appears in each.`
+      ? `${pluralize(counts.listings, "listing")} — an organization working across several subcategories appears in each.`
       : null,
     filtered && counts.hidden > 0
       ? `${pluralize(counts.hidden, "listing")} hidden by the current filters.`
@@ -324,7 +324,7 @@ export function SubcategorySunburst({
                   disabled={isLast}
                   onClick={zoomOut}
                 >
-                  {index === 0 ? "All sub-categories" : node.name}
+                  {index === 0 ? "All subcategories" : node.name}
                 </button>
               </span>
             );
@@ -335,7 +335,7 @@ export function SubcategorySunburst({
           <SunburstSearch
             query={query}
             onQuery={setQuery}
-            placeholder="Sub-category or organization name"
+            placeholder="Subcategory or organization name"
           />
           {/* Country and type live in the page filter bar, which drives every
               chart here; only the zoom is local to this one. */}
@@ -368,7 +368,7 @@ export function SubcategorySunburst({
                 laid={laid}
                 size={size}
                 zoomDepth={focusNode.depth}
-              label={"Sunburst: sub-categories, opening to the organizations working in each"}
+              label={"Sunburst: subcategories, opening to the organizations working in each"}
                 fills={fills}
                 centreFill={
                   zoomed && focusNode.category
@@ -403,7 +403,7 @@ export function SubcategorySunburst({
                     onClick={zoomOut}
                   >
                     <span className="viz-hole__eyebrow">
-                      {focusNode.category || "Sub-category"}
+                      {focusNode.category || "Subcategory"}
                     </span>
                     <span className="viz-hole__title">{focusNode.name}</span>
                     <span className="viz-hole__meta">
@@ -413,16 +413,17 @@ export function SubcategorySunburst({
                   </button>
                 ) : (
                   <div className="viz-hole__button">
-                    <span className="viz-hole__eyebrow">Where they work</span>
                     <span className="viz-hole__title">
                       {fit.tiny
-                        ? "Sub-Categories"
-                        : "Organizations by Sub-Category"}
+                        ? "Subcategories"
+                        : "Organizations by subcategory"}
                     </span>
                     <span className="viz-hole__meta">{rootMeta}</span>
-                    {/* The organization ring is not drawn until a sub-category
+                    {/* The organization ring is not drawn until a subcategory
                         is opened, so the chart has to say so. */}
-                    <span className="viz-hole__hint">{ROOT_HINT}</span>
+                    {fit.showHint ? (
+                      <span className="viz-hole__hint">{ROOT_HINT}</span>
+                    ) : null}
                   </div>
                 )}
               </div>

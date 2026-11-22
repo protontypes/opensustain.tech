@@ -284,7 +284,7 @@ function buildOption(
           datum: item,
           itemStyle: {
             color: rampColor(item.value, max, scale, ramp, tokens.primary),
-            borderRadius: [0, 8, 8, 0],
+            borderRadius: [0, 2, 2, 0],
           },
         })),
         label: {

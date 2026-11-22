@@ -26,13 +26,13 @@
 
 .title {
   max-width: 15em;
-  font-size: clamp(36px, 4.4vw, 56px);
+  font-size: var(--text-3xl);
   line-height: 1.08;
 }
 
 .lede {
   max-width: 34em;
-  font-size: 19px;
+  font-size: var(--text-md);
   line-height: 1.6;
   color: var(--color-text-secondary);
 }
@@ -87,7 +87,7 @@
 
 .body h2 {
   margin: 0;
-  font-size: clamp(28px, 3vw, 36px);
+  font-size: var(--text-2xl);
   line-height: 1.15;
 }
 
@@ -95,7 +95,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-width: 40em;
+  max-width: 66ch;
 }
 
 .prose h3 {
@@ -105,8 +105,8 @@
 }
 
 .prose p {
-  font-size: 17px;
-  line-height: 1.7;
+  font-size: var(--text-base);
+  line-height: 1.65;
 }
 
 .prose p a {
@@ -117,14 +117,14 @@
 }
 
 .prose p a:hover {
-  color: var(--color-accent);
+  color: var(--color-forest-hover);
 }
 
+/* Opened by a rule like every other section, not set in a box. */
 .contact {
   max-width: none;
-  padding: 28px 32px;
-  border-radius: var(--radius-surface);
-  background: var(--wash-sand);
+  padding: 24px 0 0;
+  border-top: var(--line-strong);
 }
 
 .actions {
@@ -316,6 +316,11 @@
 }
 
 @media (max-width: 600px) {
+  /* Page titles step down on phones, as .section-heading h1 does. */
+  .title {
+    font-size: var(--text-2xl);
+  }
+
   .head {
     padding: 40px 0 32px;
   }
@@ -325,6 +330,6 @@
   }
 
   .contact {
-    padding: 22px 20px;
+    padding: 20px 0 0;
   }
 }

@@ -8,12 +8,12 @@ export const SUBCATEGORY_ROOT_ID = "subcat-root";
 const UNKNOWN = "";
 
 /**
- * Inverts `filters.sub_categories_by_category` into sub-category → category.
+ * Inverts `filters.sub_categories_by_category` into subcategory → category.
  *
- * The organizations-by-subcategory payload names its 81 sub-categories but not
+ * The organizations-by-subcategory payload names its 81 subcategories but not
  * their parent ecosystem category, and colouring them by their parent is what
  * keeps this chart's palette the same as the other two. The mapping is 1:1 —
- * no sub-category belongs to two categories.
+ * no subcategory belongs to two categories.
  */
 export function parentCategories(
   subCategoriesByCategory: Record<string, string[]>,
@@ -34,8 +34,8 @@ export function parentCategories(
  * `location_country` and `form_of_organization`, which the filters need.
  *
  * Every organization counts as one leaf: an organization listed under three
- * sub-categories is one wedge in each, which is what the Streamlit reference
- * does when it explodes the comma-separated sub-category column into rows
+ * subcategories is one wedge in each, which is what the Streamlit reference
+ * does when it explodes the comma-separated subcategory column into rows
  * (tabs/organisations_by_subcategory_tab.py:29).
  */
 export function buildSubcategoryTree(
@@ -46,7 +46,7 @@ export function buildSubcategoryTree(
 
   const root: SunburstNode = {
     id: SUBCATEGORY_ROOT_ID,
-    name: "Organizations by Sub-Category",
+    name: "Organizations by subcategory",
     kind: "root",
     depth: 0,
     category: "",
@@ -71,7 +71,7 @@ export function buildSubcategoryTree(
       totalLeaves: 0,
       activeLeaves: 0,
       detail: {
-        subtitle: category ? `Sub-category of ${category}` : "Sub-category",
+        subtitle: category ? `Subcategory of ${category}` : "Subcategory",
         liveCountLabel: "Organizations",
         leafNoun: "organization",
         hint: "Click to see its organizations",
@@ -87,7 +87,7 @@ export function buildSubcategoryTree(
         id: `${subNode.id}/${org.organization_url || org.organization_name}`,
         name: org.organization_name,
         kind: "organization",
-        // Inherits the sub-category's hue so a zoomed ring stays in family.
+        // Inherits the subcategory's hue so a zoomed ring stays in family.
         category,
         depth: 2,
         children: [],
@@ -125,9 +125,9 @@ export function buildSubcategoryTree(
 }
 
 export type SubcategoryFilterResult = {
-  /** Sub-categories with at least one organization left. */
+  /** Subcategories with at least one organization left. */
   subcategories: number;
-  /** Listings shown; an organization in three sub-categories counts three times. */
+  /** Listings shown; an organization in three subcategories counts three times. */
   listings: number;
   /** Distinct organizations behind those listings. */
   organizations: number;

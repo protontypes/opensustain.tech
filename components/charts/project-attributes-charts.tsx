@@ -20,8 +20,9 @@ import { TopNField } from "./top-n-field";
 const MISSING = "Unknown";
 const MISSING_LABEL = "Not recorded";
 
-const ACTIVE_LABEL = "Active (Commits in Last 365 Days)";
-const INACTIVE_LABEL = "Inactive (No Commits in Last 365 Days)";
+// "Dormant", the word the tooltips and rail use for the same state.
+const ACTIVE_LABEL = "Active (commits in the last 365 days)";
+const INACTIVE_LABEL = "Dormant (no commits in the last 365 days)";
 
 const FIELDS: ProjectAttributeField[] = [
   "code_of_conduct",

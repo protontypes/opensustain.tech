@@ -1,5 +1,4 @@
 type SectionHeadingProps = {
-  eyebrow?: string;
   title: string;
   description?: string;
   /**
@@ -9,15 +8,9 @@ type SectionHeadingProps = {
   as?: "h1" | "h2";
 };
 
-export function SectionHeading({
-  eyebrow,
-  title,
-  description,
-  as: Tag = "h2",
-}: SectionHeadingProps) {
+export function SectionHeading({ title, description, as: Tag = "h2" }: SectionHeadingProps) {
   return (
     <div className="section-heading">
-      {eyebrow ? <p className="section-eyebrow">{eyebrow}</p> : null}
       <Tag>{title}</Tag>
       {description ? <p className="section-description">{description}</p> : null}
     </div>

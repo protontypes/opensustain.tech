@@ -601,7 +601,7 @@ export function EcosystemSunburst({ variant = "full", selectionSlot }: Props) {
               size={size}
               zoomDepth={focusNode.depth}
               selectsOnClick
-              label={"Sunburst: the open source sustainability ecosystem, by category and sub-category"}
+              label={"Sunburst: the open source sustainability ecosystem, by category and subcategory"}
               fills={fills}
               centreFill={
                 focusNode.kind === "root"
@@ -665,9 +665,12 @@ export function EcosystemSunburst({ variant = "full", selectionSlot }: Props) {
                   {/* The count names the activity filter, so it never reads
                       as a second, different total beside the page's own. */}
                   <span className="viz-hole__meta">{rootMeta}</span>
-                  <span className="viz-hole__hint">
-                    {hero ? HERO_ROOT_HINT : ROOT_HINT}
-                  </span>
+                  {/* Only where it fits; otherwise the caption carries it. */}
+                  {fit.showHint ? (
+                    <span className="viz-hole__hint">
+                      {hero ? HERO_ROOT_HINT : ROOT_HINT}
+                    </span>
+                  ) : null}
                 </div>
               )}
             </div>

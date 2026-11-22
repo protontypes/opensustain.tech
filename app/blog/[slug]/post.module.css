@@ -8,6 +8,8 @@
 .article {
   max-width: 72ch;
   margin: 0 auto;
+  /* The same 64px every other page leaves under the header. */
+  padding-top: var(--space-9);
 }
 
 .back {
@@ -118,7 +120,7 @@
 
 .body :global(.blog-figure img) {
   width: 100%;
-  border-radius: 12px;
+  border-radius: var(--radius-surface);
   border: 1px solid var(--color-border);
 }
 
@@ -132,5 +134,5 @@
 .body :global(iframe) {
   max-width: 100%;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius-surface);
 }

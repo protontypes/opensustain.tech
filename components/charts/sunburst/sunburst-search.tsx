@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
  * Both organisation sunbursts rendered the highlight-capable renderer with
  * `matches={null}` and offered no way to search it, so finding a named
  * organisation among 276 wedges — or among the hundreds behind any of the 81
- * sub-categories — meant hovering them one at a time.
+ * subcategories — meant hovering them one at a time.
  */
 export function SunburstSearch({
   query,

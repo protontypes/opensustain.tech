@@ -62,7 +62,7 @@ export type SunburstNode = {
     hint?: string;
     /**
      * What this node's leaves ARE, for the screen-reader label. The
-     * sub-category chart's leaves are organisations, not projects.
+     * subcategory chart's leaves are organisations, not projects.
      */
     leafNoun?: string;
   };

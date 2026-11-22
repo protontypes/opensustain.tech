@@ -74,7 +74,7 @@ export default function TalksPage() {
               <p className="presentation-card__meta">
                 {presentation.event}, {presentation.year}
               </p>
-              <h3 className="presentation-card__title">{presentation.title}</h3>
+              <h2 className="presentation-card__title">{presentation.title}</h2>
 
               <span className="inline-link presentation-card__cta">
                 {presentation.youtubeId ? "Watch the talk" : "View details"}

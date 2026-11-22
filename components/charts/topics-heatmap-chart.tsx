@@ -108,7 +108,9 @@ export function TopicsHeatmapChart({
     }
 
     return {
-      grid: { left: gutter + 16, right: 24, top: 12, bottom: 90 },
+      // The legend sits above the grid: below it, it covered the rotated
+      // topic labels.
+      grid: { left: gutter + 16, right: 24, top: 64, bottom: 90 },
       tooltip: {
         ...tooltipChrome(tokens),
         formatter: (params: unknown) => {
@@ -148,7 +150,7 @@ export function TopicsHeatmapChart({
         calculable: true,
         orient: "horizontal",
         left: "center",
-        bottom: 8,
+        top: 0,
         textStyle: { color: tokens.muted },
         // The scale is log10(count + 1), so its raw endpoints read as a legend
         // from "0" to "1.46" of nothing. Invert them back to project counts.
@@ -208,7 +210,7 @@ export function TopicsHeatmapChart({
         <EChart
           instanceRef={chartRef}
           onWidth={setWidth}
-        label={`Heatmap: how often each of the top ${topN} topics appears in each sub-category`}
+        label={`Heatmap: how often each of the top ${topN} topics appears in each subcategory`}
           option={option}
           height={Math.max(560, payload.sub_categories.length * 14 + 220)}
         />

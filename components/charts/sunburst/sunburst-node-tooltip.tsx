@@ -7,7 +7,7 @@ import { formatNumber } from "@/lib/format";
 import type { SunburstNode } from "@/lib/sunburst/types";
 
 /**
- * Tooltip for the organization and sub-category charts.
+ * Tooltip for the organization and subcategory charts.
  *
  * Entirely driven by `node.detail`, so a chart describes its own nodes when it
  * builds its tree rather than this component switching on `kind`. The ecosystem

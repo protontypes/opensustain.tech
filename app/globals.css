@@ -143,6 +143,9 @@
   --color-on-frame: #efe8da;
   --color-on-frame-muted: #b5ad9c;
   --color-sahara: #b8935a;
+  /* Not redefined for dark: a logo's plate is light in both themes. */
+  --color-logo-ground: #fcfaf5;
+  --color-logo-ink: #675d4f;
 }
 
 /*
@@ -680,18 +683,9 @@ html {
 /* ============================================================
    Sections
    ============================================================ */
-.section-eyebrow {
-  font-family: var(--font-ui);
-  font-size: 13px;
-  font-weight: 700;
-  font-stretch: var(--stretch-label);
-  color: var(--color-text-secondary);
-  margin-bottom: 16px;
-}
-
 .section-description {
   font-family: var(--font-body);
-  font-size: var(--text-lg);
+  font-size: var(--text-md);
   font-weight: 400;
   line-height: 1.5;
   color: var(--color-text-secondary);
@@ -816,8 +810,8 @@ html {
 }
 
 .figure-table__title {
-  font-size: 20px;
-  margin-bottom: 8px;
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-3);
 }
 
 .figure-table__row {
@@ -881,7 +875,6 @@ html {
 }
 
 .link-list__link {
-  font-size: 20px;
   font-weight: 700;
   color: var(--color-black);
   text-decoration: underline;
@@ -1325,12 +1318,14 @@ a.panel:hover .panel-title {
 
 /* Logos are drawn for white pages; a dark one vanishes on the dark ground.
    The initial is fixed dark to stay readable on that white. */
+/* Project logos are drawn for light grounds, so their plate stays light in
+   both themes: the light card colour, with the light secondary ink. */
 [data-theme="dark"] .avatar {
-  background: #ffffff;
+  background: var(--color-logo-ground);
 }
 
 [data-theme="dark"] .avatar__initial {
-  color: #4d6166;
+  color: var(--color-logo-ink);
 }
 
 /* A metric's definition, above the chart that ranks by it. */
@@ -1507,7 +1502,7 @@ a.panel:hover .panel-title {
    ============================================================ */
 @media (max-width: 768px) {
   h1 {
-    font-size: 32px;
+    font-size: var(--text-2xl);
   }
 
 
@@ -1625,7 +1620,7 @@ a.panel:hover .panel-title {
 
   --viz-arc-stroke: var(--color-card-bg);
   --viz-arc-stroke-emphasis: #24211c;
-  --viz-select-stroke: var(--color-accent);
+  --viz-select-stroke: var(--color-forest);
   --viz-null: #d8cfbd;
 
   /* Ink for text sitting ON a category swatch. Fixed in both themes: the
@@ -2125,7 +2120,7 @@ a.panel:hover .panel-title {
 
 .viz-hole__eyebrow {
   font-family: var(--font-ui);
-  font-size: clamp(10px, calc(var(--viz-hole-d, 250px) * 0.046), 12px);
+  font-size: var(--text-sm);
   font-weight: 700;
   font-stretch: var(--stretch-label);
   color: var(--color-text-secondary);
@@ -2149,14 +2144,14 @@ a.panel:hover .panel-title {
 
 .viz-hole__meta {
   font-family: var(--font-ui);
-  font-size: clamp(11px, calc(var(--viz-hole-d, 250px) * 0.05), 13px);
+  font-size: clamp(13px, calc(var(--viz-hole-d, 250px) * 0.05), 14px);
   font-weight: 500;
   color: var(--color-text-secondary);
 }
 
 .viz-hole__hint {
   font-family: var(--font-ui);
-  font-size: clamp(11px, calc(var(--viz-hole-d, 250px) * 0.045), 12px);
+  font-size: var(--text-sm);
   font-weight: 500;
   line-height: 1.35;
   color: var(--color-text-secondary);
@@ -2174,7 +2169,7 @@ a.panel:hover .panel-title {
 
 .viz-hole__back {
   font-family: var(--font-ui);
-  font-size: clamp(11px, calc(var(--viz-hole-d, 250px) * 0.045), 12px);
+  font-size: var(--text-sm);
   font-weight: 700;
   font-stretch: var(--stretch-label);
   color: var(--color-link);
@@ -2418,8 +2413,8 @@ a.panel:hover .panel-title {
 
 .viz-details__name {
   font-family: var(--font-heading);
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 22px;
+  font-weight: var(--weight-heading);
   letter-spacing: -0.01em;
   margin: 12px 0 4px;
   color: var(--color-black);
@@ -2996,7 +2991,6 @@ a.panel:hover .panel-title {
   align-self: center;
   width: 12px;
   height: 12px;
-  border-radius: 3px;
 }
 
 .directory-group__title {
@@ -3483,7 +3477,7 @@ a.panel:hover .panel-title {
 .sk {
   display: block;
   --lh: 1.6em;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   background: linear-gradient(100deg, var(--color-skeleton) 40%, var(--color-skeleton-shine) 50%, var(--color-skeleton) 60%) var(--color-skeleton);
   background-size: 300% 100%;
   animation: sk-shine 1.6s ease-in-out infinite;
@@ -4482,7 +4476,7 @@ input:focus-visible,
 
 .home-band__title {
   margin: 0;
-  font-size: clamp(32px, 3.8vw, 46px);
+  font-size: clamp(30px, 3.4vw, 40px);
   font-weight: 600;
   line-height: 1.1;
   color: var(--color-on-frame);
@@ -4490,7 +4484,7 @@ input:focus-visible,
 
 .home-band__body {
   max-width: 34em;
-  font-size: 17px;
+  font-size: var(--text-md);
   color: var(--color-on-frame-muted);
 }
 
@@ -4790,4 +4784,313 @@ kbd {
 /* A <small> steps down from its context but never under the 13px floor. */
 small {
   font-size: max(0.85em, var(--text-sm));
+}
+
+/* ============================================================
+   Dashboard typography
+   Four tiers under the page title, each a clear step from the
+   next: panel title (Vollkorn 24), panel introduction (16px
+   reading text), chart help and notes (14px), source (13px).
+   Every key figure is one metric style: 24px semibold tabular,
+   opened by a rule like everything else on the page.
+   ============================================================ */
+.panel-description {
+  font-size: var(--text-base);
+  line-height: 1.55;
+  max-width: 60ch;
+}
+
+.viz-chart__help,
+.panel-footer__notes {
+  font-size: var(--text-ui);
+  line-height: 1.55;
+  max-width: 66ch;
+}
+
+.panel-footer__source {
+  max-width: 66ch;
+}
+
+
+.figure-table__row dd {
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-variant-numeric: var(--figures-data);
+}
+
+.page-index a {
+  font-weight: 600;
+}
+
+.page-filters__note {
+  font-size: var(--text-sm);
+}
+
+/* Destination names (the dashboards on /analytics) take the title role,
+   like the "Beyond the map" rows; resource lists keep their compact sans. */
+.link-list:not(.link-list--compact) .link-list__link {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: var(--weight-heading);
+  line-height: 1.2;
+}
+
+/* Vollkorn defaults to old-style figures, which drop "10" below the line in
+   "Top 10 projects"; titles set their digits lining, like every other number. */
+h1, h2, h3, h4, h5, h6,
+.panel-title,
+.home-title {
+  font-variant-numeric: lining-nums;
+}
+
+/* ============================================================
+   Home layout
+   Reading path: what it is, search, the whole map, the evidence,
+   the categories, where else to go, how to add to it.
+   ============================================================ */
+
+/* The head on two rows: the title, then the lede and the search starting on
+   the same line, so the search sits beside what it searches rather than
+   floating between title and lede. Equal columns give the field room for
+   its whole example query. */
+.home-hero__head {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "title ."
+    "lede find";
+  align-items: start;
+  gap: 20px 56px;
+}
+
+.home-hero__text {
+  display: contents;
+}
+
+.home-title {
+  grid-area: title;
+}
+
+.home-lede {
+  grid-area: lede;
+  margin: 0;
+}
+
+.home-hero__find {
+  grid-area: find;
+}
+
+/* The ring is the way in, not the whole first screen: capped so the
+   evidence below starts within reach of the fold. It measures its own width
+   inside .viz-body, so capping that box sizes the ring and its scale. */
+.home-hero__chart .viz-body {
+  max-width: clamp(600px, calc(100svh - 200px), 860px);
+  margin-inline: auto;
+}
+
+/* The figures open on a charcoal rule, like every other section. */
+.home-hero {
+  border-bottom: 0;
+  padding-bottom: var(--space-6);
+}
+
+.home-stats .container {
+  padding-top: 0;
+}
+
+.home-stats__grid {
+  padding-top: var(--space-6);
+  border-top: var(--line-strong);
+}
+
+/* The two key columns are lists of their own; they stack in order. */
+.category-key__column {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 1024px) {
+  .home-hero__head {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "lede"
+      "find";
+    gap: 16px;
+  }
+
+  .home-hero__find {
+    margin-top: 8px;
+    max-width: 36em;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Five figures in two columns: the fifth takes the whole row rather than
+     standing alone in half of it. */
+  .home-stat:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ============================================================
+   Filter bar
+   One row on desktop (labels beside their fields), so the sticky
+   strip costs about 64px rather than 101. On phones it stops
+   sticking: stacked, it took 42% of the screen. Jump targets land
+   below whatever is sticky.
+   ============================================================ */
+.page-filters {
+  align-items: center;
+  padding: 10px 0;
+}
+
+.page-filters__fields {
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.page-filters__fields > :is(label, div) {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+:root:has(.page-filters) {
+  scroll-padding-top: 172px;
+}
+
+@media (max-width: 768px) {
+  .page-filters {
+    position: static;
+  }
+
+  .page-filters__fields > :is(label, div) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  :root:has(.page-filters) {
+    scroll-padding-top: 96px;
+  }
+}
+
+/* ============================================================
+   Subheads over their items
+   A subtopic head (Education) or a defined term (Methodology)
+   must outrank what sits under it: charcoal semibold at the
+   reading size, not 13px grey.
+   ============================================================ */
+.education-subtopic__title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  font-stretch: 100%;
+  color: var(--color-text);
+}
+
+.definition-list__item dt {
+  font-size: var(--text-base);
+  font-weight: 600;
+  font-stretch: 100%;
+}
+
+/* Category markers are dots everywhere, the dialog's included. */
+.project-dialog__swatch {
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-black) 35%, transparent);
+}
+
+/* One width for both selects, so enabling the subcategory field does not
+   widen it and push the result count onto a line of its own. */
+.directory-controls .viz-field select {
+  width: 15rem;
+  max-width: 100%;
+}
+
+/* ============================================================
+   Remaining drift (critique, second run)
+   ============================================================ */
+
+/* Long repository addresses wrap inside the dialog instead of pushing it
+   sideways on phones. */
+.project-dialog__links {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.project-dialog__link > :not(.project-dialog__link-icon) {
+  min-width: 0;
+}
+
+.project-dialog__link-url {
+  overflow-wrap: anywhere;
+}
+
+/* Link panels are things you open: card fill, semibold label. */
+.project-dialog__link {
+  background: var(--color-card-bg);
+}
+
+.project-dialog__link-label {
+  font-weight: 600;
+}
+
+/* Definitions read at a ~70-character measure and avoid one-word last lines. */
+.definition-list {
+  max-width: 60ch;
+}
+
+.definition-list__item dd,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+/* Chevrons at the smallest icon size the site draws, not 10px. */
+.site-nav-dropdown__toggle i,
+.site-nav-dropdown__label i {
+  font-size: 12px;
+}
+
+/* The colour bar is square-ended like every other bar. */
+.viz-colorbar__track {
+  border-radius: var(--radius-control);
+}
+
+/* Captions are 13px, the ring's included. */
+.home-hero__chart :is(.viz-chart__caption, .viz-chart__note) {
+  font-size: var(--text-sm);
+}
+
+/* The rule above "Beyond the map" spans the text column, not the padding. */
+.home-section + .home-section > .container {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.home-section + .home-section > .container::before {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-bottom: 72px;
+  background: var(--color-border);
+}
+
+@media (max-width: 600px) {
+  .home-section + .home-section > .container::before {
+    margin-bottom: 52px;
+  }
+}
+
+/* The browser's own clear button is a stock blue; this one is the ink. */
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 3l8 8M11 3l-8 8' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 3l8 8M11 3l-8 8' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.7;
 }

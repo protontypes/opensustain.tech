@@ -20,7 +20,7 @@ export default async function ProjectsPage() {
     <main className="page-shell">
       <SectionHeading
         as="h1"
-        title="Project Directory"
+        title="Project directory"
         description={`${formatNumber(totals.projects)} open-source projects across ${totals.categories} categories and ${totals.subcategories} subcategories; climate change, sustainable energy, biodiversity and natural resources.`}
       />
       <PageProvenance totals={totals}>

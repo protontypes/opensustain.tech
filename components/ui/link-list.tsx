@@ -34,6 +34,9 @@ export function LinkList({
               rel="noreferrer"
             >
               {item.title}
+              {/* Off-site, so marked ↗ like every link that leaves (DESIGN.md). */}
+              <span aria-hidden="true"> ↗</span>
+              <span className="visually-hidden"> (opens in a new tab)</span>
             </a>
           ) : (
             <Link className="link-list__link" href={item.href}>

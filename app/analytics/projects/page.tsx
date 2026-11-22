@@ -28,7 +28,7 @@ import { formatNumber } from "@/lib/format";
 export async function generateMetadata(): Promise<Metadata> {
   const totals = await loadSiteTotals();
   return {
-    title: "Project Analytics",
+    title: "Project analytics",
     description: `Rank the ${formatNumber(totals.projects_with_metrics)} tracked open-source climate and sustainability projects by nine metrics, track how the ecosystem has grown, and see the licences, languages and registries behind them.`,
   };
 }
@@ -44,24 +44,24 @@ export default async function ProjectsPage() {
     <main className="page-shell">
       <SectionHeading
         as="h1"
-        title="Project Analytics"
+        title="Project analytics"
         description="Detailed insights into project rankings, lifecycle trends, and community attributes across the climate tech ecosystem."
       />
       <PageProvenance totals={totals} show="metrics" />
       <PageIndex
         items={[
-          { id: "project-rankings", label: "Project Rankings" },
-          { id: "ecosystem-growth", label: "Ecosystem Growth" },
-          { id: "projects-over-time", label: "Projects Over Time" },
-          { id: "recent-commit-activity", label: "Recent Commit Activity" },
-          { id: "activity-pulse", label: "Activity Pulse" },
-          { id: "strength-in-numbers", label: "Strength in Numbers" },
-          { id: "code-of-conduct", label: "Code of Conduct" },
-          { id: "contributing-guide", label: "Contributing Guide" },
+          { id: "project-rankings", label: "Project rankings" },
+          { id: "ecosystem-growth", label: "Ecosystem growth" },
+          { id: "projects-over-time", label: "Projects over time" },
+          { id: "recent-commit-activity", label: "Recent commit activity" },
+          { id: "activity-pulse", label: "Activity pulse" },
+          { id: "strength-in-numbers", label: "Strength in numbers" },
+          { id: "code-of-conduct", label: "Code of conduct" },
+          { id: "contributing-guide", label: "Contributing guide" },
           { id: "languages", label: "Languages" },
           { id: "licenses", label: "Licenses" },
-          { id: "package-ecosystems", label: "Package Ecosystems" },
-          { id: "git-platforms", label: "Git Platforms" },
+          { id: "package-ecosystems", label: "Package ecosystems" },
+          { id: "git-platforms", label: "Git platforms" },
         ]}
       />
 
@@ -73,7 +73,7 @@ export default async function ProjectsPage() {
       <div className="stack">
         <Panel
           id="project-rankings"
-          title="Project Rankings"
+          title="Project rankings"
           description="Rank every tracked project by any of nine metrics, active or all. Click a bar to open its repository."
           notes="Scores are computed by Ecosyste.ms from public activity data, not judged by the maintainers. A high rank is not an endorsement."
         >
@@ -82,7 +82,7 @@ export default async function ProjectsPage() {
 
         <Panel
           id="ecosystem-growth"
-          title="Ecosystem Growth"
+          title="Ecosystem growth"
           description="How many tools existed, year by year — derived from each project's first commit."
           notes="The start year is estimated from each project's age, so a repository migrated from elsewhere reads as younger than the work in it. Projects that started before 2005 are counted in 2005. “Active” keeps only projects still committing today."
         >
@@ -91,8 +91,8 @@ export default async function ProjectsPage() {
 
         <Panel
           id="projects-over-time"
-          title="Projects Over Time"
-          description="Project age against sub-category, with each bubble sized by the metric you choose and colored by ecosystem category."
+          title="Projects over time"
+          description="Project age against subcategory, with each bubble sized by the metric you choose and colored by ecosystem category."
           notes="Age is measured from the first commit, so a repository migrated from elsewhere reads as younger than the work in it. Bubble area is scaled to the largest value currently shown, so it rescales when you change the metric or the filters."
         >
           <ProjectsOverTimeChart
@@ -104,7 +104,7 @@ export default async function ProjectsPage() {
         <div className="two-column-grid">
           <Panel
             id="recent-commit-activity"
-            title="Recent Commit Activity"
+            title="Recent commit activity"
             description="Whether each tracked project has recorded a commit in the last 365 days."
           >
             <CommitActivityChart />
@@ -112,8 +112,8 @@ export default async function ProjectsPage() {
 
           <Panel
             id="activity-pulse"
-            title="Activity Pulse"
-            description="Which parts of the ecosystem are alive: the share of projects with a commit in the last 365 days, by category — or by sub-category once one category is selected."
+            title="Activity pulse"
+            description="Which parts of the ecosystem are alive: the share of projects with a commit in the last 365 days, by category — or by subcategory once one category is selected."
           >
             <ActivityPulseChart />
           </Panel>
@@ -121,7 +121,7 @@ export default async function ProjectsPage() {
 
         <Panel
           id="strength-in-numbers"
-          title="Strength in Numbers"
+          title="Strength in numbers"
           description="How many people stand behind each project. Contributor counts are the bus-factor view; the Development Distribution Score shows how evenly the commits are spread."
         >
           <StrengthInNumbersChart />
@@ -130,7 +130,7 @@ export default async function ProjectsPage() {
         <div className="two-column-grid">
           <Panel
             id="code-of-conduct"
-            title="Code of Conduct"
+            title="Code of conduct"
             description="Projects publishing a code of conduct."
           >
             <CodeOfConductChart />
@@ -138,7 +138,7 @@ export default async function ProjectsPage() {
 
           <Panel
             id="contributing-guide"
-            title="Contributing Guide"
+            title="Contributing guide"
             description="Projects publishing contribution guidelines."
           >
             <ContributingGuideChart />
@@ -164,7 +164,7 @@ export default async function ProjectsPage() {
 
         <Panel
           id="package-ecosystems"
-          title="Package Ecosystems"
+          title="Package ecosystems"
           description="The package registries these projects publish to."
           notes="Counts are registry entries, not projects: the source lists a registry once per package, so a project publishing several packages to PyPI is counted several times. An empty bucket produced by a trailing comma in the source data is excluded."
         >
@@ -173,7 +173,7 @@ export default async function ProjectsPage() {
 
         <Panel
           id="git-platforms"
-          title="Git Platforms"
+          title="Git platforms"
           description="Where the repositories are hosted."
         >
           <PlatformsChart />

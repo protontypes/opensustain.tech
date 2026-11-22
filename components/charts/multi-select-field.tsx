@@ -9,7 +9,7 @@ import styles from "./multi-select-field.module.css";
 export type MultiSelectOption = {
   value: string;
   label: string;
-  /** Heading the option is listed under, e.g. a sub-category's category. */
+  /** Heading the option is listed under, e.g. a subcategory's category. */
   group?: string;
   /** CSS colour for a swatch beside the label. */
   swatch?: string;

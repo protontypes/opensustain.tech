@@ -37,9 +37,9 @@ function metricValue(record: ProjectRankingRecord, metric: RankingMetricId) {
 }
 
 function formatMetric(metric: RankingMetricId, value: number) {
-  if (metric === "dds") return formatDecimal(value, 3);
+  if (metric === "dds") return formatDecimal(value, 3, true);
   if (metric === "score" || metric === "total_score_combined") {
-    return formatDecimal(value, 2);
+    return formatDecimal(value, 2, true);
   }
   return formatNumber(value);
 }
@@ -50,7 +50,7 @@ export function ProjectRankingsChart() {
     useAnalyticsPayload<ProjectRankingsPayload>("projectRankings");
   const [metric, setMetric] = useState<RankingMetricId>("total_score_combined");
   const [topN, setTopN] = useState(15);
-  // Categories and sub-categories come from the page's filter bar.
+  // Categories and subcategories come from the page's filter bar.
   const filters = useProjectFilters();
   // Seeded from the payload once it lands, since these fetch client-side.
   const seeded = useRef(false);
@@ -206,7 +206,7 @@ export function ProjectRankingsChart() {
             record,
             itemStyle: {
               color: tokens.primary,
-              borderRadius: [0, 8, 8, 0],
+              borderRadius: [0, 2, 2, 0],
             },
           })),
           label: {

@@ -117,7 +117,7 @@ export function SunburstTooltip({ node, x, y, metric, metricLabels }: Props) {
             </div>
             {node.kind === "category" ? (
               <div className="viz-tooltip__row">
-                <dt>Sub-categories</dt>
+                <dt>Subcategories</dt>
                 <dd>{formatNumber(node.children.length)}</dd>
               </div>
             ) : null}

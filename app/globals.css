@@ -4,25 +4,27 @@
 
 /* --- Design Tokens (Light Theme — Default) --- */
 :root {
-  /* Earth atlas: paper and ink from EarthPV, ocean, sand and the globe's navy
-     frame from earth.png. Ocean is the action colour, rust the invitation. */
+  /* The globe in its frame. Paper and ink from EarthPV; the navy frame, the
+     Atlantic and the Sahara from earth.png. Frame holds the header, footer and
+     the home panel; Atlantic is the action colour; Shu (EarthPV's vermilion)
+     marks the invitation to contribute; Sahara is the frame's line. */
   --color-primary: #1d6164;
   --color-green: #5f6b2c;
-  --color-black: #24211c;
-  --color-silver: #e6dcc6;
+  --color-black: #26231f;
+  --color-silver: #e9e2d3;
   --color-azure: #7fa4aa;
-  --color-text: #24211c;
-  --color-text-secondary: #6a5f4c;
-  --color-bg: #f6f0e3;
-  --color-bg-alt: #efe7d6;
-  --color-card-bg: #fbf8f1;
-  --color-border: #ddd2bc;
+  --color-text: #26231f;
+  --color-text-secondary: #675d4f;
+  --color-bg: #f8f4ec;
+  --color-bg-alt: #f1ebdf;
+  --color-card-bg: #fcfaf5;
+  --color-border: #dfd6c5;
   /* Loading skeleton bars: a grey a step under the border, and the lighter band that moves across it. */
-  --color-skeleton: #e6dcc8;
-  --color-skeleton-shine: #f1eadb;
-  --color-header-bg: rgba(246, 240, 227, 0.96);
+  --color-skeleton: #e8e0d0;
+  --color-skeleton-shine: #f3eee4;
+  --color-header-bg: #10112d;
   /* A shade off the page so the community strip reads as a band, not a panel. */
-  --color-banner-bg: #ede3cd;
+  --color-banner-bg: #10112d;
   /*
    * Primary as *ink*. --color-primary is tuned as a fill and stays put across
    * themes, so on the dark ground it drops to 3.3:1 — under AA for body text.
@@ -33,7 +35,7 @@
    * The wordmark's own blue, matching the OpenSustain.tech lockup; the
    * primary fill uses the same value. 4.54:1 on the light header.
    */
-  --color-wordmark: #24211c;
+  --color-wordmark: #efe8da;
   /*
    * A fixed dark scrim for overlays on arbitrary photographic thumbnails
    * (e.g. the presentations play-button backdrop). Deliberately not
@@ -50,14 +52,14 @@
   --color-warning: #b45309;
   --color-warning-bg: rgba(180, 83, 9, 0.08);
   /*
-   * Three voices: a serif for titles, a sans for reading, and a mono for
-   * short labels: kickers, column heads, tags. The serif thins out below
-   * 16px, so small interface text (controls, chips, metadata, tooltips)
-   * takes --font-ui rather than --font-heading.
+   * Two voices, both open-source: Vollkorn, a sturdy low-contrast book serif,
+   * for titles; Fira Sans, humanist with true tabular figures, for reading,
+   * interface and data. Labels are Fira Sans semibold in sentence case; the
+   * mono is for code only. Small interface text takes --font-ui.
    */
-  --font-heading: 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
-  --font-body: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-heading: 'Vollkorn', Georgia, 'Times New Roman', serif;
+  --font-body: 'Fira Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Fira Mono', ui-monospace, monospace;
   --font-ui: var(--font-body);
   --stretch-label: 100%;
   --stretch-display: 100%;
@@ -65,8 +67,8 @@
    * Two corner radii, by what a thing is: a control you press or type into,
    * or a surface that holds content. Circles and hairline bars keep their own.
    */
-  --radius-control: 3px;
-  --radius-surface: 4px;
+  --radius-control: 2px;
+  --radius-surface: 2px;
   /*
    * The type scale. Every role takes one of these; neighbouring roles used to
    * land 1-2px apart (22, 23, 24) and children outranked their parents.
@@ -90,7 +92,7 @@
    * chart actions). Brand blue on paper; inverted ink on the dark ground.
    */
   --color-action-bg: #1d6164;
-  --color-action-ink: #fbf8f1;
+  --color-action-ink: #fcfaf5;
   --color-action-hover-bg: #15494b;
   --container-max-width: 1100px;
   /*
@@ -99,16 +101,21 @@
    * mint fill keeps ink text in both themes.
    */
   --line-strong: 1.5px solid var(--color-black);
-  --radius-pill: 3px;
-  --radius-card: 4px;
-  /* Rust: the invitation to contribute, and nothing else. */
-  --color-accent: #9a3b1e;
-  --color-on-accent: #fbf8f1;
+  --radius-pill: 2px;
+  --radius-card: 2px;
+  /* Shu: the invitation to contribute, and nothing else. */
+  --color-accent: #a32c10;
+  --color-on-accent: #fcfaf5;
   /* The band at the foot of the home page: the navy of the globe's frame. */
   --color-band: #10112d;
-  --color-on-band: #ece4d2;
-  --color-on-band-muted: #b9b09c;
-  --wash-sand: #ede3cd;
+  --color-on-band: #efe8da;
+  --color-on-band-muted: #b5ad9c;
+  --wash-sand: #efe6d4;
+  --color-frame: #10112d;
+  --color-frame-raised: #1b1d45;
+  --color-on-frame: #efe8da;
+  --color-on-frame-muted: #b5ad9c;
+  --color-sahara: #b8935a;
 }
 
 /*
@@ -121,35 +128,39 @@
  */
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-black: #ece4d2;
-  --color-bg: #12142a;
-  --color-bg-alt: #181b33;
-  --color-card-bg: #1d2038;
-  --color-border: #2e3150;
-  --color-skeleton: #24274a;
-  --color-skeleton-shine: #2e3156;
-  --color-text: #e4dcc9;
-  --color-text-secondary: #b3aa96;
-  --color-silver: #2a2d48;
-  --color-header-bg: rgba(18, 20, 42, 0.94);
-  --color-banner-bg: #181b33;
+  /* A lighter Atlantic, so single-series chart bars stand off the navy. */
+  --color-primary: #4f9998;
+  --color-black: #efe8da;
+  --color-bg: #161830;
+  --color-bg-alt: #1b1e38;
+  --color-card-bg: #20233f;
+  --color-border: #33375c;
+  --color-skeleton: #262a4a;
+  --color-skeleton-shine: #30345a;
+  --color-text: #e6dfd0;
+  --color-text-secondary: #b5ad9c;
+  --color-silver: #2a2e4d;
+  --color-header-bg: #0b0c22;
+  --color-banner-bg: #0b0c22;
   --color-warning: #f0b860;
   --color-warning-bg: rgba(240, 184, 96, 0.1);
   --color-link: #8cc6c2;
-  --color-wordmark: #ece4d2;
+  --color-wordmark: #efe8da;
   --weight-heading: 600;
   /* Ocean in both themes, so the one primary action reads as the same thing;
      navy ink on the lighter ocean clears 7:1. */
   --color-action-bg: #6fb3b0;
   --color-action-ink: #10112d;
   --color-action-hover-bg: #8cc6c2;
-  --color-accent: #e0855e;
+  --color-accent: #e8735a;
   --color-on-accent: #10112d;
-  /* The page is already the frame navy, so the band drops to deep ocean. */
-  --color-band: #0d3739;
-  --color-on-band: #ece4d2;
-  --color-on-band-muted: #b7c2b8;
-  --wash-sand: #1d2038;
+  /* The frame sits a step darker than the dark page, so it still reads. */
+  --color-band: #0b0c22;
+  --color-on-band: #efe8da;
+  --color-on-band-muted: #b5ad9c;
+  --wash-sand: #20233f;
+  --color-frame: #0b0c22;
+  --color-frame-raised: #171a3a;
 }
 
 /* --- Global Theme Transition --- */
@@ -957,15 +968,15 @@ html {
    ============================================================ */
 /*
  * A figure in the Our World in Data sense: title and subtitle above, the chart,
- * then notes and source. A plain frame, not a floating card: no shadow, no
- * blur, and nothing moves under the pointer.
+ * then notes and source. An open section that starts on an ink rule, like a
+ * plate in an atlas, not a box: boxes are kept for things you press or open.
  */
 .panel {
-  border-radius: var(--radius-surface);
-  background: var(--color-card-bg);
-  border: 1px solid var(--color-border);
-  padding: 32px;
-  transition: border-color 0.15s ease;
+  border-radius: 0;
+  background: none;
+  border: 0;
+  border-top: var(--line-strong);
+  padding: 28px 0 0;
 }
 
 /*
@@ -984,7 +995,15 @@ html {
   max-width: 68ch;
 }
 
-/* A panel that is a link says so through its title, the way a link does. */
+/* A panel that is a link is a thing you open, so it keeps an outline. */
+a.panel {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-surface);
+  background: var(--color-card-bg);
+  padding: 24px;
+  transition: border-color 0.15s ease;
+}
+
 a.panel:hover {
   border-color: var(--color-text-secondary);
 }
@@ -1115,11 +1134,15 @@ a.panel:hover .panel-title {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px 24px;
-  padding: 20px 24px;
+  padding: 16px 0;
   margin-bottom: 24px;
-  background: var(--color-bg-alt);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-surface);
+  /* The page's own paper, so charts scroll under it cleanly; the ink rule
+     above and hairline below make it a strip of controls, not a card. */
+  background: var(--color-bg);
+  border: 0;
+  border-top: var(--line-strong);
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
 }
 
 .page-filters__fields {
@@ -1521,6 +1544,10 @@ a.panel:hover .panel-title {
   }
 
   .panel:not(.panel--prose) {
+    padding: 20px 0 0;
+  }
+
+  a.panel {
     padding: 20px 16px;
   }
 }
@@ -1624,7 +1651,7 @@ a.panel:hover .panel-title {
 .panel--viz {
   width: min(1320px, calc(100vw - 64px));
   margin-inline: calc(50% - min(660px, 50vw - 32px));
-  padding: 32px;
+  padding: 28px 0 0;
 }
 
 /* The universal `* { transition }` rule above would enrol every arc in a
@@ -1711,11 +1738,9 @@ a.panel:hover .panel-title {
 }
 
 .viz-field__label {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
   font-stretch: var(--stretch-label);
   color: var(--color-text-secondary);
 }
@@ -2289,11 +2314,9 @@ a.panel:hover .panel-title {
 }
 
 .viz-rail__heading {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
   font-stretch: var(--stretch-label);
   color: var(--color-text);
   margin-bottom: 10px;
@@ -2589,7 +2612,7 @@ a.panel:hover .panel-title {
 
 @media (max-width: 768px) {
   .panel--viz {
-    padding: 20px;
+    padding: 20px 0 0;
   }
 
   .viz-details__metrics {
@@ -3193,11 +3216,9 @@ a.panel:hover .panel-title {
 
 .project-dialog__section-title {
   margin: 0 0 12px;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
   font-stretch: var(--stretch-label);
   color: var(--color-text-secondary);
 }
@@ -3225,11 +3246,9 @@ a.panel:hover .panel-title {
 
 .project-dialog__metric dt,
 .project-dialog__fact dt {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
   font-stretch: var(--stretch-label);
   color: var(--color-text-secondary);
 }
@@ -3619,11 +3638,9 @@ a.panel:hover .panel-title {
 }
 
 .mobile-nav__heading {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
   font-stretch: var(--stretch-label);
   color: var(--color-text-secondary);
   padding: 18px 0 6px;
@@ -3680,24 +3697,22 @@ input:focus-visible,
 }
 
 /* ============================================================
-   Earth atlas
-   Paper and ink, a serif for titles in sentence case, square
-   outlined buttons, mono labels, and the ring as the one
-   coloured object on the page. Ocean marks the primary action,
-   rust the invitation to contribute, and the navy of the
-   globe's frame carries the band at the foot of the home page.
-   Shared pieces first, then the chrome, the home page and the
-   directory. Later in the file on purpose: these override the
-   earlier rules for the same elements.
+   The globe in its frame
+   earth.png sets a globe inside a navy frame; the site does the
+   same. The header and footer are the frame on every page, the
+   home page opens it into a panel that holds the ring, and
+   everything else is quiet paper. Titles in Vollkorn, the rest
+   in Fira Sans; labels in sentence case; borders only on things
+   you press or open. Shared pieces first, then the chrome, the
+   home page and the directory. Later in the file on purpose:
+   these override the earlier rules for the same elements.
    ============================================================ */
 .kicker {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-text-secondary);
 }
 
@@ -3712,13 +3727,12 @@ input:focus-visible,
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-black);
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.02em;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .pill:hover {
@@ -3731,10 +3745,12 @@ input:focus-visible,
   color: var(--color-bg);
 }
 
-.pill--ink:hover {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-on-accent);
+.pill--ink:hover,
+.pill--primary:hover,
+.pill--accent:hover {
+  background: var(--color-black);
+  border-color: var(--color-black);
+  color: var(--color-bg);
 }
 
 .pill--primary {
@@ -3749,45 +3765,57 @@ input:focus-visible,
   color: var(--color-on-accent);
 }
 
-.pill--primary:hover,
-.pill--accent:hover {
-  background: var(--color-black);
-  border-color: var(--color-black);
-  color: var(--color-bg);
+/* On the frame: paper outlines, filling with paper on hover. */
+:is(.site-header, .home-hero, .site-footer, .community-bar) .pill:not(.pill--primary, .pill--accent) {
+  border-color: var(--color-on-frame);
+  color: var(--color-on-frame);
 }
 
-/* --- Community strip: the band colour in both themes --- */
+:is(.site-header, .home-hero, .site-footer, .community-bar) .pill:hover {
+  border-color: var(--color-on-frame);
+  background: var(--color-on-frame);
+  color: var(--color-frame);
+}
+
+:is(.site-header, .home-hero, .site-footer, .community-bar) :focus-visible {
+  outline-color: var(--color-sahara);
+}
+
+/* --- Community strip: the top edge of the frame --- */
 .community-bar {
-  background: var(--color-band);
-  border-bottom: 0;
+  background: var(--color-frame);
+  border-bottom: 1px solid var(--color-frame-raised);
 }
 
 .community-bar__message {
   flex-wrap: wrap;
   gap: 6px 12px;
-  font-family: var(--font-body);
-  color: var(--color-on-band);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--color-on-frame-muted);
 }
 
 .community-bar__message a {
-  color: var(--color-on-band);
-  font-weight: 700;
+  color: var(--color-on-frame);
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .community-bar__close {
-  color: var(--color-on-band-muted);
+  color: var(--color-on-frame-muted);
 }
 
 .community-bar__close:hover {
-  color: var(--color-on-band);
+  color: var(--color-on-frame);
 }
 
-/* --- Header --- */
+/* --- Header: the frame --- */
 .site-header {
   padding: 10px 0;
-  border-bottom: 1px solid var(--color-border);
+  background: var(--color-frame);
+  backdrop-filter: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-sahara) 55%, transparent);
 }
 
 .header-inner {
@@ -3796,11 +3824,12 @@ input:focus-visible,
 
 .site-mark {
   gap: 12px;
-  font-size: 18px;
+  font-family: var(--font-heading);
+  font-size: 19px;
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: 0;
-  color: var(--color-wordmark);
+  color: var(--color-on-frame);
 }
 
 .site-mark__logo {
@@ -3815,7 +3844,7 @@ input:focus-visible,
 
 .site-nav-link,
 .site-nav-dropdown {
-  margin-left: 22px;
+  margin-left: 24px;
 }
 
 /* The toggle is also a .site-nav-link; its wrapper already holds the gap. */
@@ -3823,18 +3852,27 @@ input:focus-visible,
   margin-left: 0;
 }
 
-.site-nav-link,
-.site-nav-dropdown__toggle {
-  font-family: var(--font-body);
+.site-header .site-nav-link,
+.site-header .site-nav-dropdown__toggle {
+  font-family: var(--font-ui);
   font-size: 15px;
   white-space: nowrap;
   font-weight: 500;
-  color: var(--color-black);
+  color: var(--color-on-frame-muted);
 }
 
-.site-nav-link:hover,
-.site-nav-dropdown__toggle:hover {
-  color: var(--color-accent);
+.site-header .site-nav-link:hover,
+.site-header .site-nav-dropdown__toggle:hover,
+.site-header .site-nav-link[aria-current="page"],
+.site-header .site-nav-dropdown__toggle[aria-current="page"] {
+  color: var(--color-on-frame);
+}
+
+.site-header .site-nav-link[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+  text-decoration-color: var(--color-sahara);
 }
 
 .header-cta {
@@ -3844,9 +3882,32 @@ input:focus-visible,
   font-size: 14px;
 }
 
+.site-header .header-github,
+.site-header .theme-toggle {
+  color: var(--color-on-frame-muted);
+}
+
+.site-header .header-github:hover,
+.site-header .theme-toggle:hover {
+  color: var(--color-on-frame);
+}
+
 .header-github {
   margin-left: 12px;
-  color: var(--color-black);
+}
+
+.site-header .nav-toggle {
+  border-color: color-mix(in srgb, var(--color-on-frame) 40%, transparent);
+}
+
+.site-header .nav-toggle__bars,
+.site-header .nav-toggle__bars::before,
+.site-header .nav-toggle__bars::after {
+  background: var(--color-on-frame);
+}
+
+.site-header .nav-toggle__bars.is-open {
+  background: transparent;
 }
 
 @media (max-width: 1180px) {
@@ -3869,7 +3930,7 @@ input:focus-visible,
   }
 
   .site-mark {
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .site-mark__logo {
@@ -3878,10 +3939,12 @@ input:focus-visible,
   }
 }
 
-/* --- Footer --- */
+/* --- Footer: the bottom of the frame --- */
 .site-footer {
   padding: 64px 0 32px;
-  border-top: 1px solid var(--color-border);
+  background: var(--color-frame);
+  border-top: 1px solid color-mix(in srgb, var(--color-sahara) 55%, transparent);
+  color: var(--color-on-frame);
 }
 
 .footer-inner {
@@ -3896,43 +3959,43 @@ input:focus-visible,
 .footer-logo {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 600;
-  line-height: 1.2;
-  color: var(--color-black);
+  line-height: 1.15;
+  color: var(--color-on-frame);
 }
 
-.footer-about {
+.site-footer .footer-about {
   max-width: 320px;
   font-size: 15px;
-  color: var(--color-text-secondary);
+  color: var(--color-on-frame-muted);
 }
 
 .site-footer .footer-discord {
   align-self: flex-start;
   min-height: 42px;
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: 14px;
 }
 
-.footer-column__heading {
+.site-footer .footer-column__heading {
   margin-bottom: 4px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-sahara);
 }
 
 .site-footer .footer-column a {
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: 15px;
-  color: var(--color-black);
+  color: var(--color-on-frame);
 }
 
 .site-footer .footer-column a:hover {
-  color: var(--color-accent);
+  color: var(--color-on-frame);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .footer-bottom {
@@ -3942,16 +4005,17 @@ input:focus-visible,
   gap: 12px;
   margin-top: 48px;
   padding-top: 20px;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-frame-raised);
 }
 
-.footer-bottom .footer-copyright {
+.site-footer .footer-bottom .footer-copyright {
   font-size: 14px;
-  color: var(--color-text-secondary);
+  color: var(--color-on-frame-muted);
 }
 
 .site-footer .footer-bottom a {
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
+  color: var(--color-on-frame);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -3961,71 +4025,57 @@ input:focus-visible,
   padding: 0;
 }
 
-/* The ring is the hero: a short introduction above it, then the map at the
-   page's full width. */
+/* The frame opens into a panel that holds the ring, the way earth.png's
+   border holds its globe. Words left, the ring under them at full width. */
 .home-hero {
-  padding: 40px 0 48px;
+  padding: 56px 0 40px;
+  background: var(--color-frame);
+  color: var(--color-on-frame);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-sahara) 55%, transparent);
 }
 
-/* Centred, like the ring it introduces: the words, then one row to search
-   or browse. */
 .home-hero__head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  margin-bottom: 16px;
-  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 24px 56px;
+  margin-bottom: 8px;
 }
 
 .home-hero__text {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 14px;
+  gap: 16px;
   min-width: 0;
 }
 
 .home-hero__find {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-direction: column;
   gap: 12px;
-  width: 100%;
-}
-
-.home-hero__find .home-search {
-  flex: 0 1 460px;
-}
-
-.home-hero__find .home-actions {
-  flex-wrap: nowrap;
-}
-
-/* One row, one height: the buttons match the search field beside them. */
-.home-hero__find .pill {
-  min-height: 50px;
+  min-width: 0;
 }
 
 .home-title {
   margin: 0;
-  font-size: clamp(34px, 3.6vw, 48px);
+  font-size: clamp(38px, 4.6vw, 60px);
   font-weight: 600;
-  line-height: 1.06;
-  letter-spacing: -0.01em;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--color-on-frame);
 }
 
 .home-lede {
-  max-width: 44em;
+  max-width: 36em;
   font-size: 18px;
   line-height: 1.6;
-  color: var(--color-text-secondary);
+  color: var(--color-on-frame-muted);
 }
 
 /* The field and its button share one outline. */
 .home-search {
   display: flex;
-  max-width: 540px;
+  width: 100%;
 }
 
 .home-search input {
@@ -4033,12 +4083,12 @@ input:focus-visible,
   min-width: 0;
   min-height: 50px;
   padding: 0 16px;
-  border: var(--line-strong);
+  border: 1.5px solid var(--color-bg);
   border-right: 0;
   border-radius: var(--radius-control) 0 0 var(--radius-control);
-  background: var(--color-card-bg);
+  background: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: 16px;
 }
 
@@ -4051,10 +4101,18 @@ input:focus-visible,
   border-radius: 0 var(--radius-control) var(--radius-control) 0;
 }
 
+.home-hero .home-search .pill--primary {
+  border-color: var(--color-bg);
+}
+
 .home-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.home-hero__find .pill {
+  min-height: 46px;
 }
 
 .home-hero__chart {
@@ -4067,8 +4125,16 @@ input:focus-visible,
   display: none;
 }
 
+/* The ring keeps paper between its slices, like the white borders on a
+   printed map, so its labels keep the contrast they were tuned for. */
+.home-hero__chart {
+  --viz-arc-stroke: var(--color-bg);
+  --color-skeleton: var(--color-frame-raised);
+  --color-skeleton-shine: color-mix(in srgb, var(--color-frame-raised) 70%, var(--color-sahara));
+}
+
 .home-hero__chart .viz-centre-plate {
-  stroke: var(--color-black);
+  stroke: var(--color-sahara);
   stroke-width: 1px;
 }
 
@@ -4097,15 +4163,15 @@ input:focus-visible,
 }
 
 .home-hero__chart .viz-chart__stage::before {
-  background: repeating-conic-gradient(var(--color-black) 0 0.35deg, transparent 0.35deg 3.6deg);
+  background: repeating-conic-gradient(var(--color-sahara) 0 0.35deg, transparent 0.35deg 3.6deg);
   mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6.5px));
-  opacity: 0.7;
+  opacity: 0.8;
 }
 
 .home-hero__chart .viz-chart__stage::after {
-  background: repeating-conic-gradient(var(--color-black) 0 0.5deg, transparent 0.5deg 36deg);
+  background: repeating-conic-gradient(var(--color-sahara) 0 0.5deg, transparent 0.5deg 36deg);
   mask: radial-gradient(closest-side, transparent calc(100% - 14px), #000 calc(100% - 13.5px));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-black) 25%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-sahara) 60%, transparent);
 }
 
 /* The home ring's project slices are flat tints of their category, so the
@@ -4118,28 +4184,23 @@ input:focus-visible,
   font-weight: 600;
 }
 
-/* The serif runs wide, so the wordmark the smallest centre falls back to
-   needs a step under the 11px floor and tighter spacing to fit. */
 @media (max-width: 600px) {
   .home-hero__chart .viz-hole__title {
-    font-size: 9.5px;
-    letter-spacing: -0.03em;
+    font-size: 9px;
+    letter-spacing: -0.02em;
   }
 }
 
-.home-hero__chart .viz-chart__caption {
-  max-width: 34em;
+.home-hero__chart :is(.viz-chart__caption, .viz-chart__note) {
+  max-width: 40em;
   margin-inline: auto;
-  padding-top: 10px;
-  border-top: 1px solid var(--color-border);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.55;
-  text-align: left;
-  color: var(--color-text-secondary);
+  color: var(--color-on-frame-muted);
 }
 
 .home-stats .container {
-  padding-top: 16px;
+  padding-top: 40px;
 }
 
 .home-stats__grid {
@@ -4147,8 +4208,6 @@ input:focus-visible,
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 24px;
   margin: 0;
-  padding-top: 18px;
-  border-top: var(--line-strong);
 }
 
 /* The label is the term and comes first in the markup; the figure leads on
@@ -4157,16 +4216,16 @@ input:focus-visible,
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-end;
-  gap: 6px;
+  gap: 4px;
 }
 
 .home-stat__value {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(28px, 3.2vw, 40px);
+  font-size: clamp(30px, 3.4vw, 42px);
   font-weight: 600;
   line-height: 1.05;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--color-black);
 }
 
@@ -4193,12 +4252,12 @@ input:focus-visible,
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   align-items: end;
   gap: 32px;
-  margin-bottom: 40px;
+  margin-bottom: 36px;
 }
 
 .home-section__title {
   margin: 0;
-  font-size: clamp(30px, 3.4vw, 42px);
+  font-size: clamp(30px, 3.4vw, 40px);
   font-weight: 600;
   line-height: 1.1;
 }
@@ -4243,20 +4302,20 @@ input:focus-visible,
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-black) 35%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-black) 30%, transparent);
 }
 
 .category-key__name {
   display: block;
   font-family: var(--font-heading);
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 600;
   line-height: 1.25;
 }
 
 .category-key__toggle:hover .category-key__name,
 .category-key__toggle[aria-expanded="true"] .category-key__name {
-  color: var(--color-accent);
+  color: var(--color-link);
 }
 
 .category-key__share {
@@ -4274,8 +4333,8 @@ input:focus-visible,
 }
 
 .category-key__count {
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font-family: var(--font-ui);
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-secondary);
 }
@@ -4297,12 +4356,14 @@ input:focus-visible,
 }
 
 .category-key__sub:hover {
-  color: var(--color-accent);
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .category-key__sub-count {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-ui);
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-secondary);
 }
@@ -4344,7 +4405,6 @@ input:focus-visible,
   font-size: 23px;
   font-weight: 600;
   line-height: 1.2;
-  transition: color 0.15s ease-out;
 }
 
 .beyond-row__body {
@@ -4360,28 +4420,21 @@ input:focus-visible,
   font-weight: 500;
   white-space: nowrap;
   color: var(--color-link);
-  transition: color 0.15s ease-out;
-}
-
-.beyond-row__arrow {
-  display: inline-block;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .beyond-row:hover .beyond-row__title,
 .beyond-row:hover .beyond-row__cta {
-  color: var(--color-accent);
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
-.beyond-row:hover .beyond-row__arrow {
-  transform: translateX(4px);
-}
-
-/* The navy of the globe's frame; deep ocean on the dark page. */
+/* The invitation to contribute: the frame once more, with the one Shu button. */
 .home-band {
   padding: 72px 0;
-  background: var(--color-band);
-  color: var(--color-on-band);
+  background: var(--color-frame);
+  color: var(--color-on-frame);
 }
 
 .home-band__inner {
@@ -4397,22 +4450,18 @@ input:focus-visible,
   gap: 18px;
 }
 
-.home-band .kicker {
-  color: var(--color-on-band-muted);
-}
-
 .home-band__title {
   margin: 0;
-  font-size: clamp(32px, 3.8vw, 48px);
+  font-size: clamp(32px, 3.8vw, 46px);
   font-weight: 600;
   line-height: 1.1;
-  color: var(--color-on-band);
+  color: var(--color-on-frame);
 }
 
 .home-band__body {
   max-width: 34em;
   font-size: 17px;
-  color: var(--color-on-band-muted);
+  color: var(--color-on-frame-muted);
 }
 
 .home-band__actions {
@@ -4421,24 +4470,19 @@ input:focus-visible,
   gap: 12px;
 }
 
-.home-band .pill {
-  border-color: var(--color-on-band);
-  color: var(--color-on-band);
+.home-band .pill:not(.pill--accent) {
+  border-color: var(--color-on-frame);
+  color: var(--color-on-frame);
 }
 
 .home-band .pill:hover {
-  background: var(--color-on-band);
-  color: var(--color-band);
-}
-
-.home-band .pill--accent {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  border-color: var(--color-on-frame);
+  background: var(--color-on-frame);
+  color: var(--color-frame);
 }
 
 .home-band :focus-visible {
-  outline-color: var(--color-on-band);
+  outline-color: var(--color-sahara);
 }
 
 @media (max-width: 1024px) {
@@ -4446,9 +4490,8 @@ input:focus-visible,
     padding: 40px 0 32px;
   }
 
-  .home-hero__find .home-actions {
-    flex-wrap: wrap;
-    justify-content: center;
+  .home-hero__head {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .home-stats__grid {
@@ -4520,6 +4563,10 @@ input:focus-visible,
   .beyond-row__cta {
     justify-self: start;
   }
+
+  .home-search .pill {
+    padding: 0 16px;
+  }
 }
 
 /* --- Directory --- */
@@ -4528,11 +4575,9 @@ input:focus-visible,
 }
 
 .directory-controls .viz-field__label {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .directory-controls .viz-field input,
@@ -4550,10 +4595,8 @@ input:focus-visible,
 }
 
 .directory-count {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   line-height: 46px;
 }
 
@@ -4571,11 +4614,9 @@ input:focus-visible,
 
 .directory-columns__label,
 .directory-range {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .directory-group__swatch {

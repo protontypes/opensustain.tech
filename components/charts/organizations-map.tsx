@@ -221,7 +221,7 @@ export function OrganizationsMap() {
         // Beyond the 90th percentile every country shares the top colour, so
         // the label says so instead of implying an exact ceiling.
         text: [`${formatNumber(max)}+`, "0"],
-        textStyle: { color: tokens.muted, fontFamily: "inherit" },
+        textStyle: { color: tokens.muted },
         inRange: { color: ramp.length ? ramp : [tokens.primary] },
       },
       series: [

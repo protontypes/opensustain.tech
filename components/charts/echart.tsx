@@ -13,6 +13,18 @@ import {
 import { BarChart, HeatmapChart, ScatterChart, SunburstChart } from "echarts/charts";
 import { CanvasRenderer } from "echarts/renderers";
 
+/**
+ * Canvas text cannot read CSS, so ECharts drew every axis, label and legend in
+ * its own default sans. The site's interface face, read once from the page, is
+ * the default for every chart; an option's own textStyle still wins.
+ */
+function withSiteFont(option: EChartsOption): EChartsOption {
+  if (typeof document === "undefined") return option;
+  const fontFamily = getComputedStyle(document.body).fontFamily;
+  const own = (option.textStyle ?? {}) as Record<string, unknown>;
+  return { ...option, textStyle: { fontFamily, ...own } };
+}
+
 echarts.use([
   GridComponent,
   LegendComponent,
@@ -174,7 +186,10 @@ export function EChart({
   // it: doing both built every chart twice, the second time with a stale
   // closure over `option` from the empty-dependency init effect.
   useEffect(() => {
-    chartRef.current?.setOption(fitValueAxes(option, narrow), setOptionOpts ?? DEFAULT_SET_OPTION);
+    chartRef.current?.setOption(
+      withSiteFont(fitValueAxes(option, narrow)),
+      setOptionOpts ?? DEFAULT_SET_OPTION,
+    );
   }, [option, setOptionOpts, narrow]);
 
   return (

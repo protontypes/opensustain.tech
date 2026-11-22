@@ -1,337 +1,267 @@
 ---
 name: Open Sustainable Technology
-description: The open-source map for climate and sustainability, set in ink outlines, capitals and one mint signal around the ecosystem ring.
+description: The open-source atlas for climate and sustainability, set as a globe in its frame — a navy frame from earth.png round quiet paper, with the ecosystem ring as the one coloured object.
 colors:
-  ink: "#13262b"
-  ground: "#ffffff"
-  ground-alt: "#f3f6f5"
-  text-secondary: "#4d6166"
-  silver: "#e3eae8"
-  border: "#dbe3e1"
-  brand-blue: "#1878cf"
-  link: "#145e9c"
-  mint: "#47f6ad"
-  wash-sky: "#d6f1ff"
-  wash-mint: "#c8fbe4"
-  scrim: "#13262b"
-  on-scrim-muted: "#e3eae8"
-  dark-ground: "#1f2629"
-  dark-ground-alt: "#252d30"
-  dark-card: "#283236"
-  dark-ink: "#ebefec"
-  dark-text: "#dce2df"
-  dark-text-secondary: "#a3afae"
-  dark-silver: "#38444a"
-  dark-link: "#93c3ea"
-  dark-wash-sky: "#1d3846"
-  dark-wash-mint: "#183d35"
-  cat-atmosphere: "#008fc1"
-  cat-biosphere: "#51a362"
-  cat-climate-change: "#e47667"
-  cat-consumption: "#ef69a9"
-  cat-cryosphere: "#9fd8e6"
-  cat-emissions: "#de9e58"
-  cat-energy-storage: "#9b8ff0"
-  cat-energy-systems: "#7facff"
-  cat-hydrosphere: "#2aa3a5"
-  cat-industrial-ecology: "#b47144"
-  cat-natural-resources: "#8f9130"
-  cat-renewable-energy: "#d9a400"
-  cat-sustainable-development: "#b97fc9"
+  frame: "#10112d"
+  frame-raised: "#1b1d45"
+  on-frame: "#efe8da"
+  on-frame-muted: "#b5ad9c"
+  paper: "#f8f4ec"
+  paper-alt: "#f1ebdf"
+  card: "#fcfaf5"
+  ink: "#26231f"
+  text-secondary: "#675d4f"
+  border: "#dfd6c5"
+  atlantic: "#1d6164"
+  atlantic-hover: "#15494b"
+  sahara: "#b8935a"
+  shu: "#a32c10"
+  wash-sand: "#efe6d4"
+  dark-frame: "#0b0c22"
+  dark-ground: "#161830"
+  dark-ground-alt: "#1b1e38"
+  dark-card: "#20233f"
+  dark-ink: "#efe8da"
+  dark-text: "#e6dfd0"
+  dark-text-secondary: "#b5ad9c"
+  dark-border: "#33375c"
+  dark-link: "#8cc6c2"
+  dark-action: "#6fb3b0"
+  dark-chart-primary: "#4f9998"
+  dark-shu: "#e8735a"
+  cat-atmosphere: "#9dbcc0"
+  cat-biosphere: "#99a45f"
+  cat-climate-change: "#cf7a62"
+  cat-consumption: "#cf9e8e"
+  cat-cryosphere: "#ddd8c8"
+  cat-emissions: "#ab917c"
+  cat-energy-storage: "#b8956a"
+  cat-energy-systems: "#d08c55"
+  cat-hydrosphere: "#6aa5a5"
+  cat-industrial-ecology: "#bdb49c"
+  cat-natural-resources: "#b3ae64"
+  cat-renewable-energy: "#d6aa52"
+  cat-sustainable-development: "#8fa0b8"
 typography:
   display:
-    fontFamily: "Space Grotesk, Arial, sans-serif"
-    fontSize: "clamp(44px, 4.6vw, 64px)"
+    fontFamily: "Vollkorn, Georgia, serif"
+    fontSize: "clamp(38px, 4.6vw, 60px)"
     fontWeight: 600
-    lineHeight: 1.02
-    letterSpacing: "-0.01em"
-  headline-band:
-    fontFamily: "Space Grotesk, Arial, sans-serif"
-    fontSize: "52px"
-    fontWeight: 600
-    lineHeight: 1.05
+    lineHeight: 1.04
     letterSpacing: "-0.015em"
   headline:
-    fontFamily: "Space Grotesk, Arial, sans-serif"
-    fontSize: "44px"
-    fontWeight: 600
-    lineHeight: 1.08
-    letterSpacing: "-0.015em"
-  article-title:
-    fontFamily: "Space Grotesk, Arial, sans-serif"
-    fontSize: "44px"
-    fontWeight: 600
-    lineHeight: 1.08
-    letterSpacing: "-0.01em"
-  figure:
-    fontFamily: "Space Grotesk, Arial, sans-serif"
-    fontSize: "44px"
-    fontWeight: 600
-    lineHeight: 1
-    fontFeature: "tnum"
-  title:
-    fontFamily: "Space Grotesk, Arial, sans-serif"
-    fontSize: "26px"
+    fontFamily: "Vollkorn, Georgia, serif"
+    fontSize: "clamp(30px, 3.4vw, 40px)"
     fontWeight: 600
     lineHeight: 1.1
-  title-sm:
-    fontFamily: "Space Grotesk, Arial, sans-serif"
-    fontSize: "21px"
+  page-title:
+    fontFamily: "Vollkorn, Georgia, serif"
+    fontSize: "44px"
     fontWeight: 600
-    lineHeight: 1.15
+    lineHeight: 1.08
+  figure:
+    fontFamily: "Vollkorn, Georgia, serif"
+    fontSize: "clamp(30px, 3.4vw, 42px)"
+    fontWeight: 600
+    lineHeight: 1.05
+    fontFeature: "lnum, tnum"
+  title:
+    fontFamily: "Vollkorn, Georgia, serif"
+    fontSize: "23px"
+    fontWeight: 600
+    lineHeight: 1.2
   lede:
-    fontFamily: "Helvetica Neue, Arial, Helvetica, sans-serif"
-    fontSize: "20px"
+    fontFamily: "Fira Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "18px"
     fontWeight: 400
     lineHeight: 1.6
   body:
-    fontFamily: "Helvetica Neue, Arial, Helvetica, sans-serif"
+    fontFamily: "Fira Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.6
   button:
-    fontFamily: "Helvetica Neue, Arial, Helvetica, sans-serif"
+    fontFamily: "Fira Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "15px"
-    fontWeight: 700
-    letterSpacing: "0.03em"
-  nav:
-    fontFamily: "Helvetica Neue, Arial, Helvetica, sans-serif"
-    fontSize: "14px"
     fontWeight: 500
-    letterSpacing: "0.03em"
+  nav:
+    fontFamily: "Fira Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "15px"
+    fontWeight: 500
   label:
-    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
-    fontSize: "12px"
-    fontWeight: 400
+    fontFamily: "Fira Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "13px"
+    fontWeight: 600
     lineHeight: 1.4
-    letterSpacing: "0.08em"
 rounded:
-  pill: "999px"
-  card: "20px"
-  panel: "24px"
-  callout: "28px"
-  control: "6px"
-  surface: "8px"
+  control: "2px"
+  surface: "2px"
+  dot: "50%"
 spacing:
   gutter: "32px"
   gap-sm: "12px"
   gap-md: "16px"
   gap-lg: "24px"
   gap-xl: "48px"
-  card-pad: "20px"
-  panel-pad: "28px"
-  section: "96px"
-  section-compact: "64px"
+  section: "72px"
+  section-compact: "52px"
   container: "1100px"
 components:
-  pill:
-    backgroundColor: "{colors.ground}"
+  button:
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
     typography: "{typography.button}"
-    rounded: "{rounded.pill}"
-    padding: "0 24px"
-    height: "48px"
-  pill-ink:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.ground}"
-    rounded: "{rounded.pill}"
-  pill-blue:
-    backgroundColor: "{colors.brand-blue}"
-    textColor: "{colors.ground}"
-    rounded: "{rounded.pill}"
-  pill-blue-hover:
-    backgroundColor: "{colors.link}"
-  pill-mint:
-    backgroundColor: "{colors.mint}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-  search-input:
-    backgroundColor: "{colors.ground}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.control}"
+    border: "1.5px solid {colors.ink}"
+    height: "46px"
     padding: "0 20px"
-    height: "52px"
-  sub-pill:
-    backgroundColor: "{colors.ground}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    padding: "0 16px"
-    height: "40px"
-  sub-pill-hover:
-    backgroundColor: "{colors.silver}"
-  category-card:
-    backgroundColor: "{colors.ground}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.card}"
-    padding: "{spacing.card-pad}"
-  category-card-pressed:
-    backgroundColor: "{colors.silver}"
-  category-panel:
-    backgroundColor: "{colors.ground-alt}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.panel}"
-    padding: "{spacing.panel-pad}"
-  callout:
-    backgroundColor: "{colors.scrim}"
-    textColor: "{colors.ground}"
-    rounded: "{rounded.callout}"
-    padding: "48px"
-  community-strip:
-    backgroundColor: "{colors.scrim}"
-    textColor: "{colors.ground}"
+  button-primary:
+    backgroundColor: "{colors.atlantic}"
+    textColor: "{colors.card}"
+  button-contribute:
+    backgroundColor: "{colors.shu}"
+    textColor: "{colors.card}"
+  button-on-frame:
+    backgroundColor: "transparent"
+    textColor: "{colors.on-frame}"
+    border: "1.5px solid {colors.on-frame}"
+  panel:
+    border-top: "1.5px solid {colors.ink}"
+    padding: "28px 0 0"
+  link-panel:
+    backgroundColor: "{colors.card}"
+    border: "1px solid {colors.border}"
+    rounded: "{rounded.surface}"
+    padding: "24px"
+  frame:
+    backgroundColor: "{colors.frame}"
+    textColor: "{colors.on-frame}"
+    border: "1px solid {colors.sahara} at 55%"
 ---
 
 # Design System: Open Sustainable Technology
 
 ## Overview
 
-**Creative North Star: "The Campaign Map"**
+**Creative North Star: "The globe in its frame"**
 
-The site is set like a campaign poster around a scientific chart. The ecosystem ring, sized by project count and coloured by category, is the most colourful thing on any screen; everything around it is ink on a white ground: 2px outlines round controls and cards, 1px rules between sections, short titles in grotesk capitals, and a single mint signal for the invitation to contribute. The register follows the Green Web Foundation family (thegreenwebfoundation.org, websitecarbon.com) using the site's existing brand colours.
+The brief came from the maintainers: warm earth colours taken from `earth.png` — a globe set inside a deep navy frame — and the paper, ink and vermilion of EarthPV, without the look of a generated page. The site borrows the picture's construction rather than its ornament. The header and footer are the navy frame on every page; on the home page the frame opens into a panel that holds the ecosystem ring the way the picture holds its globe; everything between is quiet paper. The ring is the one coloured object; Sahara (the colour of the picture's land) draws the frame's lines and the scale round the ring.
 
-Density is generous on the home page (96px between sections, a two-column hero) and tighter in the directory, which keeps the same outlines and capitals but reads as a working list. Depth comes from lines and washes, not shadows: a hero or band fades from the white ground into a sky or mint wash, and pressed or hovered things change fill or lift a pixel or two.
+Two open-source typefaces carry everything: Vollkorn, a sturdy low-contrast book serif, for titles and figures; Fira Sans, humanist with true tabular figures, for reading, interface, labels and charts. There is no monospace in the interface and nothing is set in capitals.
 
-Dark theme is the same map printed on dark stock: a graphite ground, off-white ink, the same category hues, the same outlines drawn in light ink. The community strip and the contribution callout stay dark ink in both themes.
+Dark theme keeps the construction: the frame drops to a deeper navy so it still reads against a navy page, ink turns to paper, Atlantic and Shu lighten, and the category colours are unchanged.
 
 **Key Characteristics:**
-- Ink outlines (2px) on controls and cards; 1px ink rules between bands and in the header and footer.
-- Capitals in Space Grotesk for short page, section and card titles; sentence case for anything long enough to be read.
-- Pills for every button and filter; 20px-radius cards; category dots ringed in ink.
-- Brand blue for the search action, mint for "Add a project" and the dark callout, category hues only for data.
-- Light is the default theme; dark is opt-in from the header toggle and never follows the OS.
+- The frame (`#10112d`) for the header, community strip, footer, the home panel and the contribute band, parted from paper by a Sahara hairline.
+- Paper ground, ink text, titles in Vollkorn, everything else in Fira Sans, sentence case throughout.
+- Sections and figures start on a 1.5px ink rule; they are not boxed. Borders are kept for things you press or open.
+- Atlantic marks the action, Shu marks the invitation to contribute, Sahara marks the frame; category colours are data only.
+- 2px corners on everything square; circles only for category dots and avatars.
 
 ## Colors
 
-Ink and white carry the structure, one blue and one mint carry the actions, and the thirteen category hues are reserved for the data.
+### Frame
+- **Frame** (frame): header, community strip, footer, the home panel and the contribute band. Text on it is on-frame (15.1:1) or on-frame-muted (8.3:1).
+- **Sahara** (sahara): the hairline between frame and paper, the current-page underline in the header, the ring's scale and centre outline, footer column heads, and focus rings on the frame. It is a line colour; it is never body text on paper.
 
-### Primary
-- **Brand Blue** (brand-blue): the search button and the contributing-guide button, filled with white capitals (4.54:1). The same value is the default focus ring colour and the active-nav underline. It does not change in dark theme.
-- **Deep Link Blue** (link): link text, footer column heads, hover colour for nav links, and the blue pill's hover fill (6.75:1 with white).
-
-### Secondary
-- **Signal Mint** (mint): the "Add a project" pill in the header and the "Find an issue" pill on the dark callout, always with ink text (11.2:1); also the small labels and focus ring on dark ink surfaces. In dark theme a mint pill draws its outline in mint rather than light ink.
-
-### Tertiary
-- **Category Hues** (cat-*): one per category, applied through `--viz-cat-<slug>` tokens derived from the category name (`lib/sunburst/color.ts`). They fill ring slices, category dots, subcategory dots and the colour bar on top of the category panel. Fixed across both themes; labels on them are always ink.
+### Actions
+- **Atlantic** (atlantic): the primary action (search), links, the one-series chart colour, and the light-theme focus colour. Paper text on it clears 6.8:1; as link text on paper 6.5:1.
+- **Shu** (shu): EarthPV's vermilion, used for "Add a project" in the header and the contribute band, and nothing else.
 
 ### Neutral
-- **Ink** (ink): text, every outline and rule, the filled ink pill. In dark theme the ink token flips to dark-ink, so outlines become light lines on graphite.
-- **Ground** (ground) and **Ground Alt** (ground-alt): the page and the opened category panel.
-- **Silver** (silver): the pressed category card and the hovered subcategory pill.
-- **Secondary Text** (text-secondary): labels, placeholders, subcategory counts (5.6:1 even on the sky wash).
-- **Border** (border): hairlines on surfaces that predate the redesign (dialogs, tables, article header rule).
-- **Sky Wash** and **Mint Wash** (wash-sky, wash-mint): the far end of a 115deg gradient from the ground, behind the hero (sky, from 45%) and the contribute band (mint, from 40%). Dark theme swaps in dark-wash-sky and dark-wash-mint.
-- **Scrim** (scrim): the community strip and the contribution callout, in both themes; white text, muted copy in on-scrim-muted.
+- **Paper / Paper Alt / Card** (paper, paper-alt, card): the page, quiet fills, and the inside of things you open (dialogs, link panels, blog and talk cards, inputs).
+- **Ink** (ink) and **Secondary Text** (text-secondary, 5.9:1 on paper): text, rules and outlines.
+- **Border** (border): hairlines between rows and around openable things.
+
+### Data
+- **Category colours** (cat-*): thirteen earth tones sampled from `earth.png` and grouped by theme — energy in ochres and coppers, life in olives and moss, water and air in teals, ice pale, people and policy in slate. Each is light enough that the fixed ink label on it clears 5:1. They fill ring slices, category dots, share bars and category-coloured chart bars, and are the same in both themes.
+- **Sequential ramp** (`--viz-seq-*`): sand down into the Atlantic on light, deep ocean up to sand on dark.
 
 ### Named Rules
-**The Data Owns the Colour Rule.** Category hues appear only where they stand for a category: ring, dots, the panel bar. No button, wash or heading takes a category hue.
+**One Job per Colour.** Atlantic means act or navigate, Shu means contribute, Sahara means the frame, category colours mean a category. Nothing borrows another's job.
 
-**The One Mint Rule.** Mint marks the invitation to contribute, and nothing else. It is never a text colour on the white ground.
-
-**The Fixed Ink Rule.** The community strip and the callout are dark ink in both themes; they do not invert with the page.
+**The Frame Stays Navy.** The frame is navy in both themes; only its depth changes.
 
 ## Typography
 
-**Display Font:** Space Grotesk (with Arial, sans-serif), loaded from Google Fonts at weights 400 to 700.
-**Body Font:** the system sans stack, Helvetica Neue, Arial, Helvetica, sans-serif.
-**Label/Mono Font:** IBM Plex Mono (with ui-monospace), weights 400 and 500.
-
-**Character:** a geometric grotesk shouting short titles in capitals, a plain sans for reading, and a mono for the small print that names things.
+**Titles and figures:** Vollkorn (Friedrich Althausen, SIL OFL), 600, with lining tabular figures for statistics.
+**Everything else:** Fira Sans (Erik Spiekermann / Carrois, SIL OFL) at 400, 500, 600 and 700; Fira Mono for code only. `--font-ui` is the interface face and resolves to Fira Sans.
 
 ### Hierarchy
-- **Display** (600, clamp(44px, 4.6vw, 64px), 1.02): the home hero title, in capitals. 40px at 600px and below.
-- **Headline Band** (600, 52px, 1.05): the contribute band's title, capitals, with a hand-set line break. 40px at 600px and below.
-- **Headline** (600, 44px, 1.08): section titles ("Explore by category", "Beyond the map"), capitals, sitting on a 1px ink rule. 32px at 600px and below. The callout title runs a step smaller (38px, 30px on phones).
-- **Article Title** (600, 44px): blog post titles, in sentence case.
-- **Figure** (600, 44px, line-height 1, tabular numerals): the home statistics; the figure leads visually though its term comes first in the markup.
-- **Title** (600, 26px, 1.1): category panel title and destination-card titles, capitals.
-- **Title Small** (600, 21px, 1.15): category card names, capitals.
-- **Lede** (400, 20px, 1.6): the hero description, max 560px, between two 1px ink rules.
-- **Body** (400, 16px, 1.6): all reading text; section intros at 17px, band text at 19px, callout body at 18px. `text-wrap: pretty` on paragraphs, `balance` on headings.
-- **Button** (700, 15px, 0.03em, capitals): every pill. Card calls to action use 14px, 0.04em.
-- **Nav** (500, 14px, 0.03em, capitals): header links and dropdown toggles.
-- **Label** (400, 12px, 0.08em, capitals, mono): statistic terms, footer column heads, directory column heads and result count (0.06em), subcategory counts, category ordinals, the chart caption (11px). Secondary text colour by default; link blue for footer heads.
+- **Display** (Vollkorn 600, clamp 38–60px, 1.04): the home title on the frame.
+- **Page title** (Vollkorn 600, 44px): every route's h1.
+- **Headline** (Vollkorn 600, clamp 30–40px): home section titles.
+- **Figure** (Vollkorn 600, clamp 30–42px, lining tabular): home statistics.
+- **Title** (Vollkorn 600, 21–24px): panel titles, category names in the key, destination names, team names.
+- **Lede** (Fira Sans 400, 18px, 1.6): introductions under titles, max 36em.
+- **Body** (Fira Sans 400, 16px, 1.6): all reading text, `text-wrap: pretty`.
+- **Button / Nav** (Fira Sans 500, 15px): every button and header link, sentence case.
+- **Label** (Fira Sans 600, 13px): field labels, statistic terms, column heads, footer heads. Secondary text colour on paper, Sahara on the frame.
 
 ### Named Rules
-**The Short Capitals Rule.** Capitals are for short page, section and card titles, buttons, nav and labels. Anything a reader must actually read (article titles, ledes, descriptions, body) stays in sentence case. Article titles run to a dozen words and are deliberately set in sentence case.
+**No Capitals, No Mono.** Labels are sentence-case Fira Sans semibold. The ring's category names are the one exception: they are lettered in capitals the way a map letters its regions.
 
-**The Label Names a Thing Rule.** The mono label names a figure, a column, a count or a group. It does not decorate or introduce a heading.
+**Labels Name Data.** A label appears only where it names a figure, a field or a column; there are no eyebrows above headings.
 
 ## Layout
 
-A centred container of 1100px with 32px side padding holds every band; bands themselves run full width so their washes and 1px ink rules reach the window edges. Home sections sit 96px apart (64px at 600px and below); the hero has 88px above and 96px below (56/64px at 1024px and below); the contribute band has 88px.
+A 1100px container with 32px side padding (16px on phones), everything left-aligned and ragged right. Home sections sit 72px apart (52px at 600px and below). Analytics figures (`.panel--viz`) break out to 1320px so the charts get width.
 
-The hero is a two-column grid (text 1fr, ring 1.1fr, 48px gap) with the text column stacked at 24px. When a project is picked on the ring on a wide screen (1025px and up), its details take the place of the lede, search and buttons beside the ring. Statistics run five across, separated by 1px ink rules on their left edge. The category explorer is a four-column grid of cards with a 16px gap; destination cards are three across with a 20px gap.
+The home panel is a two-column head (title and lede left, search and buttons right, aligned to the bottom) above the ring at full width with its scale; it stacks at 1024px. Statistics run five across (three at 1024px, two at 600px). The category key is two columns of rows; "Beyond the map" is an index of ruled rows.
 
 ### Breakpoints in use
-- **1180px and below:** the capitals nav no longer fits beside the two-line wordmark, so the header switches to the menu button and the mobile menu.
-- **1024px and below (1025px and up for the hero swap):** hero stacks to one column, statistics go two across with rules on top instead of left, category and destination grids go two across, footer goes two across with the brand spanning.
-- **600px and below:** every grid is a single column, titles step down, the callout tightens to 32px/24px padding, and the ring's smallest centre sets its wordmark at 10px.
-- **560px and below:** the header's "Add a project" pill hides (it stays in the mobile menu under "Get involved") and the logo and wordmark shrink.
-
-Earlier 768px and 640px rules from before the redesign still govern the mobile menu's own styling and older pages.
+- **1180px and below:** the header switches to the menu button.
+- **1024px and below:** the home head, category key and contribute band stack; the footer goes two across.
+- **600px and below:** single columns throughout; the ring's smallest centre sets its wordmark at 9px.
+- **560px and below:** the header's "Add a project" button hides (it stays in the mobile menu).
 
 ## Elevation & Depth
 
-The system is flat. Depth is carried by ink lines, tonal fills and the two washes; there are no shadows on the redesigned surfaces. The only shadow in use is the chart tooltip's (recorded in the sidecar). The sticky header uses a near-opaque ground with an 8px backdrop blur.
+Flat. Depth comes from the frame against paper and from rules: a 1.5px ink rule opens a section or figure, a 1px border hairline separates rows. The chart tooltip keeps its shadow; nothing else has one.
 
 ### Named Rules
-**The Line, Not Shadow Rule.** Separation is a 2px ink outline around a thing or a 1px ink rule between things. Raised states are a 1-2px lift on hover, not a shadow.
+**Rule, Not Box.** A figure or section starts on an ink rule and has no fill or side borders. Only things you press or open are outlined.
 
 ## Shapes
 
-Two forms dominate: the pill (999px) for anything you press or type into, and the rounded outlined card for anything that holds content. Cards use 20px; the opened category panel 24px; the dark callout 28px. Outlines are 2px ink on pills, inputs, selects and cards; chips (subcategory pills and directory filter chips) use a lighter 1.5px ink line. Category dots are circles: 14px ringed in 2px ink on cards and directory group heads, 8px plain inside subcategory pills. The older 6px control and 8px surface radii remain on surfaces outside the redesign (skip link, dialogs, scrollbars).
-
-### Named Rules
-**The Ringed Dot Rule.** A category's colour dot is always ringed in ink where it stands alone, so pale hues (cryosphere) hold their edge on the white ground.
+Everything square takes a 2px corner: buttons, inputs, selects, chips, dialogs, link panels and cards. Category dots, avatars and the ring are circles. Category dots carry a faint inset ink ring so the pale cryosphere dot holds its edge.
 
 ## Components
 
 ### Buttons
-- **Shape:** pill (999px), 48px tall, 24px side padding, 2px ink outline; 44px tall in the header and the category panel, 52px beside the hero search.
-- **Outline (default):** ground fill, ink text. Secondary actions: "View as a list", "Open on GitHub", "Join the Discord".
-- **Ink:** ink fill, ground text. "Browse the directory", "See all N projects". In dark theme it becomes a light-ink pill with graphite text.
-- **Blue:** brand-blue fill and outline, white text; hover fills deep link blue. The search submit and "Read the contributing guide".
-- **Mint:** mint fill, ink text; reserved for "Add a project" and "Find an issue".
-- **Hover / Focus:** every pill lifts 1px (0.15s ease); focus is the global 2px outline at 2px offset.
-
-### Chips
-- **Subcategory pill:** ground fill, 1.5px ink line, 40px tall, 15px body text, an 8px category dot before the name and a mono project count after it. Hover fills silver. Each links straight into the directory filtered to that category and subcategory.
-- **Directory filter chip:** the same 1.5px ink pill for active filters.
-
-### Cards / Containers
-- **Category card:** a button. 20px radius, 2px ink outline, ground fill, 20px padding, min-height 160px. Ringed category dot and two-digit ordinal on top, the name in Title Small capitals, then subcategory and project counts in tabular numerals and an arrow. Hover lifts 2px; the picked card (`aria-pressed="true"`) fills silver.
-- **Category panel:** 24px radius, 2px ink outline, ground-alt fill, a 6px bar in the category hue across the top, 28px padding; title in capitals with an ink "See all N projects" pill, then the subcategory pills.
-- **Destination card:** a whole-card link, 2px ink outline, 28px padding, min-height 240px; title in Title capitals, short body, call to action pinned to the bottom. Hover lifts 2px.
-- **Callout:** scrim fill, 28px radius, 48px padding, white capitals title, muted body, a mint pill; focus rings inside it are mint.
+- **Outline (default):** transparent, 1.5px ink outline, ink text, 46px tall; hover fills ink.
+- **Primary:** Atlantic fill and outline, paper text; the search submit and "Join the Discord" on About.
+- **Contribute:** Shu fill, paper text; "Add a project" only.
+- **On the frame:** paper outline and text; hover fills paper with frame text.
 
 ### Inputs / Fields
-- **Search:** a pill input, 52px tall, 2px ink outline, ground fill, 16px body text, placeholder in secondary text, with a visually hidden label. It is a plain GET form to the directory (`/projects?q=`).
-- **Directory fields:** inputs and selects take the same 2px ink pill at 48px, labels in mono capitals.
-- **Focus:** the global 2px outline in the focus colour (brand blue on light, #93c3ea on dark) at 2px offset.
+- **Home search:** paper field joined to the Atlantic button, one outline. It is a plain GET form to `/projects?q=`.
+- **Directory and chart fields:** 1.5px ink outline, 2px corners, card fill, Fira Sans semibold labels above.
+- **Filter bar (analytics):** a sticky strip on paper between an ink rule and a hairline.
+
+### Cards / Containers
+- **Panel:** an open figure: ink rule on top, title, description, the chart or table, notes and source.
+- **Link panel, blog card, talk card, project dialog:** card fill, 1px border, 2px corners.
 
 ### Navigation
-- **Community strip:** scrim band above the header in both themes; a mint mono tag, white body text and a bold Discord link; dismissible, and the dismissal is applied before first paint.
-- **Header:** sticky, 1px ink bottom rule, the arc logo with a two-line capitals wordmark in ink, capitals nav (Directory, Learning, Articles & talks, Analytics, About), the mint "Add a project" pill, a GitHub link and the theme toggle. The current page is underlined 2px in brand blue at 8px offset; Analytics is a disclosure button over a list of links, not an ARIA menu. "Get involved" lives only in the mobile menu.
-- **Footer:** 1px ink rule on top, brand block with a two-line capitals name and an outline Discord pill, four link columns under mono heads in link blue, and a bottom row with licence and data-snapshot date over another 1px rule; links underline on hover.
+- **Community strip and header:** the frame. Nav links in on-frame-muted, the current page in on-frame with a 2px Sahara underline; the Shu "Add a project" button, GitHub link and theme toggle. Analytics is a disclosure over a list of links.
+- **Footer:** the frame with a Sahara hairline on top, the name in Vollkorn, Sahara column heads, paper links.
 
-### Ecosystem Ring and Category Explorer (signature)
-The hero ring and the explorer below share one picked category through a small store (`lib/home/picked-category.ts`). The explorer opens on the category with the most projects and names it to the store, so the ring outlines it before any click. At the ring's top level the picked category is drawn with a 3px ink outline (the arc emphasis stroke: ink on light, light ink on dark) and every other category drops to 60% opacity. Hovering a slice or running a search takes over: the outline hides and the hover or search dimming applies. Clicking a category on the ring zooms the ring into it in place and picks it in the explorer; picking a card in the explorer moves the outline. The centre plate carries a 2px ink outline and reads "The Open Source Ecosystem in Sustainability", falling back to the "OpenSustain.tech" wordmark when the centre is too small. The chart's own search row is hidden on the home hero so the page search is the only one in the first viewport; "View as a list" jumps to the explorer as the non-pointer alternative.
+### Ecosystem Ring (signature)
+On the home page the ring sits on the frame with paper between its slices, like the white borders on a printed map, inside a Sahara scale of one tick per 1% of the projects shown and a long tick every 10%. The centre plate is outlined in Sahara. The ring and the category key below share one picked category (`lib/home/picked-category.ts`); opening a category in the key outlines it on the ring, and zooming the ring opens it in the key. The chart's own search row is hidden on the home page so the page search is the only one on the first screen.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** draw controls and cards with the 2px ink line and separate bands with 1px ink rules.
-- **Do** set short titles in Space Grotesk capitals and keep article titles and reading text in sentence case.
-- **Do** keep category hues on data only, with ink labels on them in both themes.
-- **Do** give every chart a reachable list alternative and every icon-only control an accessible name.
-- **Do** keep the page search as the one primary action in the first viewport.
-- **Do** take every figure from the data snapshot, never hard-coded.
+- **Do** keep the frame for the chrome and the home panel only; the content is paper.
+- **Do** open sections and figures on an ink rule instead of a box.
+- **Do** set titles in Vollkorn and everything else in Fira Sans, sentence case.
+- **Do** keep category colours on data only, with ink labels on them.
+- **Do** take every figure from the data snapshot.
 
 ### Don't:
-- **Don't** use shadows to separate surfaces; use the line or a tonal fill.
-- **Don't** use mint as text on white or for anything other than the contribute invitation.
-- **Don't** let the community strip or callout invert with the theme.
+- **Don't** use monospace or capitals for labels, or add eyebrows above headings.
+- **Don't** append arrows to link text; mark only links that leave the site (↗).
+- **Don't** use Shu for anything but contributing, or Sahara as text on paper.
+- **Don't** use shadows or rounded cards to separate content.
 - **Don't** follow the OS colour scheme; light is the default and dark is chosen.
-- **Don't** set long titles in capitals.

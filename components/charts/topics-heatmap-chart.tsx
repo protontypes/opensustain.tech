@@ -149,7 +149,7 @@ export function TopicsHeatmapChart({
         orient: "horizontal",
         left: "center",
         bottom: 8,
-        textStyle: { color: tokens.muted, fontFamily: "inherit" },
+        textStyle: { color: tokens.muted },
         // The scale is log10(count + 1), so its raw endpoints read as a legend
         // from "0" to "1.46" of nothing. Invert them back to project counts.
         formatter: (value: unknown) =>

@@ -192,10 +192,8 @@ export default async function HomePage() {
                   <span className="beyond-row__title">{item.title}</span>
                   <span className="beyond-row__body">{item.body}</span>
                   <span className="beyond-row__cta">
-                    {item.cta}{" "}
-                    <span className="beyond-row__arrow" aria-hidden="true">
-                      {item.external ? "↗" : "→"}
-                    </span>
+                    {item.cta}
+                    {item.external ? <span className="visually-hidden"> (opens in a new tab)</span> : null}
                   </span>
                 </>
               );
@@ -220,7 +218,6 @@ export default async function HomePage() {
       <section className="home-band" aria-labelledby="home-band-title">
         <div className="container home-band__inner">
           <div className="home-band__text">
-            <p className="kicker">Curated in the open</p>
             <h2 id="home-band-title" className="home-band__title">
               Know a project the list is missing?
             </h2>

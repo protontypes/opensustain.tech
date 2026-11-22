@@ -33,7 +33,6 @@ export default async function AboutPage() {
     <main className={styles.page}>
       <header className={styles.head}>
         <div className="container">
-          <p className="kicker">About</p>
           <h1 className={styles.title}>About Open Sustainable Technology</h1>
           <p className={styles.lede}>
             A directory and analysis of the open source ecosystem for climate change,

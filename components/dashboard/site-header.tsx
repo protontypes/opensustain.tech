@@ -264,7 +264,7 @@ export function SiteHeader() {
           </nav>
 
           <a
-            className="pill header-cta"
+            className="pill pill--accent header-cta"
             href={contributeLink.href}
             target="_blank"
             rel="noreferrer"

@@ -3766,18 +3766,18 @@ input:focus-visible,
 }
 
 /* On the frame: paper outlines, filling with paper on hover. */
-:is(.site-header, .home-hero, .site-footer, .community-bar) .pill:not(.pill--primary, .pill--accent) {
+:is(.site-header, .site-footer, .community-bar) .pill:not(.pill--primary, .pill--accent) {
   border-color: var(--color-on-frame);
   color: var(--color-on-frame);
 }
 
-:is(.site-header, .home-hero, .site-footer, .community-bar) .pill:hover {
+:is(.site-header, .site-footer, .community-bar) .pill:hover {
   border-color: var(--color-on-frame);
   background: var(--color-on-frame);
   color: var(--color-frame);
 }
 
-:is(.site-header, .home-hero, .site-footer, .community-bar) :focus-visible {
+:is(.site-header, .site-footer, .community-bar) :focus-visible {
   outline-color: var(--color-sahara);
 }
 
@@ -4025,13 +4025,16 @@ input:focus-visible,
   padding: 0;
 }
 
-/* The frame opens into a panel that holds the ring, the way earth.png's
-   border holds its globe. Words left, the ring under them at full width. */
+/* The page's own ground under the frame, so it follows the theme: paper in
+   light, the dark ground in dark. Words left, the ring under them at full
+   width, set in the scale like a globe in its bezel. */
 .home-hero {
+  /* Sahara pulled toward the ink, so the scale clears 3:1 on either ground. */
+  --hero-line: color-mix(in srgb, var(--color-sahara) 70%, var(--color-black));
   padding: 56px 0 40px;
-  background: var(--color-frame);
-  color: var(--color-on-frame);
-  border-bottom: 1px solid color-mix(in srgb, var(--color-sahara) 55%, transparent);
+  background: var(--color-bg);
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .home-hero__head {
@@ -4062,14 +4065,14 @@ input:focus-visible,
   font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.015em;
-  color: var(--color-on-frame);
+  color: var(--color-black);
 }
 
 .home-lede {
   max-width: 36em;
   font-size: 18px;
   line-height: 1.6;
-  color: var(--color-on-frame-muted);
+  color: var(--color-text-secondary);
 }
 
 /* The field and its button share one outline. */
@@ -4083,10 +4086,10 @@ input:focus-visible,
   min-width: 0;
   min-height: 50px;
   padding: 0 16px;
-  border: 1.5px solid var(--color-bg);
+  border: var(--line-strong);
   border-right: 0;
   border-radius: var(--radius-control) 0 0 var(--radius-control);
-  background: var(--color-bg);
+  background: var(--color-card-bg);
   color: var(--color-text);
   font-family: var(--font-ui);
   font-size: 16px;
@@ -4099,10 +4102,6 @@ input:focus-visible,
 .home-search .pill {
   min-height: 50px;
   border-radius: 0 var(--radius-control) var(--radius-control) 0;
-}
-
-.home-hero .home-search .pill--primary {
-  border-color: var(--color-bg);
 }
 
 .home-actions {
@@ -4129,12 +4128,10 @@ input:focus-visible,
    printed map, so its labels keep the contrast they were tuned for. */
 .home-hero__chart {
   --viz-arc-stroke: var(--color-bg);
-  --color-skeleton: var(--color-frame-raised);
-  --color-skeleton-shine: color-mix(in srgb, var(--color-frame-raised) 70%, var(--color-sahara));
 }
 
 .home-hero__chart .viz-centre-plate {
-  stroke: var(--color-sahara);
+  stroke: var(--hero-line);
   stroke-width: 1px;
 }
 
@@ -4163,15 +4160,15 @@ input:focus-visible,
 }
 
 .home-hero__chart .viz-chart__stage::before {
-  background: repeating-conic-gradient(var(--color-sahara) 0 0.35deg, transparent 0.35deg 3.6deg);
+  background: repeating-conic-gradient(var(--hero-line) 0 0.35deg, transparent 0.35deg 3.6deg);
   mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6.5px));
   opacity: 0.8;
 }
 
 .home-hero__chart .viz-chart__stage::after {
-  background: repeating-conic-gradient(var(--color-sahara) 0 0.5deg, transparent 0.5deg 36deg);
+  background: repeating-conic-gradient(var(--hero-line) 0 0.5deg, transparent 0.5deg 36deg);
   mask: radial-gradient(closest-side, transparent calc(100% - 14px), #000 calc(100% - 13.5px));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-sahara) 60%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hero-line) 60%, transparent);
 }
 
 /* The home ring's project slices are flat tints of their category, so the
@@ -4196,7 +4193,7 @@ input:focus-visible,
   margin-inline: auto;
   font-size: 14px;
   line-height: 1.55;
-  color: var(--color-on-frame-muted);
+  color: var(--color-text-secondary);
 }
 
 .home-stats .container {

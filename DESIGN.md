@@ -145,14 +145,14 @@ components:
 
 **Creative North Star: "The globe in its frame"**
 
-The brief came from the maintainers: warm earth colours taken from `earth.png` — a globe set inside a deep navy frame — and the paper, ink and vermilion of EarthPV, without the look of a generated page. The site borrows the picture's construction rather than its ornament. The header and footer are the navy frame on every page; on the home page the frame opens into a panel that holds the ecosystem ring the way the picture holds its globe; everything between is quiet paper. The ring is the one coloured object; Sahara (the colour of the picture's land) draws the frame's lines and the scale round the ring.
+The brief came from the maintainers: warm earth colours taken from `earth.png` — a globe set inside a deep navy frame — and the paper, ink and vermilion of EarthPV, without the look of a generated page. The site borrows the picture's construction rather than its ornament. The header and footer are the navy frame on every page; everything between them is the page's own ground, which follows the theme. On the home page the ecosystem ring sits directly under the frame, inside a scale of ticks like the bezel round the picture's globe. The ring is the one coloured object; Sahara (the colour of the picture's land) draws the frame's lines and, pulled toward the ink, the scale round the ring.
 
 Two open-source typefaces carry everything: Vollkorn, a sturdy low-contrast book serif, for titles and figures; Fira Sans, humanist with true tabular figures, for reading, interface, labels and charts. There is no monospace in the interface and nothing is set in capitals.
 
 Dark theme keeps the construction: the frame drops to a deeper navy so it still reads against a navy page, ink turns to paper, Atlantic and Shu lighten, and the category colours are unchanged.
 
 **Key Characteristics:**
-- The frame (`#10112d`) for the header, community strip, footer, the home panel and the contribute band, parted from paper by a Sahara hairline.
+- The frame (`#10112d`) for the header, community strip, footer and the contribute band, parted from paper by a Sahara hairline. The home hero is not frame: it follows the theme.
 - Paper ground, ink text, titles in Vollkorn, everything else in Fira Sans, sentence case throughout.
 - Sections and figures start on a 1.5px ink rule; they are not boxed. Borders are kept for things you press or open.
 - Atlantic marks the action, Shu marks the invitation to contribute, Sahara marks the frame; category colours are data only.
@@ -161,8 +161,8 @@ Dark theme keeps the construction: the frame drops to a deeper navy so it still 
 ## Colors
 
 ### Frame
-- **Frame** (frame): header, community strip, footer, the home panel and the contribute band. Text on it is on-frame (15.1:1) or on-frame-muted (8.3:1).
-- **Sahara** (sahara): the hairline between frame and paper, the current-page underline in the header, the ring's scale and centre outline, footer column heads, and focus rings on the frame. It is a line colour; it is never body text on paper.
+- **Frame** (frame): header, community strip, footer and the contribute band. Text on it is on-frame (15.1:1) or on-frame-muted (8.3:1).
+- **Sahara** (sahara): the hairline between frame and paper, the current-page underline in the header, footer column heads, and focus rings on the frame. On the page ground it is mixed 70/30 with the ink (`--hero-line`, 4.2:1 on paper, 8.1:1 on the dark ground) for the ring's scale and centre outline. It is a line colour; it is never body text on paper.
 
 ### Actions
 - **Atlantic** (atlantic): the primary action (search), links, the one-series chart colour, and the light-theme focus colour. Paper text on it clears 6.8:1; as link text on paper 6.5:1.
@@ -180,7 +180,7 @@ Dark theme keeps the construction: the frame drops to a deeper navy so it still 
 ### Named Rules
 **One Job per Colour.** Atlantic means act or navigate, Shu means contribute, Sahara means the frame, category colours mean a category. Nothing borrows another's job.
 
-**The Frame Stays Navy.** The frame is navy in both themes; only its depth changes.
+**The Frame Stays Navy.** The frame — header, strip, footer, contribute band — is navy in both themes; only its depth changes. Content, the home hero included, follows the theme.
 
 ## Typography
 
@@ -188,7 +188,7 @@ Dark theme keeps the construction: the frame drops to a deeper navy so it still 
 **Everything else:** Fira Sans (Erik Spiekermann / Carrois, SIL OFL) at 400, 500, 600 and 700; Fira Mono for code only. `--font-ui` is the interface face and resolves to Fira Sans.
 
 ### Hierarchy
-- **Display** (Vollkorn 600, clamp 38–60px, 1.04): the home title on the frame.
+- **Display** (Vollkorn 600, clamp 38–60px, 1.04): the home title.
 - **Page title** (Vollkorn 600, 44px): every route's h1.
 - **Headline** (Vollkorn 600, clamp 30–40px): home section titles.
 - **Figure** (Vollkorn 600, clamp 30–42px, lining tabular): home statistics.
@@ -207,7 +207,7 @@ Dark theme keeps the construction: the frame drops to a deeper navy so it still 
 
 A 1100px container with 32px side padding (16px on phones), everything left-aligned and ragged right. Home sections sit 72px apart (52px at 600px and below). Analytics figures (`.panel--viz`) break out to 1320px so the charts get width.
 
-The home panel is a two-column head (title and lede left, search and buttons right, aligned to the bottom) above the ring at full width with its scale; it stacks at 1024px. Statistics run five across (three at 1024px, two at 600px). The category key is two columns of rows; "Beyond the map" is an index of ruled rows.
+The home hero is a two-column head (title and lede left, search and buttons right, aligned to the bottom) above the ring at full width with its scale; it stacks at 1024px. Statistics run five across (three at 1024px, two at 600px). The category key is two columns of rows; "Beyond the map" is an index of ruled rows.
 
 ### Breakpoints in use
 - **1180px and below:** the header switches to the menu button.
@@ -235,7 +235,7 @@ Everything square takes a 2px corner: buttons, inputs, selects, chips, dialogs, 
 - **On the frame:** paper outline and text; hover fills paper with frame text.
 
 ### Inputs / Fields
-- **Home search:** paper field joined to the Atlantic button, one outline. It is a plain GET form to `/projects?q=`.
+- **Home search:** card-filled field with the 1.5px ink outline, joined to the Atlantic button. It is a plain GET form to `/projects?q=`.
 - **Directory and chart fields:** 1.5px ink outline, 2px corners, card fill, Fira Sans semibold labels above.
 - **Filter bar (analytics):** a sticky strip on paper between an ink rule and a hairline.
 
@@ -248,12 +248,12 @@ Everything square takes a 2px corner: buttons, inputs, selects, chips, dialogs, 
 - **Footer:** the frame with a Sahara hairline on top, the name in Vollkorn, Sahara column heads, paper links.
 
 ### Ecosystem Ring (signature)
-On the home page the ring sits on the frame with paper between its slices, like the white borders on a printed map, inside a Sahara scale of one tick per 1% of the projects shown and a long tick every 10%. The centre plate is outlined in Sahara. The ring and the category key below share one picked category (`lib/home/picked-category.ts`); opening a category in the key outlines it on the ring, and zooming the ring opens it in the key. The chart's own search row is hidden on the home page so the page search is the only one on the first screen.
+On the home page the ring sits on the page ground with that ground between its slices, like the white borders on a printed map, inside a scale of one tick per 1% of the projects shown and a long tick every 10%, drawn in `--hero-line`. The centre plate is outlined in the same colour. The ring and the category key below share one picked category (`lib/home/picked-category.ts`); opening a category in the key outlines it on the ring, and zooming the ring opens it in the key. The chart's own search row is hidden on the home page so the page search is the only one on the first screen.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep the frame for the chrome and the home panel only; the content is paper.
+- **Do** keep the frame for the chrome and the contribute band only; content follows the theme.
 - **Do** open sections and figures on an ink rule instead of a box.
 - **Do** set titles in Vollkorn and everything else in Fira Sans, sentence case.
 - **Do** keep category colours on data only, with ink labels on them.

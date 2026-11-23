@@ -4,11 +4,7 @@
 
 /* --- Design Tokens (Light Theme — Default) --- */
 :root {
-  /* Every colour is sampled from earth.png or EarthPV (DESIGN.md):
-     the navy frame, warm paper and charcoal ink carry the page; Forest (the
-     globe's woodland) marks what you can act on; Sage tints what is picked or
-     under the pointer; Atlantic (the ocean) is data; Sahara is the frame's
-     line; Shu (EarthPV's vermilion) is the invitation to contribute.
+  /* 
      --color-primary is the data colour: every single-series chart reads it. */
   --color-primary: #1d6164;
   --color-forest: #2f5a3a;
@@ -162,11 +158,6 @@
 
 /*
  * --- Dark Theme ---
- * The same atlas printed on dark stock, not a separate look: the navy of the
- * globe's frame in earth.png as the ground, paper-coloured ink a notch under
- * full contrast, and the category colors as the brightest thing on the page.
- * Surfaces step up in tone instead of leaning on borders, and the filled
- * button is a lighter ocean with navy ink.
  */
 [data-theme="dark"] {
   color-scheme: dark;
@@ -1601,7 +1592,6 @@ a.panel:hover .panel-title {
    grounds. The payload stays the source of truth for the data
    pipeline; these tokens are the presentation layer, and any
    category name not listed here falls back to the payload value.
-   Earth tones (2026-11), sampled from earth.png and grouped by theme:
    energy in ochres and coppers, life in olives and moss, water and air in
    teals, ice pale, people and policy in slate. Each is lifted from the
    image's deeper value until the fixed ink label on it clears 5:1.
@@ -1623,7 +1613,7 @@ a.panel:hover .panel-title {
 
   /* Sequential ramp — replaces the Streamlit red→green rainbow, which
      converges at both ends under deuteranopia and is non-monotone in
-     lightness. This one runs from sand down into the ocean of earth.png. */
+     lightness. */
   --viz-seq-0: #e3cf9c;
   --viz-seq-1: #c9c08a;
   --viz-seq-2: #9fb08a;
@@ -3726,9 +3716,8 @@ input:focus-visible,
 }
 
 /* ============================================================
-   The globe in its frame
-   earth.png sets a globe inside a navy frame; the site does the
-   same. The header and footer are the frame on every page, the
+   The globe in its frame. The site sets a globe inside a navy frame;
+   The header and footer are the frame on every page, the
    home page opens it into a panel that holds the ring, and
    everything else is quiet paper. Titles in Vollkorn, the rest
    in Fira Sans; labels in sentence case; borders only on things

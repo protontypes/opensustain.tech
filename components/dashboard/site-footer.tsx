@@ -1,7 +1,12 @@
 import Link from "next/link";
 
 import type { Snapshot } from "@/lib/data/snapshot";
-import { communityDiscordUrl, footerNavigation, socialLinks } from "@/lib/navigation";
+import {
+  communityDiscordUrl,
+  dpgRegistryUrl,
+  footerNavigation,
+  socialLinks,
+} from "@/lib/navigation";
 
 export function SiteFooter({ snapshot }: { snapshot: Snapshot }) {
   return (
@@ -60,13 +65,19 @@ export function SiteFooter({ snapshot }: { snapshot: Snapshot }) {
         <div className="footer-bottom">
           {/* The year comes from the data, not the visitor's clock. */}
           <p className="footer-copyright">
-            © {snapshot.year} Open Sustainable Technology. Content under{" "}
+            {/* Kept short: with the snapshot line beside it, this row has to
+                fit the 1036px column or the two lines stack. */}
+            © {snapshot.year} Open Sustainable Technology.{" "}
             <a
               href="https://creativecommons.org/licenses/by/4.0/"
               target="_blank"
               rel="noreferrer"
             >
               CC BY 4.0
+            </a>
+            . A{" "}
+            <a href={dpgRegistryUrl} target="_blank" rel="noreferrer">
+              verified Digital Public Good
             </a>
             .
           </p>

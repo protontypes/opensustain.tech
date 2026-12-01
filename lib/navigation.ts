@@ -160,6 +160,16 @@ export const socialLinks = [
   },
 ] as const;
 
+/**
+ * OST's entry in the Digital Public Goods Alliance registry: verified as open
+ * data since 21 February 2025. The certificate is reissued at each review and
+ * was valid until 9 July 2027 when this was written; the registry entry is the
+ * live record, so the claim is always linked to it.
+ */
+export const dpgRegistryUrl =
+  "https://www.digitalpublicgoods.net/r/open-sustainable-technology";
+export const dpgCertificateUrl = `${dpgRegistryUrl}/certificate`;
+
 /** The GitHub repo contributors send directory PRs against. */
 export const ostGithubUrl =
   "https://github.com/protontypes/open-sustainable-technology";

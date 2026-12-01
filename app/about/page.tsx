@@ -3,7 +3,14 @@ import Link from "next/link";
 
 import { loadContributors } from "@/lib/data/contributors";
 import { team } from "@/lib/data/team";
-import { communityDiscordUrl, contributeLink, ostGithubUrl, routes } from "@/lib/navigation";
+import {
+  communityDiscordUrl,
+  contributeLink,
+  dpgCertificateUrl,
+  dpgRegistryUrl,
+  ostGithubUrl,
+  routes,
+} from "@/lib/navigation";
 
 import styles from "./about.module.css";
 import { ContributorsGrid } from "./contributors-grid";
@@ -65,6 +72,19 @@ export default async function AboutPage() {
               list has grown into the directory and analytics on this site: thousands of
               projects across renewable energy, emissions, biodiversity and more, each linked
               to metrics on its activity and reach.
+            </p>
+            <p>
+              The project is a verified Digital Public Good. The Digital Public Goods
+              Alliance reviewed it against the DPG Standard and has listed it as open data
+              since February 2025; see the{" "}
+              <a href={dpgRegistryUrl} target="_blank" rel="noreferrer">
+                registry entry
+              </a>{" "}
+              or the{" "}
+              <a href={dpgCertificateUrl} target="_blank" rel="noreferrer">
+                certificate
+              </a>
+              .
             </p>
           </section>
 

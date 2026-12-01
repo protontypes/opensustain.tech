@@ -1,11 +1,10 @@
 import type { Contributor } from "@/lib/data/contributors";
-import { formatNumber } from "@/lib/format";
 
 import styles from "./about.module.css";
 
 /**
- * Contributors as an atlas index: login, a dotted leader, and the number of
- * contributions, most first, set in columns.
+ * Contributors as an index of logins set in columns, most contributions
+ * first. The counts themselves are not shown.
  */
 export function ContributorsGrid({ contributors }: { contributors: Contributor[] }) {
   const ordered = [...contributors].sort((a, b) => b.contributions - a.contributions);
@@ -22,10 +21,6 @@ export function ContributorsGrid({ contributors }: { contributors: Contributor[]
           >
             {contributor.login}
           </a>
-          <span>
-            {formatNumber(contributor.contributions)}
-            <span className="visually-hidden"> contributions</span>
-          </span>
         </li>
       ))}
     </ol>

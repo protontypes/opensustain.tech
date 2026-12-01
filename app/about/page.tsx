@@ -142,8 +142,7 @@ export default async function AboutPage() {
             <div className={styles.subhead}>
               <h2 id="contributors-title">Contributors</h2>
               <p>
-                Everyone who has sent a pull request to {ostRepoSlug}, with their number of
-                contributions.
+                Everyone who has sent a pull request to {ostRepoSlug}.
               </p>
             </div>
             {source === "fallback" ? (

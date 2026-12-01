@@ -283,23 +283,6 @@
   text-decoration: underline;
 }
 
-.contributorsIndex li::after {
-  content: "";
-  order: 1;
-  flex: 1;
-  min-width: 12px;
-  border-bottom: 1px dotted color-mix(in srgb, var(--color-black) 45%, transparent);
-  transform: translateY(-4px);
-}
-
-.contributorsIndex li > span {
-  order: 2;
-  font-family: var(--font-ui);
-  font-size: var(--text-sm);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text-secondary);
-}
-
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);

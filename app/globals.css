@@ -1675,12 +1675,9 @@ a.panel:hover .panel-title {
 /* ============================================================
    Visualisation panel
    ============================================================ */
-/* Breaks out of the 1100px page shell so the chart gets real width.
-   The margin is expressed against the container's own 50% rather than a
-   guessed parent width, so it stays correct whatever the shell is set to. */
+/* Stays inside the page shell: breaking out to 1320px put this panel's
+   title and rule 142px left of every other heading on the page. */
 .panel--viz {
-  width: min(1320px, calc(100vw - 64px));
-  margin-inline: calc(50% - min(660px, 50vw - 32px));
   padding: 28px 0 0;
 }
 
@@ -2610,13 +2607,6 @@ a.panel:hover .panel-title {
 /* ============================================================
    Responsive
    ============================================================ */
-@media (max-width: 1280px) {
-  .panel--viz {
-    width: 100%;
-    margin-inline: 0;
-  }
-}
-
 @media (max-width: 1024px) {
   .viz-footer {
     grid-template-columns: 1fr;

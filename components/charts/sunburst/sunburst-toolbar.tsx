@@ -69,39 +69,47 @@ export function SunburstToolbar({
 
   return (
     <div className="viz-toolbar">
-      <nav className="viz-breadcrumb" aria-label="Chart zoom level">
-        {trail.map((node, index) => {
-          const isLast = index === trail.length - 1;
-          const label = index === 0 ? "Ecosystem" : node.name;
-          return (
-            <span key={node.id} className="viz-breadcrumb__item">
-              {index > 0 ? (
-                <span className="viz-breadcrumb__sep" aria-hidden="true">
-                  /
-                </span>
-              ) : null}
-              <button
-                type="button"
-                className="viz-breadcrumb__link"
-                aria-current={isLast ? "location" : undefined}
-                disabled={isLast}
-                onClick={() => onZoomTo(index)}
-              >
-                {node.kind === "category" ? (
-                  <span
-                    className="viz-breadcrumb__swatch"
-                    style={{
-                      background: categoryColor(node.category, categoryColors),
-                    }}
-                    aria-hidden="true"
-                  />
+      {/* At the top level the path is a lone "Ecosystem" that leads nowhere;
+          show it once there is somewhere to go back to. The hero keeps it as
+          the spacer that holds the search box to the right. */}
+      {trail.length > 1 || compact ? (
+        <nav className="viz-breadcrumb" aria-label="Chart zoom level">
+          {trail.map((node, index) => {
+            const isLast = index === trail.length - 1;
+            const label = index === 0 ? "Ecosystem" : node.name;
+            return (
+              <span key={node.id} className="viz-breadcrumb__item">
+                {index > 0 ? (
+                  <span className="viz-breadcrumb__sep" aria-hidden="true">
+                    /
+                  </span>
                 ) : null}
-                {label}
-              </button>
-            </span>
-          );
-        })}
-      </nav>
+                <button
+                  type="button"
+                  className="viz-breadcrumb__link"
+                  aria-current={isLast ? "location" : undefined}
+                  disabled={isLast}
+                  onClick={() => onZoomTo(index)}
+                >
+                  {node.kind === "category" ? (
+                    <span
+                      className="viz-breadcrumb__swatch"
+                      style={{
+                        background: categoryColor(
+                          node.category,
+                          categoryColors,
+                        ),
+                      }}
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                  {label}
+                </button>
+              </span>
+            );
+          })}
+        </nav>
+      ) : null}
 
       <div className="viz-toolbar__controls">
         {compact ? null : (

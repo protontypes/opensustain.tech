@@ -121,8 +121,6 @@ export default async function AnalyticsPage() {
       />
       {/* Scope and provenance in one line, so a reader arriving from a link
           knows how current this is. */}
-      <PageProvenance totals={totals} />
-
       <section className="key-figures" aria-label="Key figures">
         <FigureTable title="The ecosystem" rows={ecosystemFigures} />
         <FigureTable title="The median project" rows={medianFigures} />
@@ -132,7 +130,6 @@ export default async function AnalyticsPage() {
         <Panel
           className="panel--viz"
           title="The ecosystem by category"
-          description="Every project, nested by category and subcategory. Color encodes the metric you choose; click a ring to zoom in."
         >
           <EcosystemSunburst />
         </Panel>

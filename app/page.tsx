@@ -153,7 +153,7 @@ export default async function HomePage() {
             ))}
           </dl>
         </div>
-        <div className="container home-stats__source">
+        {/* <div className="container home-stats__source">
           <PageProvenance totals={totals} className="page-provenance--home">
             Metrics from{" "}
             <a href="https://ecosyste.ms/" target="_blank" rel="noreferrer">
@@ -161,7 +161,7 @@ export default async function HomePage() {
             </a>
             .{" "}
           </PageProvenance>
-        </div>
+        </div> */}
       </section>
 
       <section id="categories" className="home-section" aria-labelledby="categories-title">

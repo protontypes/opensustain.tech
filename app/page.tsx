@@ -170,11 +170,6 @@ export default async function HomePage() {
             <h2 id="categories-title" className="home-section__title">
               Browse by category
             </h2>
-            <p className="home-section__intro">
-              {totals.categories} categories and {totals.subcategories} subcategories, each in
-              its colour on the map above. Open one to see its subcategories and how many
-              projects each holds.
-            </p>
           </div>
           <CategoryExplorer categories={categories} />
         </div>

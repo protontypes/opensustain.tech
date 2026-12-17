@@ -73,19 +73,6 @@ export default async function AboutPage() {
               projects across renewable energy, emissions, biodiversity and more, each linked
               to metrics on its activity and reach.
             </p>
-            <p>
-              The project is a verified Digital Public Good. The Digital Public Goods
-              Alliance reviewed it against the DPG Standard and has listed it as open data
-              since February 2025; see the{" "}
-              <a href={dpgRegistryUrl} target="_blank" rel="noreferrer">
-                registry entry
-              </a>{" "}
-              or the{" "}
-              <a href={dpgCertificateUrl} target="_blank" rel="noreferrer">
-                certificate
-              </a>
-              .
-            </p>
           </section>
 
           <section id="who" className={styles.prose} aria-labelledby="who-title">

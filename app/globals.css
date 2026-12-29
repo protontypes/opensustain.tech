@@ -4,46 +4,54 @@
 
 /* --- Design Tokens (Light Theme — Default) --- */
 :root {
-  /* 
-     --color-primary is the data colour: every single-series chart reads it. */
+  /*
+   * Palette. Every colour here is sampled from public/images/earth.png: the
+   * navy of the map's frame, the teal of its ocean, the sand of the Sahara,
+   * the pale of its ice. The page itself is a warm stone grey, deliberately
+   * low in chroma so the thirteen category colours (--viz-cat-*) carry the
+   * colour on every page.
+   */
+  /* --color-primary is the data colour: every single-series chart reads it. */
   --color-primary: #1d6164;
-  --color-forest: #2f5a3a;
-  --color-forest-hover: #234530;
-  --color-sage: #8a9a7b;
-  --color-sage-ink: #5d6b55;
-  --wash-sage: #e7ebdf;
-  --color-focus: #2f5a3a;
+  /*
+   * One action colour: the frame's navy. Filled buttons, links, focus rings
+   * and the one bar a chart calls out all read it. 16:1 on the page.
+   */
+  --color-action: #10112d;
+  --color-action-hover: #26284f;
+  --color-on-action: #f0efec;
+  /* The same action on the navy frame (header, closing band): the map's ice. */
+  --color-action-on-frame: #dbd3bf;
+  --color-action-on-frame-hover: #ece6d6;
+  --color-on-action-on-frame: #10112d;
+  --color-forest: var(--color-action);
+  --color-forest-hover: var(--color-action-hover);
+  --color-sage: #8d8a85;
+  --color-sage-ink: #5e5855;
+  --wash-sage: #e7e5e1;
+  --color-focus: var(--color-action);
   /* The one point or bar a chart calls out. */
-  --color-green: #2f5a3a;
-  --color-black: #26231f;
-  --color-silver: #e9e2d3;
+  --color-green: var(--color-action);
+  --color-black: #2a2223;
+  --color-silver: #e2dfda;
   --color-azure: #7fa4aa;
-  --color-text: #26231f;
-  --color-text-secondary: #675d4f;
-  --color-bg: #f8f4ec;
-  --color-bg-alt: #f1ebdf;
-  --color-card-bg: #fcfaf5;
-  --color-border: #dfd6c5;
+  --color-text: #2a2223;
+  --color-text-secondary: #5e5855;
+  --color-bg: #f0efec;
+  --color-bg-alt: #e7e5e1;
+  --color-card-bg: #f9f8f6;
+  --color-border: #d8d5cf;
   /* Loading skeleton bars: a grey a step under the border; they pulse in opacity. */
-  --color-skeleton: #e8e0d0;
+  --color-skeleton: #e2dfda;
   --color-header-bg: #10112d;
-  /* A shade off the page so the community strip reads as a band, not a panel. */
   --color-banner-bg: #10112d;
-  /*
-   * Links are Forest: 7.2:1 on paper, 9.2:1 (lightened) on the dark page.
-   */
-  --color-link: #2f5a3a;
-  /*
-   * The wordmark's own blue, matching the OpenSustain.tech lockup; the
-   * primary fill uses the same value. 4.54:1 on the light header.
-   */
-  --color-wordmark: #efe8da;
+  --color-link: var(--color-action);
+  --color-wordmark: #eceae5;
   /*
    * A fixed dark scrim for overlays on arbitrary photographic thumbnails
    * (e.g. the presentations play-button backdrop). Deliberately not
-   * redefined under [data-theme="dark"], same rationale as --color-primary
-   * above: it sits on a photo, not the page background, so it must read the
-   * same dark regardless of theme rather than flipping like --color-black.
+   * redefined under [data-theme="dark"]: it sits on a photo, not the page
+   * background, so it must read the same dark regardless of theme.
    */
   --color-scrim: #10112d;
   /*
@@ -54,14 +62,13 @@
   --color-warning: #b45309;
   --color-warning-bg: rgba(180, 83, 9, 0.08);
   /*
-   * Vollkorn, a sturdy low-contrast book serif, for titles; Fira Sans,
-   * humanist with true tabular figures, for reading and interface; the same
-   * Fira Sans with lining tabular figures for every number (--font-data); and
-   * Fira Mono only for literal technical values: repository paths, licence
-   * identifiers, code. Labels are Fira Sans semibold in sentence case.
+   * One family. Fira Sans, humanist with true tabular figures, sets titles,
+   * reading text, interface and every number; hierarchy comes from size and
+   * weight. Fira Mono only for literal technical values: repository paths,
+   * licence identifiers, code.
    */
-  --font-heading: 'Vollkorn', Georgia, 'Times New Roman', serif;
   --font-body: 'Fira Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: var(--font-body);
   --font-mono: 'Fira Mono', ui-monospace, monospace;
   --font-ui: var(--font-body);
   --font-data: var(--font-body);
@@ -122,85 +129,69 @@
   --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
   /* Headings lose a step of weight on the dark ground, where type blooms. */
   --weight-heading: 600;
-  /*
-   * The filled primary button (search, Join the Discord). Forest with paper
-   * text, 7.6:1; a lighter forest with navy text on the dark ground.
-   */
-  --color-action-bg: #2f5a3a;
-  --color-action-ink: #fcfaf5;
-  --color-action-hover-bg: #234530;
+  /* The filled primary button (search, Join the Discord). */
+  --color-action-bg: var(--color-action);
+  --color-action-ink: var(--color-on-action);
+  --color-action-hover-bg: var(--color-action-hover);
   --container-max-width: 1100px;
-  /*
-   * The outlined look: 2px ink rules around controls and cards, pill-shaped
-   * buttons, and two washes that bands fade into from the page ground. The
-   * mint fill keeps ink text in both themes.
-   */
+  /* The outlined look: ink rules around controls and cards. */
   --line-strong: 1.5px solid var(--color-black);
   --radius-pill: 2px;
   --radius-card: 2px;
-  /* Shu: the invitation to contribute, and nothing else. */
-  --color-accent: #a32c10;
-  --color-on-accent: #fcfaf5;
+  /* The invitation to contribute is the same action as every other. */
+  --color-accent: var(--color-action);
+  --color-on-accent: var(--color-on-action);
   /* The band at the foot of the home page: the navy of the globe's frame. */
   --color-band: #10112d;
-  --color-on-band: #efe8da;
-  --color-on-band-muted: #b5ad9c;
-  --wash-sand: #efe6d4;
+  --color-on-band: #eceae5;
+  --color-on-band-muted: #b1aeb0;
+  --wash-sand: #e7e5e1;
   --color-frame: #10112d;
   --color-frame-raised: #1b1d45;
-  --color-on-frame: #efe8da;
-  --color-on-frame-muted: #b5ad9c;
-  --color-sahara: #b8935a;
+  --color-on-frame: #eceae5;
+  --color-on-frame-muted: #b1aeb0;
+  --color-sahara: #9a7b57;
   /* Not redefined for dark: a logo's plate is light in both themes. */
-  --color-logo-ground: #fcfaf5;
-  --color-logo-ink: #675d4f;
+  --color-logo-ground: #f9f8f6;
+  --color-logo-ink: #5e5855;
 }
 
 /*
  * --- Dark Theme ---
+ * The frame's navy becomes the page; the action lifts to the map's ice.
  */
 [data-theme="dark"] {
   color-scheme: dark;
   /* A lighter Atlantic, so single-series chart bars stand off the navy. */
   --color-primary: #4f9998;
-  --color-black: #efe8da;
+  --color-action: #dbd3bf;
+  --color-action-hover: #ece6d6;
+  --color-on-action: #10112d;
+  --color-black: #eceae5;
   --color-bg: #161830;
   --color-bg-alt: #1b1e38;
   --color-card-bg: #20233f;
   --color-border: #33375c;
   --color-skeleton: #262a4a;
-  --color-text: #e6dfd0;
-  --color-text-secondary: #b5ad9c;
+  --color-text: #e7e4dd;
+  --color-text-secondary: #b1aeb0;
   --color-silver: #2a2e4d;
   --color-header-bg: #0b0c22;
   --color-banner-bg: #0b0c22;
   --color-warning: #f0b860;
   --color-warning-bg: rgba(240, 184, 96, 0.1);
-  --color-link: #9cc7a4;
-  --color-wordmark: #efe8da;
   --weight-heading: 600;
-  /* Forest lifted for the dark ground; navy text on it clears 8.8:1. */
-  --color-action-bg: #8fbf98;
-  --color-action-ink: #10112d;
-  --color-action-hover-bg: #a9d1b0;
-  --color-forest: #8fbf98;
-  --color-forest-hover: #a9d1b0;
-  --color-sage: #6f8068;
-  --color-sage-ink: #b3c4a8;
-  --wash-sage: #212b36;
-  --color-focus: #9cc7a4;
-  --color-green: #9cc7a4;
+  --color-sage: #6c6f8a;
+  --color-sage-ink: #b1aeb0;
+  --wash-sage: #262a4a;
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
   --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.6);
-  --color-accent: #e8735a;
-  --color-on-accent: #10112d;
   /* The frame sits a step darker than the dark page, so it still reads. */
   --color-band: #0b0c22;
-  --color-on-band: #efe8da;
-  --color-on-band-muted: #b5ad9c;
   --wash-sand: #20233f;
   --color-frame: #0b0c22;
   --color-frame-raised: #171a3a;
+  --color-sahara: #b8a27b;
 }
 
 /* No global transition: the theme switches at once, and each control animates
@@ -1623,33 +1614,33 @@ a.panel:hover .panel-title {
   --viz-seq-6: #14434a;
 
   --viz-arc-stroke: var(--color-card-bg);
-  --viz-arc-stroke-emphasis: #24211c;
+  --viz-arc-stroke-emphasis: #2a2223;
   --viz-select-stroke: var(--color-forest);
-  --viz-null: #d8cfbd;
+  --viz-null: #d3d0ca;
 
   /* Ink for text sitting ON a category swatch. Fixed in both themes: the
      swatch colour does not change with the theme, so the label on it must not
      either — keying it to --color-black turned every category label white in
      dark mode, on the same mid-tone fill. */
-  --viz-label-on-swatch: #24211c;
+  --viz-label-on-swatch: #2a2223;
   /* Ink for the project ring, whose fill is tinted toward the panel ground —
      lighter in light theme, darker in dark — so this one does flip. */
-  --viz-label-on-tint: #24211c;
-  --viz-label-halo: rgba(251, 248, 241, 0.75);
+  --viz-label-on-tint: #2a2223;
+  --viz-label-halo: rgba(249, 248, 246, 0.75);
 
   /* Read by useChartTokens for every ECharts axis. It was referenced there and
      never defined here, so the charts fell back to a light literal in both
      themes and the dark gridlines stayed pale. */
-  --viz-grid-line: rgba(36, 33, 28, 0.1);
-  --viz-tooltip-bg: rgba(251, 248, 241, 0.97);
-  --viz-tooltip-border: rgba(36, 33, 28, 0.18);
+  --viz-grid-line: rgba(42, 34, 35, 0.1);
+  --viz-tooltip-bg: rgba(249, 248, 246, 0.97);
+  --viz-tooltip-border: rgba(42, 34, 35, 0.18);
   --viz-tooltip-shadow: var(--shadow-lg);
 
   --viz-focus-color: var(--color-focus);
   --viz-zoom-duration: 750ms;
   /* The centre plate at the root, where there is no category to borrow from. */
-  --viz-centre-root: #fbf8f1;
-  --viz-centre-on: #24211c;
+  --viz-centre-root: var(--color-card-bg);
+  --viz-centre-on: #2a2223;
 }
 
 /* Low values sit back in deep ocean; high values rise toward sand. */
@@ -1662,14 +1653,13 @@ a.panel:hover .panel-title {
   --viz-seq-5: #c2c497;
   --viz-seq-6: #e3d3a4;
 
-  --viz-arc-stroke-emphasis: #ece4d2;
+  --viz-arc-stroke-emphasis: #eceae5;
   --viz-null: #2e3150;
-  --viz-label-on-tint: #ece4d2;
+  --viz-label-on-tint: #eceae5;
   --viz-label-halo: rgba(18, 20, 42, 0.75);
   --viz-grid-line: rgba(236, 228, 210, 0.12);
   --viz-tooltip-bg: rgba(29, 32, 56, 0.97);
   --viz-tooltip-border: rgba(236, 228, 210, 0.16);
-  --viz-centre-root: #1d2038;
 }
 
 /* ============================================================
@@ -3709,8 +3699,7 @@ input:focus-visible,
    The globe in its frame. The site sets a globe inside a navy frame;
    The header and footer are the frame on every page, the
    home page opens it into a panel that holds the ring, and
-   everything else is quiet paper. Titles in Vollkorn, the rest
-   in Fira Sans; labels in sentence case; borders only on things
+   everything else is quiet stone. One family, Fira Sans; labels in sentence case; borders only on things
    you press or open. Shared pieces first, then the chrome, the
    home page and the directory. Later in the file on purpose:
    these override the earlier rules for the same elements.
@@ -3773,7 +3762,14 @@ input:focus-visible,
   color: var(--color-on-accent);
 }
 
-/* On the frame: paper outlines, filling with paper on hover. */
+/* On the navy frame the filled action inverts to the map's ice. */
+:is(.site-header, .site-footer, .community-bar, .home-band) :is(.pill--accent, .pill--primary) {
+  background: var(--color-action-on-frame);
+  border-color: var(--color-action-on-frame);
+  color: var(--color-on-action-on-frame);
+}
+
+/* On the frame: light outlines, filling on hover. */
 :is(.site-header, .site-footer, .community-bar) .pill:not(.pill--primary, .pill--accent) {
   border-color: var(--color-on-frame);
   color: var(--color-on-frame);
@@ -4033,53 +4029,58 @@ input:focus-visible,
   padding: 0;
 }
 
-/* The page's own ground under the frame, so it follows the theme: paper in
-   light, the dark ground in dark. Words left, the ring under them at full
-   width, set in the scale like a globe in its bezel. */
+/* The first screen: words and search on the left, the whole ring beside
+   them, set in its scale like a globe in its bezel. On a 1440 x 900 screen
+   the ring ends above the fold (see HERO_CHROME in ecosystem-sunburst.tsx). */
 .home-hero {
-  /* Sahara pulled toward the ink, so the scale clears 3:1 on either ground. */
+  /* Sand pulled toward the ink, so the scale clears 3:1 on either ground. */
   --hero-line: color-mix(in srgb, var(--color-sahara) 70%, var(--color-black));
-  padding: 56px 0 40px;
+  padding: 24px 0 40px;
   background: var(--color-bg);
   color: var(--color-text);
-  border-bottom: 1px solid var(--color-border);
 }
 
-.home-hero__head {
+.home-hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  align-items: end;
-  gap: 24px 56px;
-  margin-bottom: 8px;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
 }
 
-.home-hero__text {
+.home-hero__intro {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-}
-
-.home-hero__find {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  gap: 20px;
   min-width: 0;
 }
 
 .home-title {
   margin: 0;
-  font-size: clamp(38px, 4.6vw, 60px);
+  font-size: clamp(36px, 3.3vw, 46px);
   font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.015em;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
   color: var(--color-black);
 }
 
 .home-lede {
   max-width: 36em;
+  margin: 0;
   font-size: 18px;
-  line-height: 1.6;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+/* The map's figures as one sentence, where five large numbers used to be. */
+.home-facts {
+  max-width: 36em;
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-ui);
+  line-height: 1.55;
+  font-variant-numeric: var(--figures-data);
   color: var(--color-text-secondary);
 }
 
@@ -4116,10 +4117,6 @@ input:focus-visible,
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-}
-
-.home-hero__find .pill {
-  min-height: 46px;
 }
 
 .home-hero__chart {
@@ -4203,36 +4200,6 @@ input:focus-visible,
   color: var(--color-text-secondary);
 }
 
-.home-stats .container {
-  padding-top: 40px;
-}
-
-.home-stats__grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 24px;
-  margin: 0;
-}
-
-/* The label is the term and comes first in the markup; the figure leads on
-   screen. */
-.home-stat {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: 4px;
-}
-
-.home-stat__value {
-  margin: 0;
-  font-family: var(--font-data);
-  font-size: clamp(30px, 3.4vw, 40px);
-  font-weight: 500;
-  line-height: 1.05;
-  font-variant-numeric: var(--figures-data);
-  color: var(--color-black);
-}
-
 .page-provenance--home {
   margin: 0;
   padding: 18px 0 0;
@@ -4272,8 +4239,8 @@ input:focus-visible,
   color: var(--color-text-secondary);
 }
 
-/* The categories as a map key: swatch, name, share bar, count; each opens
-   onto its subcategories. Same order as the ring. */
+/* The categories as a map key: name, share bar in the category's own
+   colour, count; each opens onto its subcategories. Same order as the ring. */
 .category-key {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4289,7 +4256,7 @@ input:focus-visible,
 
 .category-key__toggle {
   display: grid;
-  grid-template-columns: 22px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
   width: 100%;
@@ -4302,41 +4269,36 @@ input:focus-visible,
   cursor: pointer;
 }
 
-.category-key__swatch {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-black) 30%, transparent);
-}
-
 .category-key__name {
   display: block;
-  font-family: var(--font-heading);
-  font-size: 21px;
+  font-size: 19px;
   font-weight: 600;
   line-height: 1.25;
 }
 
-.category-key__toggle:hover .category-key__name,
-.category-key__toggle[aria-expanded="true"] .category-key__name {
-  color: var(--color-link);
+.category-key__toggle:hover .category-key__name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
 .category-key__share {
   display: block;
-  height: 3px;
-  margin-top: 6px;
-  border-radius: 2px;
-  background: var(--color-border);
-  overflow: hidden;
+  height: 8px;
+  margin-top: 8px;
+  background: color-mix(in srgb, var(--color-black) 7%, transparent);
 }
 
+/* The hairline keeps the palest fills (Cryosphere) off the page ground. */
 .category-key__share > span {
   display: block;
   height: 100%;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-black) 28%, transparent);
 }
 
 .category-key__count {
+  min-width: 3ch;
+  text-align: right;
   font-family: var(--font-ui);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
@@ -4347,7 +4309,7 @@ input:focus-visible,
   display: grid;
   gap: 2px;
   margin: 0;
-  padding: 0 0 12px 36px;
+  padding: 0 0 12px;
   list-style: none;
 }
 
@@ -4374,7 +4336,7 @@ input:focus-visible,
 
 .category-key__all {
   display: inline-block;
-  margin: 0 0 18px 36px;
+  margin: 0 0 18px;
   font-size: 14px;
   color: var(--color-link);
   text-decoration: underline;
@@ -4434,7 +4396,7 @@ input:focus-visible,
   text-underline-offset: 4px;
 }
 
-/* The invitation to contribute: the frame once more, with the one Shu button. */
+/* The invitation to contribute: the frame once more. */
 .home-band {
   padding: 72px 0;
   background: var(--color-frame);
@@ -4494,13 +4456,13 @@ input:focus-visible,
     padding: 40px 0 32px;
   }
 
-  .home-hero__head {
+  .home-hero__grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 
-  .home-stats__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 20px;
+  .home-title {
+    font-size: clamp(34px, 6vw, 46px);
   }
 
   .home-section__head {
@@ -4544,10 +4506,6 @@ input:focus-visible,
 
   .home-section + .home-section > .container {
     padding-top: 52px;
-  }
-
-  .home-stats__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .footer-inner {
@@ -4630,6 +4588,121 @@ input:focus-visible,
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-black) 35%, transparent);
 }
 
+.directory-filter__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-black) 35%, transparent);
+}
+
+/* A category's view of the directory opens on its slice of the ecosystem
+   ring, in the colour it has on every other page, with its subcategories. */
+.category-marker {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-6);
+  padding: var(--space-6) 0;
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.category-marker__ring {
+  flex: none;
+  overflow: visible;
+}
+
+.category-marker__slice {
+  fill: var(--viz-null);
+}
+
+/* The hairline keeps the palest slices (Cryosphere) off the page ground. */
+.category-marker__slice--own {
+  stroke: color-mix(in srgb, var(--color-black) 45%, transparent);
+  stroke-width: 1px;
+}
+
+.category-marker__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.category-marker__title {
+  margin: 0;
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-heading);
+  line-height: 1.15;
+}
+
+.category-marker__meta {
+  margin: 0;
+  font-size: var(--text-ui);
+  font-variant-numeric: var(--figures-data);
+  color: var(--color-text-secondary);
+}
+
+.category-marker__subs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category-marker__sub {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-card-bg);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.category-marker__sub:hover {
+  border-color: var(--color-text-secondary);
+}
+
+/* Picked: filled with the category's colour, which is the same in both
+   themes, so the ink on it is the fixed swatch ink. */
+.category-marker__sub[aria-pressed="true"] {
+  color: var(--viz-label-on-swatch);
+  font-weight: 600;
+}
+
+.category-marker__sub-count {
+  font-variant-numeric: var(--figures-data);
+  color: var(--color-text-secondary);
+}
+
+.category-marker__sub[aria-pressed="true"] .category-marker__sub-count {
+  color: inherit;
+}
+
+@media (max-width: 600px) {
+  .category-marker {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .category-marker__ring {
+    width: 72px;
+    height: 72px;
+  }
+}
+
 .directory-group__title {
   font-size: 22px;
   font-weight: 600;
@@ -4674,8 +4747,8 @@ input:focus-visible,
   min-height: var(--control-height);
 }
 
-/* Primary: Forest, darkening on hover rather than turning ink, so it keeps
-   its meaning under the pointer. */
+/* Primary: the action colour, a step lighter on hover rather than turning
+   ink, so it keeps its meaning under the pointer. */
 .pill--primary:hover,
 .viz-button--primary:hover:not(:disabled) {
   background: var(--color-action-hover-bg);
@@ -4684,9 +4757,15 @@ input:focus-visible,
 }
 
 .pill--accent:hover {
-  background: color-mix(in srgb, var(--color-accent) 82%, var(--color-black));
-  border-color: color-mix(in srgb, var(--color-accent) 82%, var(--color-black));
+  background: var(--color-action-hover);
+  border-color: var(--color-action-hover);
   color: var(--color-on-accent);
+}
+
+:is(.site-header, .site-footer, .community-bar, .home-band) :is(.pill--accent, .pill--primary):hover {
+  background: var(--color-action-on-frame-hover);
+  border-color: var(--color-action-on-frame-hover);
+  color: var(--color-on-action-on-frame);
 }
 
 /* Pressed: an inset shade, so the press reads without shifting the layout. */
@@ -4708,7 +4787,7 @@ input:focus-visible,
 }
 
 /* Fields: the outline darkens to ink under the pointer; the focus ring is
-   the same Forest ring as every other control. */
+   the same action-colour ring as every other control. */
 :is(.viz-field, .directory-controls) :is(input, select):hover:not(:disabled) {
   border-color: var(--color-black);
 }
@@ -4769,7 +4848,7 @@ small {
 /* ============================================================
    Dashboard typography
    Four tiers under the page title, each a clear step from the
-   next: panel title (Vollkorn 24), panel introduction (16px
+   next: panel title (24px semibold), panel introduction (16px
    reading text), chart help and notes (14px), source (13px).
    Every key figure is one metric style: 24px semibold tabular,
    opened by a rule like everything else on the page.
@@ -4815,8 +4894,7 @@ small {
   line-height: 1.2;
 }
 
-/* Vollkorn defaults to old-style figures, which drop "10" below the line in
-   "Top 10 projects"; titles set their digits lining, like every other number. */
+/* Titles set their digits lining, like every other number. */
 h1, h2, h3, h4, h5, h6,
 .panel-title,
 .home-title {
@@ -4825,61 +4903,15 @@ h1, h2, h3, h4, h5, h6,
 
 /* ============================================================
    Home layout
-   Reading path: what it is, search, the whole map, the evidence,
+   Reading path: what it is, search and the whole map side by side,
    the categories, where else to go, how to add to it.
    ============================================================ */
 
-/* The head on two rows: the title, then the lede and the search starting on
-   the same line, so the search sits beside what it searches rather than
-   floating between title and lede. Equal columns give the field room for
-   its whole example query. */
-.home-hero__head {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-areas:
-    "title ."
-    "lede find";
-  align-items: start;
-  gap: 20px 56px;
-}
-
-.home-hero__text {
-  display: contents;
-}
-
-.home-title {
-  grid-area: title;
-}
-
-.home-lede {
-  grid-area: lede;
-  margin: 0;
-}
-
-.home-hero__find {
-  grid-area: find;
-}
-
-/* The ring is the way in, not the whole first screen: capped so the
-   evidence below starts within reach of the fold. It measures its own width
-   inside .viz-body, so capping that box sizes the ring and its scale. */
+/* Below the two-column width the ring runs under the words at the page's
+   width, capped so it stays a figure rather than a wall. */
 .home-hero__chart .viz-body {
-  max-width: clamp(600px, calc(100svh - 200px), 860px);
+  max-width: 860px;
   margin-inline: auto;
-}
-
-/* The figures open on a charcoal rule, like every other section. */
-.home-hero {
-  border-bottom: 0;
-  padding-bottom: var(--space-6);
-}
-
-.home-stats .container {
-  padding-top: 0;
-}
-
-.home-stats__grid {
-  padding-top: var(--space-6);
-  border-top: var(--line-strong);
 }
 
 /* The two key columns are lists of their own; they stack in order. */
@@ -4887,30 +4919,6 @@ h1, h2, h3, h4, h5, h6,
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-@media (max-width: 1024px) {
-  .home-hero__head {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "title"
-      "lede"
-      "find";
-    gap: 16px;
-  }
-
-  .home-hero__find {
-    margin-top: 8px;
-    max-width: 36em;
-  }
-}
-
-@media (max-width: 600px) {
-  /* Five figures in two columns: the fifth takes the whole row rather than
-     standing alone in half of it. */
-  .home-stat:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
 }
 
 /* ============================================================
@@ -5093,8 +5101,8 @@ input[type="search"]::-webkit-search-cancel-button {
 /* ============================================================
    Hover states (web interface guidelines)
    Every link and button answers the pointer, in the same terms
-   as its neighbours: Forest for text actions, ink for outlines,
-   paper on the frame.
+   as its neighbours: the action colour for text actions, ink for
+   outlines, a light fill on the frame.
    ============================================================ */
 .nav-toggle:hover {
   border-color: var(--color-on-frame);

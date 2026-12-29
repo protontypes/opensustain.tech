@@ -25,7 +25,7 @@ export type ChartTokens = {
   tooltipShadow: string;
   /** Fill for "no value" — the map's countries with no organizations. */
   nullFill: string;
-  /** The brand green, for the one point or bar a chart calls out. Never data. */
+  /** The action colour, for the one point or bar a chart calls out. Never data. */
   highlight: string;
 };
 
@@ -41,22 +41,26 @@ const TOKEN_MAP: Record<keyof ChartTokens, string> = {
   tooltipBorder: "--viz-tooltip-border",
   tooltipShadow: "--viz-tooltip-shadow",
   nullFill: "--viz-null",
-  highlight: "--color-green",
+  highlight: "--color-action",
 };
 
+/*
+ * The light theme's values, for the server render and the first paint before
+ * the tokens are read. They mirror :root in globals.css; change them together.
+ */
 const FALLBACK: ChartTokens = {
-  ink: "#24211c",
-  inkStrong: "#24211c",
-  muted: "#675d4f",
-  grid: "rgba(36, 33, 28, 0.1)",
-  border: "#dfd6c5",
+  ink: "#2a2223",
+  inkStrong: "#2a2223",
+  muted: "#5e5855",
+  grid: "rgba(42, 34, 35, 0.1)",
+  border: "#d8d5cf",
   primary: "#1d6164",
-  surface: "#fbf8f1",
-  tooltipBg: "rgba(251, 248, 241, 0.97)",
-  tooltipBorder: "rgba(36, 33, 28, 0.18)",
-  tooltipShadow: "0 14px 40px rgba(36, 33, 28, 0.14)",
-  nullFill: "#d8cfbd",
-  highlight: "#2f5a3a",
+  surface: "#f9f8f6",
+  tooltipBg: "rgba(249, 248, 246, 0.97)",
+  tooltipBorder: "rgba(42, 34, 35, 0.18)",
+  tooltipShadow: "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+  nullFill: "#d3d0ca",
+  highlight: "#10112d",
 };
 
 function read(): ChartTokens {

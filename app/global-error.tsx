@@ -13,7 +13,8 @@ export default function GlobalError({
   reset: () => void;
 }) {
   // Literal values: the stylesheet may not have loaded when the root fails.
-  // Paper, charcoal, secondary text and Forest from DESIGN.md.
+  // They mirror --color-bg, --color-text, --color-text-secondary and
+  // --color-action in globals.css; change them together.
   return (
     <html lang="en">
       <body
@@ -23,15 +24,15 @@ export default function GlobalError({
           display: "grid",
           placeItems: "center",
           fontFamily: "system-ui, sans-serif",
-          background: "#f8f4ec",
-          color: "#26231f",
+          background: "#f0efec",
+          color: "#2a2223",
         }}
       >
         <div style={{ maxWidth: "42ch", padding: 32, textAlign: "center" }}>
           <h1 style={{ fontSize: 28, margin: "0 0 12px" }}>
             Open Sustainable Technology could not start
           </h1>
-          <p style={{ margin: "0 0 24px", lineHeight: 1.6, color: "#675d4f" }}>
+          <p style={{ margin: "0 0 24px", lineHeight: 1.6, color: "#5e5855" }}>
             Something failed before the page could render.
             {error.digest ? ` Reference: ${error.digest}.` : ""}
           </p>
@@ -41,10 +42,10 @@ export default function GlobalError({
             style={{
               font: "inherit",
               padding: "10px 20px",
-              border: "1px solid #2f5a3a",
+              border: "1px solid #10112d",
               borderRadius: 2,
-              background: "#2f5a3a",
-              color: "#fcfaf5",
+              background: "#10112d",
+              color: "#f0efec",
               cursor: "pointer",
             }}
           >

@@ -66,8 +66,12 @@ import {
 
 const MAX_CHART = 1040;
 const MAX_HERO_CHART = MAX_CHART;
-/** The sticky header, the margins the ring's scale sits in, and some air. */
-const HERO_CHROME = 140;
+/**
+ * What the first screen spends above and below the hero ring: the community
+ * strip and header (120px), the hero's padding, and the margins the ring's
+ * scale sits in. With it the whole ring is visible on load at 1440 x 900.
+ */
+const HERO_CHROME = 232;
 const ROOT_HINT = "Click a category to see its projects";
 /* One ring at a time once a category is open, so the first click shows
    subcategories by name rather than a fan of unlabelled project slivers. */

@@ -12,6 +12,7 @@ import type { DirectoryPayload, DirectoryProject } from "@/lib/types/directory";
 
 import { Avatar } from "@/components/ui/avatar";
 
+import { CategoryMarker, type MarkerCategory } from "./category-marker";
 import { ProjectDialog } from "./project-dialog";
 import { formatMonthYear } from "./project-format";
 
@@ -433,6 +434,23 @@ export function ProjectDirectory() {
 
   const categories = useMemo(() => data?.categories.map((c) => c.name) ?? [], [data]);
 
+  // Whole-category sizes for the marker, whatever else is filtered.
+  const markerCategories = useMemo<MarkerCategory[]>(
+    () =>
+      data?.categories.map((cat) => {
+        const subcategories = cat.subcategories.map((sub) => ({
+          name: sub.name ?? GENERAL,
+          projects: sub.projects.length,
+        }));
+        return {
+          name: cat.name,
+          projects: subcategories.reduce((sum, sub) => sum + sub.projects, 0),
+          subcategories,
+        };
+      }) ?? [],
+    [data],
+  );
+
   const subcategoriesForCategory = useMemo(() => {
     if (!data || category === ALL) return [];
     const cat = data.categories.find((c) => c.name === category);
@@ -485,16 +503,24 @@ export function ProjectDirectory() {
 
   // Every filter in force, each removable on its own: a topic set from the
   // overlay has no control of its own on the page to undo it.
-  const activeFilters: { key: string; label: string; clear: () => void }[] = [
+  const activeFilters: { key: string; label: string; swatch?: string; clear: () => void }[] = [
     query ? { key: "q", label: `Search: ${query}`, clear: () => applyFilters({ q: "" }) } : null,
     topic ? { key: "topic", label: `Topic: ${topic}`, clear: () => applyFilters({ topic: "" }) } : null,
     category !== ALL
-      ? { key: "cat", label: `Category: ${category}`, clear: () => applyFilters({ cat: ALL }) }
+      ? {
+          key: "cat",
+          label: `Category: ${category}`,
+          swatch: categoryColor(category, {}),
+          clear: () => applyFilters({ cat: ALL }),
+        }
       : null,
     subcategory !== ALL
       ? { key: "sub", label: `Subcategory: ${subcategory}`, clear: () => applyFilters({ sub: ALL }) }
       : null,
-  ].filter((filter): filter is { key: string; label: string; clear: () => void } => filter !== null);
+  ].filter(
+    (filter): filter is { key: string; label: string; swatch?: string; clear: () => void } =>
+      filter !== null,
+  );
 
   const rangeStart = filtered.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1;
   const rangeEnd = Math.min(filtered.length, currentPage * PAGE_SIZE);
@@ -556,6 +582,13 @@ export function ProjectDirectory() {
                 onClick={filter.clear}
                 aria-label={`Remove filter ${filter.label}`}
               >
+                {filter.swatch ? (
+                  <i
+                    className="directory-filter__swatch"
+                    style={{ background: filter.swatch }}
+                    aria-hidden="true"
+                  />
+                ) : null}
                 {filter.label}
                 <span aria-hidden="true">×</span>
               </button>
@@ -573,6 +606,15 @@ export function ProjectDirectory() {
             </li>
           ) : null}
         </ul>
+      ) : null}
+
+      {category !== ALL ? (
+        <CategoryMarker
+          categories={markerCategories}
+          category={category}
+          subcategory={subcategory === ALL ? null : subcategory}
+          onSubcategory={(name) => applyFilters({ sub: name ?? ALL })}
+        />
       ) : null}
 
       {filtered.length === 0 ? (

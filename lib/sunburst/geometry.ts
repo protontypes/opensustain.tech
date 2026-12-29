@@ -410,38 +410,47 @@ export type ArcLabel = {
   upper: boolean;
 };
 
-function wrap(text: string, maxChars: number): string[] | null {
-  if (text.length <= maxChars) return [text];
-  const words = text.split(/\s+/);
-  if (words.length < 2) return null;
-  // Greedy two-line split at the balance point.
-  let best: [string, string] | null = null;
-  let bestDelta = Infinity;
-  for (let i = 1; i < words.length; i += 1) {
-    const first = words.slice(0, i).join(" ");
-    const second = words.slice(i).join(" ");
-    if (first.length > maxChars || second.length > maxChars) continue;
-    const delta = Math.abs(first.length - second.length);
-    if (delta < bestDelta) {
-      bestDelta = delta;
-      best = [first, second];
+/** Greedy fill: the lines `text` takes at `maxChars`, or null if a word is longer. */
+function fill(text: string, maxChars: number): string[] | null {
+  const lines: string[] = [];
+  for (const word of text.split(/\s+/)) {
+    if (word.length > maxChars) return null;
+    const last = lines[lines.length - 1];
+    if (last !== undefined && last.length + 1 + word.length <= maxChars) {
+      lines[lines.length - 1] = `${last} ${word}`;
+    } else {
+      lines.push(word);
     }
   }
-  return best;
+  return lines;
 }
 
-function truncate(text: string, maxChars: number): string {
-  if (text.length <= maxChars) return text;
-  if (maxChars < 2) return "";
-  return `${text.slice(0, maxChars - 1).trimEnd()}…`;
+/**
+ * The whole name on as few lines as it needs, up to `maxLines`, each within
+ * `maxChars`; null when it does not fit. Among the fits with that line count
+ * it takes the narrowest, so the lines come out balanced.
+ */
+function wrap(text: string, maxChars: number, maxLines = 2): string[] | null {
+  if (maxLines < 1) return null;
+  if (text.length <= maxChars) return [text];
+  const widest = fill(text, maxChars);
+  if (!widest || widest.length > maxLines) return null;
+  let best = widest;
+  for (let limit = maxChars - 1; limit >= Math.ceil(text.length / widest.length); limit -= 1) {
+    const lines = fill(text, limit);
+    if (!lines || lines.length > widest.length) break;
+    best = lines;
+  }
+  return best;
 }
 
 /**
  * Decides whether and how one arc is labelled.
  *
- * Ring 1 runs a four-step cascade (two lines at 11px, two at 10px, one line
- * truncated, nothing) so that every category — including Energy Storage at
- * 6.69°, which ECharts hid outright with `label.minAngle: 8` — keeps its name.
+ * A name is printed whole or not at all: two lines where the slice is wide
+ * enough, one line otherwise, never under 10px and never cut short with an
+ * ellipsis. A slice with no room keeps its name in the tooltip (pointer and
+ * keyboard focus) and in the centre plate once it is opened.
  */
 export function labelFor(
   item: LaidOutNode,
@@ -487,24 +496,10 @@ export function labelFor(
       const lines = wrap(name, budget(10));
       if (lines) return { ...base, lines, fontSize: 10, weight: 700 };
     }
-    if (width >= 20) {
-      const lines = wrap(name, budget(9));
-      if (lines) return { ...base, lines, fontSize: 9, weight: 700 };
-    }
-    if (width >= 12) {
-      for (const size of [11, 10, 9]) {
-        if (width < size + 5) continue;
-        if (name.length <= budget(size)) {
-          return { ...base, lines: [name], fontSize: size, weight: 700 };
-        }
+    for (const size of [11, 10]) {
+      if (width >= size + 5 && name.length <= budget(size)) {
+        return { ...base, lines: [name], fontSize: size, weight: 700 };
       }
-      const size = width >= 18 ? 10 : 9;
-      return {
-        ...base,
-        lines: [truncate(name, budget(size))],
-        fontSize: size,
-        weight: 700,
-      };
     }
     return null;
   }
@@ -514,42 +509,24 @@ export function labelFor(
   if (node.kind === "sub_category" || node.kind === "organization") {
     if (width < 14) return null;
     const budget = (size: number) => Math.floor((depth - 10) / (size * ADVANCE));
-    // Names like "Atmospheric Chemistry and Aerosol" only fit on two lines.
-    if (width >= 26 && node.name.length > budget(11)) {
-      const lines = wrap(node.name, budget(11));
-      if (lines) return { ...base, lines, fontSize: 11, weight: 500 };
+    // Names like "Atmospheric Chemistry and Aerosol" need two or three lines;
+    // the slice's width says how many it can carry.
+    for (const size of [11, 10]) {
+      const maxLines = Math.min(3, Math.floor((width - 4) / (size * 1.16)));
+      const lines = wrap(node.name, budget(size), maxLines);
+      if (lines) return { ...base, lines, fontSize: size, weight: 500 };
     }
-    if (width >= 22 && node.name.length > budget(10)) {
-      const lines = wrap(node.name, budget(10));
-      if (lines) return { ...base, lines, fontSize: 10, weight: 500 };
-    }
-    for (const size of [11, 10, 9]) {
-      if (node.name.length <= budget(size)) {
-        return { ...base, lines: [node.name], fontSize: size, weight: 500 };
-      }
-    }
-    // Last step before cutting the name short: two lines at the smallest size.
-    if (width >= 22) {
-      const lines = wrap(node.name, budget(9));
-      if (lines) return { ...base, lines, fontSize: 9, weight: 500 };
-    }
-    return {
-      ...base,
-      lines: [truncate(node.name, budget(10))],
-      fontSize: 10,
-      weight: 500,
-    };
+    return null;
   }
 
-  if (width < 9) return null;
-  // As large as the slice allows: a project name at 9px is only for the
-  // slices that leave no choice.
-  const fontSize = width >= 17 ? 12 : width >= 14 ? 11 : width >= 11 ? 10 : 9;
+  if (width < 11) return null;
+  // As large as the slice allows, and only when the whole name fits.
+  const fontSize = width >= 17 ? 12 : width >= 14 ? 11 : 10;
   const maxChars = Math.floor((depth - 10) / (fontSize * ADVANCE));
-  if (maxChars < 3) return null;
+  if (node.name.length > maxChars) return null;
   return {
     ...base,
-    lines: [truncate(node.name, maxChars)],
+    lines: [node.name],
     fontSize,
     weight: 500,
   };

@@ -14,7 +14,8 @@ import "./globals.css";
 const SITE_DESCRIPTION =
   "Open technology projects sustaining stable climate, energy supply, biodiversity and vital natural resources.";
 
-// The browser chrome matches the navy frame the page opens with.
+// The browser chrome matches the navy frame the page opens with
+// (--color-frame in globals.css).
 export const viewport: Viewport = {
   themeColor: "#10112d",
 };
@@ -56,7 +57,7 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fira+Mono&family=Vollkorn:ital,wght@0,400..700;1,400..700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fira+Mono&display=swap"
           rel="stylesheet"
         />
         <link

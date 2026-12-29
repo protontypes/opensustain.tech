@@ -3,7 +3,6 @@ import Link from "next/link";
 import { EcosystemSunburst } from "@/components/charts/sunburst/ecosystem-sunburst";
 import { CategoryExplorer, type ExplorerCategory } from "@/components/home/category-explorer";
 import { LegacyAnchorRedirect } from "@/components/seo/legacy-anchor-redirect";
-import { PageProvenance } from "@/components/ui/page-provenance";
 import { withBasePath } from "@/lib/base-path";
 import { loadFilters } from "@/lib/data";
 import { loadDirectory } from "@/lib/data/directory";
@@ -77,14 +76,6 @@ export default async function HomePage() {
     };
   });
 
-  const stats = [
-    { value: formatNumber(totals.projects), label: "Open-source projects" },
-    { value: formatNumber(totals.organizations), label: "Maintaining organizations" },
-    { value: formatNumber(totals.contributors), label: "Contributors" },
-    { value: `${totals.categories} / ${totals.subcategories}`, label: "Categories / subcategories" },
-    { value: formatNumber(totals.learning_resources), label: "Learning resources" },
-  ];
-
   return (
     <main className="home">
       <LegacyAnchorRedirect
@@ -92,8 +83,8 @@ export default async function HomePage() {
       />
 
       <section className="home-hero" aria-labelledby="home-title">
-        <div className="container home-hero__head">
-          <div className="home-hero__text">
+        <div className="container home-hero__grid">
+          <div className="home-hero__intro">
             <h1 id="home-title" className="home-title">
               Open source for a sustainable planet
             </h1>
@@ -102,8 +93,6 @@ export default async function HomePage() {
               energy, biodiversity and natural resources, curated in the open and
               measured with public data.
             </p>
-          </div>
-          <div className="home-hero__find">
             {/* A plain GET form: /projects reads ?q= into its own search. */}
             <form className="home-search" action={withBasePath(routes.projects)} role="search">
               <label className="visually-hidden" htmlFor="home-search">
@@ -115,7 +104,7 @@ export default async function HomePage() {
                 name="q"
                 autoComplete="off"
                 spellCheck={false}
-                placeholder={`Search ${formatNumber(totals.projects)} projects, e.g. PyPSA, solar, wildfire…`}
+                placeholder={`${formatNumber(totals.projects)} projects: PyPSA, pvlib…`}
               />
               <button type="submit" className="pill pill--primary">
                 Search
@@ -129,39 +118,23 @@ export default async function HomePage() {
                 Open the directory
               </Link>
             </div>
+            {/* The project total is in the search field and on the ring; this
+                carries the rest of the snapshot. Every figure is from
+                site-totals.json. */}
+            <p className="home-facts">
+              The projects fall into {formatNumber(totals.categories)} categories and{" "}
+              {formatNumber(totals.subcategories)} subcategories. They are maintained by{" "}
+              {formatNumber(totals.organizations)} organizations and{" "}
+              {formatNumber(totals.contributors)} contributors.
+            </p>
+          </div>
+          <div className="home-hero__chart">
+            <EcosystemSunburst variant="hero" selectionSlot="hero-selection" />
           </div>
         </div>
         {/* Filled by the chart when a project is clicked. It floats over the
             page's bottom edge, so it shows wherever the ring is scrolled to. */}
         <div id="hero-selection" className="hero-selection" aria-live="polite" />
-        <div className="container home-hero__chart">
-          <EcosystemSunburst variant="hero" selectionSlot="hero-selection" />
-        </div>
-      </section>
-
-      <section className="home-stats" aria-labelledby="home-stats-title">
-        <h2 id="home-stats-title" className="visually-hidden">
-          The map in numbers
-        </h2>
-        <div className="container">
-          <dl className="home-stats__grid">
-            {stats.map((stat) => (
-              <div key={stat.label} className="home-stat">
-                <dt className="kicker">{stat.label}</dt>
-                <dd className="home-stat__value">{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        {/* <div className="container home-stats__source">
-          <PageProvenance totals={totals} className="page-provenance--home">
-            Metrics from{" "}
-            <a href="https://ecosyste.ms/" target="_blank" rel="noreferrer">
-              Ecosyste.ms
-            </a>
-            .{" "}
-          </PageProvenance>
-        </div> */}
       </section>
 
       <section id="categories" className="home-section" aria-labelledby="categories-title">

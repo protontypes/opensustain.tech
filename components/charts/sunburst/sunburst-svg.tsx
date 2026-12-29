@@ -436,7 +436,17 @@ export function SunburstSvg({
             aria-selected={item.visible ? item.node.id === selectedId : undefined}
             aria-hidden={item.visible ? undefined : true}
             tabIndex={item.visible && index === activeIndex ? 0 : -1}
-            onFocus={() => onFocusIndex(index)}
+            onFocus={(event) => {
+              onFocusIndex(index);
+              // Keyboard focus names the slice the way the pointer does: the
+              // ring only prints the names that fit, so the tooltip carries
+              // the rest. Anchored on the slice, since there is no pointer.
+              if (event.currentTarget.matches(":focus-visible")) {
+                const box = event.currentTarget.getBoundingClientRect();
+                onHover(item.node, box.left + box.width / 2, box.top + box.height / 2);
+              }
+            }}
+            onBlur={() => onHover(null, 0, 0)}
           />
         ))}
       </g>

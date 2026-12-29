@@ -24,8 +24,8 @@ function slug(name: string): string {
 }
 
 /**
- * The thirteen categories as a map key, in README order: swatch, name, a bar
- * for its share of projects, and its count. One opens at a time onto its
+ * The thirteen categories as a map key, in README order: name, a bar in the
+ * category's colour for its share of projects, and its count. One opens at a time onto its
  * subcategories, largest first, each linking into the directory already
  * filtered. The open one is shared with the ring in the hero, which outlines
  * it; all closed, the ring shows no outline.
@@ -48,7 +48,6 @@ export function CategoryExplorer({ categories }: { categories: ExplorerCategory[
           aria-controls={panelId}
           onClick={() => setPickedCategory(open ? null : category.name)}
         >
-          <span className="category-key__swatch" style={{ background: hue(category.name) }} />
           <span>
             <span className="category-key__name">{category.name}</span>
             <span className="category-key__share" aria-hidden="true">

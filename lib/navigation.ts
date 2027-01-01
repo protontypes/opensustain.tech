@@ -41,6 +41,9 @@ export const routes = {
   blogPost: (slug: string) => `/blog/${slug}` as const,
   talks: "/blog/talks",
   about: "/about",
+
+  // The old mkdocs site's /privacy-policy/, at the same address.
+  privacyPolicy: "/privacy-policy",
 } as const;
 
 /** Shared under the "Articles & talks" heading on both of its tabs, /blog and /blog/talks. */
@@ -149,6 +152,7 @@ export const footerNavigation = [
     links: [
       { href: routes.about, label: "About" },
       { href: `${routes.about}#contact`, label: "Contact" },
+      { href: routes.privacyPolicy, label: "Privacy policy" },
       { href: sponsorUrl, label: "Sponsor us", external: true },
     ],
   },

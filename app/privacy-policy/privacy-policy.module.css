@@ -1,0 +1,12 @@
+/* The same reading column as an article (app/blog/[slug]/post.module.css). */
+.article {
+  max-width: 72ch;
+  margin: 0 auto;
+  padding-top: var(--space-9);
+}
+
+.title {
+  margin-bottom: var(--space-6);
+  font-size: var(--text-3xl);
+  text-transform: none;
+}

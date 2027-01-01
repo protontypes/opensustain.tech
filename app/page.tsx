@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { EcosystemSunburst } from "@/components/charts/sunburst/ecosystem-sunburst";
 import { CategoryExplorer, type ExplorerCategory } from "@/components/home/category-explorer";
+import { HalfMap } from "@/components/home/half-map";
 import { LegacyAnchorRedirect } from "@/components/seo/legacy-anchor-redirect";
 import { SliceMark } from "@/components/ui/slice-mark";
 import { withBasePath } from "@/lib/base-path";
@@ -213,19 +214,24 @@ export default async function HomePage() {
               The list is a README on GitHub. Anyone can add a project or correct an entry
               with a pull request, and this site rebuilds from it every week.
             </p>
+            <div className="home-band__actions">
+              <a
+                className="pill pill--accent"
+                href={contributeLink.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Add a project
+              </a>
+              <a className="pill" href={climateTriageLink.href} target="_blank" rel="noreferrer">
+                Find an issue on ClimateTriage <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
-          <div className="home-band__actions">
-            <a
-              className="pill pill--accent"
-              href={contributeLink.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Add a project
-            </a>
-            <a className="pill" href={climateTriageLink.href} target="_blank" rel="noreferrer">
-              Find an issue on ClimateTriage <span aria-hidden="true">↗</span>
-            </a>
+          {/* The map once more, drawn from the counts already loaded for the
+              category list, with room left for one more project. */}
+          <div className="home-band__map">
+            <HalfMap categories={categories} />
           </div>
         </div>
       </section>

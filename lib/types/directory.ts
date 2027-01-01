@@ -71,5 +71,10 @@ export type DirectoryPayload = {
     matched_by_name: number;
     readme_only: number;
   };
+  /**
+   * The README's opening mission paragraph, as plain text. Optional for the
+   * same reason as the explanations above.
+   */
+  mission?: string;
   categories: DirectoryCategory[];
 };

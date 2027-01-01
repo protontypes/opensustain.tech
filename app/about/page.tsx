@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { loadContributors } from "@/lib/data/contributors";
+import { loadDirectory } from "@/lib/data/directory";
 import { team } from "@/lib/data/team";
 import {
   communityDiscordUrl,
@@ -36,6 +37,8 @@ const contents = [
 
 export default async function AboutPage() {
   const { contributors, source } = await loadContributors();
+  // The mission statement is the README's own paragraph, read at build time.
+  const { mission } = await loadDirectory();
 
   return (
     <main className={styles.page}>
@@ -66,6 +69,7 @@ export default async function AboutPage() {
         <div className={styles.body}>
           <section id="what" className={styles.prose} aria-labelledby="what-title">
             <h2 id="what-title">What this is</h2>
+            {mission ? <p>{mission}</p> : null}
             <p>
               Open Sustainable Technology finds, lists, and shares open source projects that
               preserve or analyze the natural systems we depend on; a stable climate, clean

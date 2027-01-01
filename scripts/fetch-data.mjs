@@ -291,6 +291,20 @@ function parseReadmeEntries(readmeText) {
 }
 
 /**
+ * The README's mission paragraph, the italic one above the badges that opens
+ * "It is a miracle that our planet", as plain text. Null when the README no
+ * longer has a paragraph that starts that way.
+ */
+function parseReadmeMission(readmeText) {
+  for (const line of readmeText.split(/\r?\n/)) {
+    if (line.startsWith("## ")) break;
+    const match = /^[_*](It is a miracle that our planet.*?)[_*]\s*$/.exec(line.trim());
+    if (match) return match[1].trim();
+  }
+  return null;
+}
+
+/**
  * education.md as its own list: `## Topic` / `### Subtopic` / `- [name](url)
  * - description`, in file order, each resource once (the file repeats two).
  */
@@ -611,6 +625,9 @@ async function fetchDirectory(projectsCsvText) {
       `(${directory.totals.matched_from_csv} from CSV, ${directory.totals.readme_only} README-only) ` +
       `across ${directory.totals.categories} categories`,
   );
+  const mission = parseReadmeMission(readmeText);
+  if (mission) directory.mission = mission;
+  else console.warn("[fetch-data] directory.json: the README's mission paragraph was not found; About will not show it");
   if (missingExplanations.length === 0) {
     console.log("[fetch-data] directory.json: every category and subcategory has its README explanation");
   } else {

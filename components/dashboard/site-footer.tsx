@@ -82,7 +82,11 @@ export function SiteFooter({ snapshot }: { snapshot: Snapshot }) {
             >
               CC BY 4.0
             </a>
-        
+            . A{" "}
+            <a href={dpgRegistryUrl} target="_blank" rel="noreferrer">
+              verified Digital Public Good
+            </a>
+            .
           </p>
           <p className="footer-copyright">
             Data snapshot of <time dateTime={snapshot.iso}>{snapshot.label}</time>. Project

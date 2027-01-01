@@ -120,7 +120,10 @@ export const primaryNavigation = [
   },
 ] as const;
 
-/** Footer link columns. */
+/** Where to support Open Sustainable Technology itself with money. */
+export const sponsorUrl = "https://opencollective.com/open-sustainable-technology";
+
+/** Footer link columns. An `external` link leaves the site and opens in a new tab. */
 export const footerNavigation = [
   {
     heading: "Data",
@@ -146,6 +149,7 @@ export const footerNavigation = [
     links: [
       { href: routes.about, label: "About" },
       { href: `${routes.about}#contact`, label: "Contact" },
+      { href: sponsorUrl, label: "Sponsor us", external: true },
     ],
   },
 ] as const;

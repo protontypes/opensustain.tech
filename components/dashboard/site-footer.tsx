@@ -44,11 +44,18 @@ export function SiteFooter({ snapshot }: { snapshot: Snapshot }) {
               >
                 {column.heading}
               </p>
-              {column.links.map((item) => (
-                <Link key={item.href} href={item.href}>
-                  {item.label}
-                </Link>
-              ))}
+              {column.links.map((item) =>
+                "external" in item && item.external ? (
+                  <a key={item.href} href={item.href} target="_blank" rel="noreferrer">
+                    {item.label}
+                    <span className="visually-hidden"> (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <Link key={item.href} href={item.href}>
+                    {item.label}
+                  </Link>
+                ),
+              )}
             </nav>
           ))}
           <nav className="footer-column" aria-labelledby="footer-follow">

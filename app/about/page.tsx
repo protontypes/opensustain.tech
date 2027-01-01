@@ -10,6 +10,7 @@ import {
   dpgRegistryUrl,
   ostGithubUrl,
   routes,
+  sponsorUrl,
 } from "@/lib/navigation";
 
 import styles from "./about.module.css";
@@ -117,6 +118,13 @@ export default async function AboutPage() {
               The quickest way to reach the maintainers, for corrections, press or
               partnerships, is the community Discord. To fix an entry yourself, open a pull
               request or an issue on GitHub.
+            </p>
+            <p>
+              To support the project with a donation,{" "}
+              <a href={sponsorUrl} target="_blank" rel="noreferrer">
+                sponsor Open Sustainable Technology on Open Collective
+              </a>
+              .
             </p>
             <div className={styles.actions}>
               <a

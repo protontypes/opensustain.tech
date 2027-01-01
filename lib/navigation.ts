@@ -123,6 +123,15 @@ export const primaryNavigation = [
   },
 ] as const;
 
+/** The OSS for Climate podcast, which the README links beside the list. */
+export const podcastUrl = "https://ossforclimate.sustainoss.org/";
+
+/**
+ * "Open Source in Environmental Sustainability", the 2023 report on the
+ * ecosystem, in its web edition. The README links the same report as a PDF.
+ */
+export const ecosystemReportUrl = "https://report.opensustain.tech/chapters/index.html";
+
 /** Where to support Open Sustainable Technology itself with money. */
 export const sponsorUrl = "https://opencollective.com/open-sustainable-technology";
 
@@ -145,6 +154,8 @@ export const footerNavigation = [
     links: [
       { href: routes.blog, label: "Articles" },
       { href: routes.talks, label: "Talks" },
+      { href: podcastUrl, label: "Podcast", external: true },
+      { href: ecosystemReportUrl, label: "Ecosystem report", external: true },
     ],
   },
   {

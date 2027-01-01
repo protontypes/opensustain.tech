@@ -9,7 +9,7 @@ import { Panel } from "@/components/ui/panel";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { loadProjectRankings, loadSummary } from "@/lib/data";
 import { loadSiteTotals } from "@/lib/data/site";
-import { routes } from "@/lib/navigation";
+import { ecosystemReportUrl, routes } from "@/lib/navigation";
 import {
   formatCompactNumber,
   formatDecimal,
@@ -52,6 +52,13 @@ const dashboards = [
     title: "Methodology",
     description:
       "Where the data comes from, how each metric is defined, and what these dashboards cannot tell you.",
+  },
+  {
+    href: ecosystemReportUrl,
+    title: "Ecosystem report",
+    description:
+      "Open Source in Environmental Sustainability: the 2023 written analysis of this ecosystem.",
+    external: true,
   },
 ];
 

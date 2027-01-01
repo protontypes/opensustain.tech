@@ -207,14 +207,29 @@ function normalizeName(name) {
  * description` structure into an ordered list of entries. Only sections
  * after the "Contents" ToC are read, in source order, so category and
  * subcategory order in the output matches the README exactly.
+ *
+ * The block quotes under the headings are read too: a category's
+ * introduction, and a subcategory's `> __What?__` and `> __How?__` lines.
+ * They come back in `explanations`, keyed by heading, as plain text.
  */
 function parseReadmeEntries(readmeText) {
   const lines = readmeText.split(/\r?\n/);
   const linkLine = /^\s*[-*]\s*\[([^\]]+)\]\(([^)]+)\)\s*-?\s*(.*)$/;
+  const quoteLine = /^>\s?(.*)$/;
+  const labelled = /^(?:__|\*\*)(What|How)\?(?:__|\*\*)\s*(.*)$/i;
   const entries = [];
+  // category name -> { introduction, subcategories: name -> { what, how } }
+  const explanations = new Map();
   let category = null;
   let subcategory = null;
   let inContents = false;
+  // Which field a quote line without a label continues.
+  let quoteField = null;
+
+  const append = (target, field, text) => {
+    if (!text) return;
+    target[field] = target[field] ? `${target[field]} ${text}` : text;
+  };
 
   for (const line of lines) {
     if (line.startsWith("## ")) {
@@ -227,16 +242,42 @@ function parseReadmeEntries(readmeText) {
       inContents = false;
       category = heading;
       subcategory = null;
+      quoteField = "introduction";
+      explanations.set(category, { introduction: "", subcategories: new Map() });
       continue;
     }
     if (line.startsWith("### ")) {
       if (inContents) continue;
       subcategory = line.slice(4).trim();
+      quoteField = null;
+      explanations.get(category)?.subcategories.set(subcategory, { what: "", how: "" });
       continue;
     }
     if (inContents || category === null) continue;
+
+    const quote = quoteLine.exec(line);
+    if (quote) {
+      const text = quote[1].trim();
+      const section = explanations.get(category);
+      if (subcategory === null) {
+        if (quoteField === "introduction") append(section, "introduction", text);
+      } else {
+        const target = section.subcategories.get(subcategory);
+        const label = labelled.exec(text);
+        if (label) {
+          quoteField = label[1].toLowerCase();
+          append(target, quoteField, label[2].trim());
+        } else if (quoteField) {
+          append(target, quoteField, text);
+        }
+      }
+      continue;
+    }
+
     const match = linkLine.exec(line);
     if (!match) continue;
+    // The explanations sit between a heading and its first project.
+    quoteField = null;
     const [, name, url, description] = match;
     entries.push({
       category,
@@ -246,7 +287,7 @@ function parseReadmeEntries(readmeText) {
       readmeDescription: description.trim(),
     });
   }
-  return entries;
+  return { entries, explanations };
 }
 
 /**
@@ -339,7 +380,7 @@ function numberOrNull(value) {
  * matched (or null).
  */
 function buildDirectory(readmeText, projectsCsvText) {
-  const entries = parseReadmeEntries(readmeText);
+  const { entries, explanations } = parseReadmeEntries(readmeText);
   const csvRows = projectsCsvText ? parseCsvRows(projectsCsvText) : [];
 
   const byUrl = new Map();
@@ -424,12 +465,28 @@ function buildDirectory(readmeText, projectsCsvText) {
     categoryBucket.subcategories.get(subKey).projects.push(project);
   }
 
+  // The README's own words for each heading. A heading without them gets no
+  // field at all, and is named in the build log so the gap is noticed.
+  const missingExplanations = [];
   const categoriesOut = categoryOrder.map((name) => {
     const bucket = categories.get(name);
-    return {
-      name,
-      subcategories: bucket.subcategoryOrder.map((key) => bucket.subcategories.get(key)),
-    };
+    const section = explanations.get(name);
+    const out = { name };
+    if (section?.introduction) out.introduction = section.introduction;
+    else missingExplanations.push(`${name}: introduction`);
+    out.subcategories = bucket.subcategoryOrder.map((key) => {
+      const sub = bucket.subcategories.get(key);
+      if (sub.name === null) return sub;
+      const text = section?.subcategories.get(sub.name);
+      const subOut = { name: sub.name };
+      if (text?.what) subOut.what = text.what;
+      else missingExplanations.push(`${name} / ${sub.name}: What?`);
+      if (text?.how) subOut.how = text.how;
+      else missingExplanations.push(`${name} / ${sub.name}: How?`);
+      subOut.projects = sub.projects;
+      return subOut;
+    });
+    return out;
   });
 
   const directory = {
@@ -447,7 +504,7 @@ function buildDirectory(readmeText, projectsCsvText) {
     },
     categories: categoriesOut,
   };
-  return { directory, joined };
+  return { directory, joined, missingExplanations };
 }
 
 /**
@@ -548,12 +605,20 @@ async function fetchDirectory(projectsCsvText) {
     return;
   }
 
-  const { directory, joined } = buildDirectory(readmeText, projectsCsvText);
+  const { directory, joined, missingExplanations } = buildDirectory(readmeText, projectsCsvText);
   console.log(
     `[fetch-data] directory.json: built ${directory.totals.projects} projects ` +
       `(${directory.totals.matched_from_csv} from CSV, ${directory.totals.readme_only} README-only) ` +
       `across ${directory.totals.categories} categories`,
   );
+  if (missingExplanations.length === 0) {
+    console.log("[fetch-data] directory.json: every category and subcategory has its README explanation");
+  } else {
+    console.warn(
+      `[fetch-data] directory.json: ${missingExplanations.length} README explanations missing, shown as nothing on the site:`,
+    );
+    for (const item of missingExplanations) console.warn(`[fetch-data]   ${item}`);
+  }
   await writeFile(path.join(DATA_DIR, "directory.json"), JSON.stringify(directory), "utf-8");
 
   // The ring on / and /analytics draws the same listed set the headline counts.

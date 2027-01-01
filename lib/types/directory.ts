@@ -37,13 +37,25 @@ export type DirectoryProject = {
   funding_links?: string[];
 };
 
+/**
+ * The explanation fields below are the README's own block quotes, read at
+ * build time. Optional, because a heading may have none and because a
+ * directory.json built before they existed (an older fallback snapshot)
+ * does not carry them.
+ */
 export type DirectorySubcategory = {
   name: string | null;
+  /** The README's "What?" line: what the subject is. */
+  what?: string;
+  /** The README's "How?" line: what the listed tools do about it. */
+  how?: string;
   projects: DirectoryProject[];
 };
 
 export type DirectoryCategory = {
   name: string;
+  /** The README's introduction to the category. */
+  introduction?: string;
   subcategories: DirectorySubcategory[];
 };
 

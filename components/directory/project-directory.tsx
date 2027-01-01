@@ -441,9 +441,12 @@ export function ProjectDirectory() {
         const subcategories = cat.subcategories.map((sub) => ({
           name: sub.name ?? GENERAL,
           projects: sub.projects.length,
+          what: sub.what,
+          how: sub.how,
         }));
         return {
           name: cat.name,
+          introduction: cat.introduction,
           projects: subcategories.reduce((sum, sub) => sum + sub.projects, 0),
           subcategories,
         };

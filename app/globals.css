@@ -4783,6 +4783,43 @@ input:focus-visible,
   font-weight: 600;
 }
 
+/* The README's explanation of what is selected. */
+.category-marker__about {
+  max-width: 72ch;
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+.category-marker__about-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-md);
+  font-weight: var(--weight-heading);
+  line-height: 1.25;
+}
+
+.category-marker__explain {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.category-marker__explain > div {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.category-marker__explain dt {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.category-marker__explain dd {
+  margin: 0;
+}
+
 .category-marker__sub-count {
   font-variant-numeric: var(--figures-data);
   color: var(--color-text-secondary);

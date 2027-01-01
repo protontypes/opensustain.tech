@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { CategoryRing } from "@/components/ui/category-ring";
 import { formatNumber } from "@/lib/format";
 import { setPickedCategory, usePickedCategory } from "@/lib/home/picked-category";
 import { routes } from "@/lib/navigation";
@@ -24,8 +25,9 @@ function slug(name: string): string {
 }
 
 /**
- * The thirteen categories as a map key, in README order: name, a bar in the
- * category's colour for its share of projects, and its count. One opens at a time onto its
+ * The thirteen categories as a map key, in README order: the ring with the
+ * category's slice lit where it sits on the chart, its name, a bar in its
+ * colour for its share of projects, and its count. One opens at a time onto its
  * subcategories, largest first, each linking into the directory already
  * filtered. The open one is shared with the ring in the hero, which outlines
  * it; all closed, the ring shows no outline.
@@ -48,6 +50,13 @@ export function CategoryExplorer({ categories }: { categories: ExplorerCategory[
           aria-controls={panelId}
           onClick={() => setPickedCategory(open ? null : category.name)}
         >
+          <CategoryRing
+            categories={categories}
+            category={category.name}
+            size={54}
+            compact
+            className="category-key__ring"
+          />
           <span>
             <span className="category-key__name">{category.name}</span>
             <span className="category-key__share" aria-hidden="true">

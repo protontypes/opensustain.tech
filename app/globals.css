@@ -4275,17 +4275,32 @@ input:focus-visible,
 
 .category-key__toggle {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   width: 100%;
-  padding: 14px 0;
+  padding: 9px 0;
   border: 0;
   background: none;
   color: var(--color-black);
   font: inherit;
   text-align: left;
   cursor: pointer;
+}
+
+.category-key__ring {
+  display: block;
+  overflow: visible;
+}
+
+.category-ring--compact .category-ring__slice--own {
+  stroke-width: 0.8px;
+}
+
+/* At this size the unlit band needs more lift off the dark ground than the
+   chart's empty tone gives it. */
+[data-theme="dark"] .category-ring--compact .category-ring__slice {
+  fill: color-mix(in srgb, var(--color-black) 22%, transparent);
 }
 
 .category-key__name {
@@ -4493,6 +4508,15 @@ input:focus-visible,
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .category-key__toggle {
+    gap: 12px;
+  }
+
+  .category-key__ring {
+    width: 44px;
+    height: 44px;
+  }
+
   .footer-inner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -4631,12 +4655,12 @@ input:focus-visible,
   overflow: visible;
 }
 
-.category-marker__slice {
+.category-ring__slice {
   fill: var(--viz-null);
 }
 
 /* The hairline keeps the palest slices (Cryosphere) off the page ground. */
-.category-marker__slice--own {
+.category-ring__slice--own {
   stroke: color-mix(in srgb, var(--color-black) 45%, transparent);
   stroke-width: 1px;
 }

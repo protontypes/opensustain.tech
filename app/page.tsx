@@ -3,6 +3,7 @@ import Link from "next/link";
 import { EcosystemSunburst } from "@/components/charts/sunburst/ecosystem-sunburst";
 import { CategoryExplorer, type ExplorerCategory } from "@/components/home/category-explorer";
 import { LegacyAnchorRedirect } from "@/components/seo/legacy-anchor-redirect";
+import { SliceMark } from "@/components/ui/slice-mark";
 import { withBasePath } from "@/lib/base-path";
 import { loadFilters } from "@/lib/data";
 import { loadDirectory } from "@/lib/data/directory";
@@ -13,6 +14,7 @@ import {
   contributeLink,
   routes,
 } from "@/lib/navigation";
+import { categoryToken } from "@/lib/sunburst/color";
 
 /* Where to go once the map has done its job. */
 const beyond = [
@@ -147,6 +149,10 @@ export default async function HomePage() {
       <section id="categories" className="home-section" aria-labelledby="categories-title">
         <div className="container">
           <div className="home-section__head">
+            <SliceMark
+              first={`var(${categoryToken("Hydrosphere")})`}
+              second={`var(${categoryToken("Renewable Energy")})`}
+            />
             <h2 id="categories-title" className="home-section__title">
               Browse by category
             </h2>
@@ -158,6 +164,11 @@ export default async function HomePage() {
       <section className="home-section" aria-labelledby="beyond-title">
         <div className="container">
           <div className="home-section__head">
+            <SliceMark
+              first={`var(${categoryToken("Climate Change")})`}
+              second={`var(${categoryToken("Biosphere")})`}
+              rotate={90}
+            />
             <h2 id="beyond-title" className="home-section__title">
               Beyond the map
             </h2>

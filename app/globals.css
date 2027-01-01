@@ -4238,11 +4238,18 @@ input:focus-visible,
 }
 
 .home-section__head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  align-items: end;
-  gap: 32px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
   margin-bottom: 36px;
+}
+
+/* The logo's two slices, in two of the chart's colours. */
+.slice-mark {
+  display: block;
+  flex: none;
+  width: 52px;
+  height: 52px;
 }
 
 .home-section__title {
@@ -4499,10 +4506,6 @@ input:focus-visible,
     font-size: clamp(34px, 6vw, 46px);
   }
 
-  .home-section__head {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
 
   .category-key {
     grid-template-columns: minmax(0, 1fr);
@@ -4545,6 +4548,15 @@ input:focus-visible,
   .home-section,
   .home-band {
     padding-block: 52px;
+  }
+
+  .home-section__head {
+    gap: 12px;
+  }
+
+  .slice-mark {
+    width: 36px;
+    height: 36px;
   }
 
   .home-section + .home-section > .container {

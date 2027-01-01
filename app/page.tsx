@@ -121,12 +121,19 @@ export default async function HomePage() {
             {/* The project total is in the search field and on the ring; this
                 carries the rest of the snapshot. Every figure is from
                 site-totals.json. */}
-            <p className="home-facts">
-              The projects fall into {formatNumber(totals.categories)} categories and{" "}
-              {formatNumber(totals.subcategories)} subcategories. They are maintained by{" "}
-              {formatNumber(totals.organizations)} organizations and{" "}
-              {formatNumber(totals.contributors)} contributors.
-            </p>
+            <dl className="home-facts">
+              {[
+                { label: "Categories", value: totals.categories },
+                { label: "Subcategories", value: totals.subcategories },
+                { label: "Organizations", value: totals.organizations },
+                { label: "Contributors", value: totals.contributors },
+              ].map((fact) => (
+                <div key={fact.label} className="home-facts__item">
+                  <dt>{fact.label}</dt>
+                  <dd>{formatNumber(fact.value)}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
           <div className="home-hero__chart">
             <EcosystemSunburst variant="hero" selectionSlot="hero-selection" />

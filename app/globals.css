@@ -4074,14 +4074,33 @@ input:focus-visible,
 
 /* The map's figures as one sentence, where five large numbers used to be. */
 .home-facts {
-  max-width: 36em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
   margin: 0;
   padding-top: 20px;
   border-top: 1px solid var(--color-border);
-  font-size: var(--text-ui);
-  line-height: 1.55;
-  font-variant-numeric: var(--figures-data);
+}
+
+/* The figure reads first, its label sits under it. */
+.home-facts__item {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+
+.home-facts dt {
+  font-size: var(--text-sm);
   color: var(--color-text-secondary);
+}
+
+.home-facts dd {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: 1.2;
+  font-variant-numeric: var(--figures-data);
+  color: var(--color-text);
 }
 
 /* The field and its button share one outline. */

@@ -6,17 +6,13 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { METRIC_HELP } from "@/lib/charts/metric-help";
 import { loadMethodologyFacts } from "@/lib/data/methodology";
 import { formatNumber, formatPercent } from "@/lib/format";
+import { organizationsCsvUrl, projectsCsvUrl } from "@/lib/navigation";
 
 export const metadata: Metadata = {
   title: "Methodology",
   description:
     "Where the data comes from, how each metric is defined, and what this dashboard cannot tell you.",
 };
-
-const PROJECTS_CSV =
-  "https://api.getgrist.com/o/docs/api/docs/gSscJkc5Rb1Rw45gh1o1Yc/download/csv?viewSection=5&tableId=Projects";
-const ORGANIZATIONS_CSV =
-  "https://api.getgrist.com/o/docs/api/docs/gSscJkc5Rb1Rw45gh1o1Yc/download/csv?viewSection=7&tableId=Organizations";
 
 export default async function MethodologyPage() {
   const facts = await loadMethodologyFacts();
@@ -70,11 +66,11 @@ export default async function MethodologyPage() {
                 CC BY 4.0
               </a>
               . You can take the whole thing, as a{" "}
-              <a href={PROJECTS_CSV} target="_blank" rel="noreferrer">
+              <a href={projectsCsvUrl} target="_blank" rel="noreferrer">
                 projects CSV
               </a>{" "}
               and an{" "}
-              <a href={ORGANIZATIONS_CSV} target="_blank" rel="noreferrer">
+              <a href={organizationsCsvUrl} target="_blank" rel="noreferrer">
                 organizations CSV
               </a>
               . Every chart on this site also exports the rows it is showing.

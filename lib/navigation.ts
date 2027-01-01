@@ -123,6 +123,15 @@ export const primaryNavigation = [
   },
 ] as const;
 
+/**
+ * The whole dataset as CSV, exported live from the Grist spreadsheet the
+ * analytics pipeline maintains: one row per project, one per organization.
+ */
+export const projectsCsvUrl =
+  "https://api.getgrist.com/o/docs/api/docs/gSscJkc5Rb1Rw45gh1o1Yc/download/csv?viewSection=5&tableId=Projects";
+export const organizationsCsvUrl =
+  "https://api.getgrist.com/o/docs/api/docs/gSscJkc5Rb1Rw45gh1o1Yc/download/csv?viewSection=7&tableId=Organizations";
+
 /** The OSS for Climate podcast, which the README links beside the list. */
 export const podcastUrl = "https://ossforclimate.sustainoss.org/";
 

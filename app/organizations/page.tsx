@@ -22,6 +22,7 @@ import {
 } from "@/lib/data/methodology";
 import { loadSiteTotals } from "@/lib/data/site";
 import { formatNumber } from "@/lib/format";
+import { organizationsCsvUrl } from "@/lib/navigation";
 
 export async function generateMetadata(): Promise<Metadata> {
   const totals = await loadSiteTotals();
@@ -49,7 +50,12 @@ export default async function OrganizationsPage() {
         title="Ecosystem organizations"
         description="Where the organizations behind open-source climate tech are based, what kind of organizations they are, and which projects and subcategories they maintain."
       />
-      <PageProvenance totals={totals} show="metrics" />
+      <PageProvenance totals={totals} show="metrics">
+        <a href={organizationsCsvUrl} target="_blank" rel="noreferrer">
+          Download the organizations (CSV)
+        </a>
+        .{" "}
+      </PageProvenance>
       <PageIndex
         items={[
           { id: "organization-rankings", label: "Organization rankings" },

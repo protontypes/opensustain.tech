@@ -6,6 +6,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { withBasePath } from "@/lib/base-path";
 import { loadSiteTotals } from "@/lib/data/site";
 import { formatNumber } from "@/lib/format";
+import { projectsCsvUrl } from "@/lib/navigation";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -26,6 +27,10 @@ export default async function ProjectsPage() {
       <PageProvenance totals={totals}>
         <a href={withBasePath("/data/directory.json")} download>
           Download the list (JSON)
+        </a>{" "}
+        or{" "}
+        <a href={projectsCsvUrl} target="_blank" rel="noreferrer">
+          as a spreadsheet (CSV)
         </a>
         .{" "}
       </PageProvenance>
